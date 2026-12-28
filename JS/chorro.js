@@ -14,7 +14,7 @@ window.Plato = (() => {
 })();
 window.Chorro = (() => {
   const plato = document.getElementById('pz'); if (!plato) return null;
-  const PERILLAS = { dura: 1250, /* ms que tarda en regarse */ grosor: 15, /* ancho del hilo (1000 = ancho del plato) */ vueltas: 6, /* idas y venidas */ tope: 3 /* hilos que se dibujan por salsa */ };
+  const PERILLAS = { dura: 1250, /* ms que tarda en regarse */ grosor: 22, /* ancho del hilo (1000 = ancho del plato) */ vueltas: 6, /* idas y venidas */ tope: 3 /* hilos que se dibujan por salsa */ };
   /* color del hilo, su borde y su reflejo */
   const TINTA = { 'filo': ['#FFC93C', '#B87408', '#FFEFA8'], 'rosada': ['#F4A08C', '#B9563F', '#FFE0D4'], 'verde': ['#79BD45', '#37661B', '#D2F0A8'], 'tocino': ['#E9B48A', '#94532B', '#FFE6CF'], 'tomate': ['#D7261E', '#7D0F0A', '#FF8F7E'], 'bbq': ['#6B2414', '#2E0C05', '#C4694C'], 'chile': ['#D8432A', '#6E0F05', '#FFA27C'] };
   const tinta = n => { const k = n.toLowerCase(); return TINTA[Object.keys(TINTA).find(x => k.includes(x))] || TINTA.rosada; };
