@@ -18,7 +18,7 @@
 
   /* La carpa flota sobre la esquina y se vuelve sólida al bajar */
   .noche .carpa { background: none; }
-  .noche .carpa::before { opacity: 0; transition: opacity 0.35s; -webkit-mask: none; mask: none; }
+  .noche .carpa::before { opacity: 0; transition: opacity 0.35s; -webkit-mask: none; mask: none; filter: none; }
   .noche .carpa.solida::before { opacity: 1; }
   .noche .cartelito__caja, .noche .carrito-btn:not(.lleno) { background: rgb(13 9 25 / 0.6); }
   .noche .letrero { text-shadow: 0.05em 0.06em 0 var(--noche); }
@@ -27,10 +27,10 @@
   .portada { position: relative; display: grid; align-items: end; height: max(600px, 100svh); margin-top: calc(-1 * var(--barra)); overflow: hidden; background: linear-gradient(#0B1226, var(--noche)); }
   .portada__foto { position: absolute; inset: 0; }
   .portada__foto img, .portada__foto canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .portada__foto img { object-fit: cover; object-position: 82% 50%; }
+  .portada__foto img { object-fit: cover; object-position: 74% 50%; }
   .portada__foto canvas { opacity: 0; }
   .portada__foto.viva canvas { opacity: 1; }
-  .portada__foto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(13 9 25 / 0.55), transparent 22%), linear-gradient(to top, var(--noche), rgb(13 9 25 / 0.55) 24%, transparent 58%), linear-gradient(to right, rgb(13 9 25 / 0.7), transparent 52%); }
+  .portada__foto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(13 9 25 / 0.55), transparent 22%), linear-gradient(to top, var(--noche), rgb(13 9 25 / 0.3) 13%, transparent 34%), linear-gradient(75deg, rgb(13 9 25 / 0.88), rgb(13 9 25 / 0.45) 34%, transparent 56%); }
   .portada__tx { position: relative; z-index: 2; display: grid; justify-items: start; gap: 1.4rem; padding: 0 var(--lado) clamp(2.2rem, 6svh, 4.5rem); }
   .portada__titulo { font-size: min(7.6vw, 17svh, 9.5rem); line-height: 0.94; }
   .portada__titulo [data-letras] { display: block; }
@@ -157,10 +157,12 @@
     .neon__precio { font-size: 1rem; }
     .neon__desc { font-size: 1.05rem; line-height: 1.35; }
 
-    .mesa { background-position: 0 0, 50% 30%, 0 0; background-size: auto, auto 82%, auto; background-repeat: no-repeat; }
+    .mesa { background-image: linear-gradient(to top, var(--noche) 14%, rgb(13 9 25 / 0.75) 32%, transparent 48%), var(--foto-mesa); background-position: 0 0, 50% 0; background-size: auto, auto 100%; background-repeat: no-repeat; }
     .mesa__cab { padding: 1.2rem var(--e-4) 0; justify-content: center; text-align: center; }
     .mesa__gente { width: 100%; max-width: 480px; } .mesa__gente button { flex: 1; padding-inline: 0.3rem; font-size: 1.1rem; white-space: nowrap; }
-    .servido__foto { --d: min(92vw, 42svh); left: 46%; top: 0; translate: -50% 0; }
+    .servido__foto { --d: min(92vw, 42svh); left: 46%; top: 1svh; translate: -50% 0; }
+    .servido__bebida { height: calc(var(--d) * 0.29); left: calc(50% + var(--d) * var(--t) * 0.2 + var(--i) * var(--d) * 0.12); bottom: 1%; }
+    .servido__bebida--botella { height: calc(var(--d) * 0.52); left: calc(50% + var(--d) * 0.3); }
     .servido__tx { left: var(--e-4); right: var(--e-4); bottom: 7.2rem; width: auto; justify-items: center; text-align: center; gap: var(--e-2); }
     .servido__tx h3 { font-size: min(9vw, 3.4rem); white-space: nowrap; } .servido__tx p { font-size: 1.1rem; max-width: 26ch; }
     .servido__pide { left: var(--e-4); right: var(--e-4); bottom: 1.8rem; display: flex; align-items: center; justify-content: space-between; max-width: 480px; margin-inline: auto; }
