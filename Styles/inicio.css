@@ -161,6 +161,7 @@
 
     .mesa { background-image: linear-gradient(to top, var(--noche) 14%, rgb(13 9 25 / 0.75) 32%, transparent 48%), var(--foto-mesa); background-position: 0 0, 50% 0; background-size: auto, auto 100%; background-repeat: no-repeat; }
     .mesa__cab { padding: 1.2rem var(--e-4) 0; justify-content: center; text-align: center; }
+    .mesa .titulo { font-size: min(9.6vw, 4rem); white-space: nowrap; }
     .mesa__gente { width: 100%; max-width: 480px; } .mesa__gente button { flex: 1; padding-inline: 0.3rem; font-size: 1.1rem; white-space: nowrap; }
     .servido__foto { --d: min(92vw, 42svh); left: 46%; top: 1svh; translate: -50% 0; }
     .servido__bebida { height: calc(var(--d) * 0.29); left: calc(50% + var(--d) * var(--t) * 0.2 + var(--i) * var(--d) * 0.12); bottom: 1%; }
@@ -174,8 +175,8 @@
   @media (max-width: 720px) { .inicio { --barra: 111px; } }
   @media (max-width: 899px) and (max-height: 720px) {
     .portada__cuando { display: none; } .portada__bajada { font-size: 1.1rem; }
-    .vitrina { --s: min(112vw, 64svh); --cy: 43%; } .afiche__pie p { font-size: 1.05rem; }
-    .mesa .titulo { font-size: 1.9rem; } .servido__foto { --d: 220px; } .servido__tx { bottom: 5.8rem; } .servido__pide { bottom: 1.1rem; }
+    .vitrina { --s: min(108vw, 58svh); --cy: 42%; } .afiche__pie p { font-size: 1.05rem; }
+    .mesa { height: max(600px, 100svh); } .mesa .titulo { font-size: 1.9rem; } .servido__foto { --d: 220px; } .servido__tx { bottom: 5.8rem; } .servido__pide { bottom: 1.1rem; }
     .neones__pregunta { font-size: 1.35rem; } .neones__aviso { width: 130px; }
   }
 
