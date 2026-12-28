@@ -10,31 +10,31 @@
      pn  = cuántas van regadas en la pizza, pt = su tamaño ahí (1000 = ancho de la pizza) */
 window.Piezas = (() => {
   const S = 150, COLS = 8, raiz = new URL('..', document.currentScript.src).href;
-  const HOJAS = { c: { src: raiz + 'IMG/Toppings/piezas-carnes.webp?v=1', filas: 8 }, v: { src: 'https://d2ol7oe51mr4n9.cloudfront.net/user_3O5JYrC8dETzxDj2P7PF1ITkvZV/4aec2b1d-f860-4e33-a132-62becb727ba6.webp', filas: 10 } };
+  const HOJAS = { c: { src: raiz + 'IMG/Toppings/piezas-carnes.webp?v=1', filas: 8 }, v: { src: 'https://d2ol7oe51mr4n9.cloudfront.net/user_3O5JYrC8dETzxDj2P7PF1ITkvZV/7d004d24-2cf9-44ff-bb16-08fd5e85ae15.webp', filas: 12 } };
   const CAT = {
-    'Lechuga': { h: 'v', f: 9, n: 44, t: 84 }, /* viene en las especialidades, no se vende suelta */
-    'Queso extra': { h: 'q', f: 0, n: 64, t: 92 }, /* hebras: se pintan aquí mismo */
+    /* lechuga y papa ripio vienen en las especialidades, no se venden sueltas */
+    'Lechuga': { h: 'v', f: 9, n: 74, t: 126 }, 'Papa ripio': { h: 'v', f: 11, n: 30, t: 112 },
+    'Queso extra': { h: 'v', f: 10, n: 36, t: 116 },
     'Jamón': { h: 'c', f: 0, n: 11, t: 82 }, 'Tocineta': { h: 'c', f: 1, n: 10, t: 100 }, 'Pepperoni': { h: 'c', f: 2, n: 10, t: 78 },
-    'Pollo desmechado': { h: 'c', f: 3, n: 24, t: 84 }, 'Carne desmechada': { h: 'c', f: 4, n: 26, t: 88 }, 'Carne molida': { h: 'c', f: 5, n: 24, t: 70 },
-    'Chorizo': { h: 'c', f: 6, n: 11, t: 74 }, 'Camarones': { h: 'c', f: 7, n: 9, t: 92 },
+    'Pollo desmechado': { h: 'c', f: 3, n: 26, t: 104 }, 'Carne desmechada': { h: 'c', f: 4, n: 28, t: 108 }, 'Carne molida': { h: 'c', f: 5, n: 24, t: 70 },
+    'Chorizo': { h: 'c', f: 6, n: 14, t: 84 }, 'Camarones': { h: 'c', f: 7, n: 9, t: 92 },
     'Champiñones': { h: 'v', f: 0, n: 11, t: 88, pn: 34, pt: 104 }, 'Piña': { h: 'v', f: 1, n: 11, t: 78, pn: 36, pt: 84 }, 'Maíz': { h: 'v', f: 2, n: 46, t: 34, pn: 190, pt: 32 },
     'Cebolla': { h: 'v', f: 3, n: 15, t: 84, pn: 48, pt: 94 }, 'Pimentón': { h: 'v', f: 4, n: 14, t: 82, pn: 46, pt: 92 }, 'Tomate': { h: 'v', f: 5, n: 10, t: 84, pn: 26, pt: 112 },
     'Jalapeño': { h: 'v', f: 6, n: 11, t: 62, pn: 38, pt: 68 }, 'Durazno': { h: 'v', f: 7, n: 9, t: 92, pn: 27, pt: 112 }, 'Cereza': { h: 'v', f: 8, n: 9, t: 56, pn: 26, pt: 62 },
   };
   const hoja = {};
-  function hebras() {
-    const b = document.createElement('canvas'), c = b.getContext('2d'), r = azar(77); b.width = COLS * S; b.height = S; c.lineCap = 'round';
-    for (let k = 0; k < COLS; k++) {
-      const x = k * S + S / 2, y = S / 2, l = 42 + r() * 20, q = (r() - 0.5) * 70, z = (r() - 0.5) * 46;
-      const tr = (w, col, dy) => { c.strokeStyle = col; c.lineWidth = w; c.beginPath(); c.moveTo(x - l, y + z * 0.3 + dy); c.quadraticCurveTo(x, y + q + dy, x + l, y - z * 0.3 + dy); c.stroke(); };
-      tr(15, '#CDB27A', 2); tr(12, '#FBF0CF', 0); tr(4, '#FFFBEC', -2.5);
-    }
-    return b;
-  }
-  const cargar = h => hoja[h] ||= h === 'q' ? Promise.resolve(hebras()) : new Promise(r => { const i = new Image(); if (h === 'v') i.crossOrigin = 'anonymous'; i.onload = () => r(i); i.onerror = () => r(null); i.src = HOJAS[h].src; });
+  const cargar = h => hoja[h] ||= new Promise(r => { const i = new Image(); if (h === 'v') i.crossOrigin = 'anonymous'; i.onload = () => r(i); i.onerror = () => r(null); i.src = HOJAS[h].src; });
   /* azar con semilla: el mismo topping cae siempre igual */
   const azar = s => () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
   const pinta = (c, im, f, k, x, y, t, g) => { c.save(); c.translate(x, y); c.rotate(g); c.drawImage(im, k * S, f * S, S, S, -t / 2, -t / 2, t, t); c.restore(); };
+
+  /* La sombra de una hoja: la misma silueta, oscura y difuminada, una casilla a la vez */
+  function sombra(im) {
+    const b = document.createElement('canvas'), c = b.getContext('2d'), m = S / 2; b.width = im.width / 2; b.height = im.height / 2;
+    if ('filter' in c) c.filter = 'blur(3px)';
+    for (let y = 0; y < b.height; y += m) for (let x = 0; x < b.width; x += m) { c.save(); c.beginPath(); c.rect(x, y, m, m); c.clip(); c.drawImage(im, x * 2, y * 2, S, S, x + 4, y + 4, m - 8, m - 8); c.restore(); }
+    c.filter = 'none'; c.globalCompositeOperation = 'source-in'; c.fillStyle = '#1c0c04'; c.fillRect(0, 0, b.width, b.height); return b;
+  }
 
   /* Capa para la pizza: el topping regado en un círculo, sin amontonarse */
   const hechas = {};
@@ -65,5 +65,5 @@ window.Piezas = (() => {
   /* los botones de vegetales cambian su dibujo por la foto de la pieza */
   document.querySelectorAll('.op[data-g="ex"][data-cat="veg"]').forEach(o => { const n = o.querySelector('b').textContent; if (CAT[n]) o.querySelector('em').replaceChildren(icono(n, 1)); });
   document.querySelectorAll('.cat').forEach(c => c.querySelector('.cat-em')?.replaceChildren(icono(c.dataset.cat === 'pro' ? 'Chorizo' : 'Tomate', 1)));
-  return { CAT, COLS, S, cargar, azar, pinta, capa, icono };
+  return { CAT, COLS, S, cargar, azar, pinta, sombra, capa, icono };
 })();

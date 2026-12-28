@@ -11,12 +11,12 @@ window.Iso = (() => {
   const PERILLAS = { caida: 520, /* ms que tarda en caer una pieza */ lluvia: 420, /* ms en que se reparte la lluvia */ alto: 620, /* desde qué altura cae */ rebote: 22, turno: 260 /* ms entre un ingrediente y el siguiente */ };
   const cv = isla.querySelector('canvas'), c = cv.getContext('2d'), quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const [CX, CY, RX, RY] = isla.dataset.comida.split(/[ ,]+/).map(Number);
-  let piezas = [], hojas = {}, corre = false, esc = 1;
+  let piezas = [], hojas = {}, sombras = {}, corre = false, esc = 1;
 
   const medir = () => { const r = Math.min(devicePixelRatio || 1, 2), w = cv.clientWidth; if (!w) return; cv.width = cv.height = Math.round(w * r); esc = cv.width / 1000; dibujar(performance.now()); };
   const punto = (a, b) => [CX + RX * a, CY + RY * b];
   function lluvia(n, k, u0, t0) {
-    const p = Piezas.CAT[n], r = Piezas.azar(p.f * 131 + ({ v: 7000, q: 3000 }[p.h] || 0) + u0 * 7919 + 5), out = [], vira = r() * 6.283;
+    const p = Piezas.CAT[n], r = Piezas.azar(p.f * 131 + (p.h === 'v' ? 7000 : 0) + u0 * 7919 + 5), out = [], vira = r() * 6.283;
     for (let i = 0; i < p.n; i++) {
       /* espiral de girasol: parejo de verdad, con un pelo de desorden para que se vea hecho a mano */
       const d = Math.sqrt((i + 0.5) / p.n) * 0.9 + (r() - 0.5) * 0.07, a = i * 2.39996 + vira + (r() - 0.5) * 0.25, [x, y] = punto(d * Math.cos(a), d * Math.sin(a));
@@ -25,7 +25,7 @@ window.Iso = (() => {
     return out;
   }
   /* orden de abajo hacia arriba: verde, proteínas, maíz y queso; los extras van encima */
-  const CAPA = ['Lechuga', 'Carne molida', 'Pollo desmechado', 'Carne desmechada', 'Chorizo', 'Maíz', 'Queso extra', 'Tocineta', 'Camarones'];
+  const CAPA = ['Lechuga', 'Carne molida', 'Pollo desmechado', 'Carne desmechada', 'Maíz', 'Queso extra', 'Papa ripio', 'Chorizo', 'Tocineta', 'Camarones'];
   let turno = 0;
   function poner({ ex, lleva }) {
     const ya = performance.now(), quiero = new Map(), toca = () => { if (quieto) return -1e6; turno = Math.max(turno, ya); const t = turno; turno += PERILLAS.turno; return t; };
@@ -49,16 +49,16 @@ window.Iso = (() => {
       if (q < 1) { dy = -PERILLAS.alto * (1 - q * q); g += p.giro * (1 - q); vivo = true; }
       else if (q < 1.45) { dy = -PERILLAS.rebote * Math.sin((q - 1) / 0.45 * Math.PI); vivo = true; }
       if (p.sale) { const s = (t - p.sale) / 320; a = 1 - s; dy -= 130 * s * s; e = 1 + s * 0.15; vivo = true; }
-      /* sombra: se junta a medida que la pieza baja */
+      /* sombra: la silueta de la pieza; se junta con ella a medida que baja */
       const cerca = Math.max(0, 1 + dy / 260);
-      if (cerca > 0) { c.save(); c.globalAlpha = 0.3 * cerca * a; c.translate(p.x + 5, p.y + 9); c.scale(1, 0.55); c.fillStyle = '#1a0d05'; c.beginPath(); c.arc(0, 0, p.t * 0.33, 0, 6.3); c.fill(); c.restore(); }
+      if (cerca > 0) { c.save(); c.globalAlpha = 0.5 * cerca * a; c.translate(p.x + 4 - dy * 0.08, p.y + 7); c.scale(e, e * 0.78); c.rotate(g); const m = Piezas.S / 2; c.drawImage(sombras[p.h], p.k * m, p.f * m, m, m, -p.t * 0.54, -p.t * 0.54, p.t * 1.08, p.t * 1.08); c.restore(); }
       c.save(); c.globalAlpha = a; c.translate(p.x, p.y + dy); c.scale(e, e * 0.78); Piezas.pinta(c, im, p.f, p.k, 0, 0, p.t, g); c.restore();
     }
     return vivo;
   }
   function andar() { if (corre) return; corre = true; const paso = t => { if (dibujar(t)) requestAnimationFrame(paso); else corre = false; }; requestAnimationFrame(paso); }
 
-  Promise.all(['c', 'v', 'q'].map(h => Piezas.cargar(h).then(im => { hojas[h] = im; andar(); })));
+  Promise.all(['c', 'v'].map(h => Piezas.cargar(h).then(im => { hojas[h] = im; if (im) sombras[h] = Piezas.sombra(im); andar(); })));
   new ResizeObserver(medir).observe(cv);
   /* se inclina apenas con el mouse, para que se sienta que tiene volumen */
   if (!quieto && matchMedia('(pointer: fine)').matches) {
