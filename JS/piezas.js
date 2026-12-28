@@ -11,12 +11,12 @@
      pn  = cuántas van regadas en la pizza, pt = su tamaño ahí (1000 = ancho de la pizza) */
 window.Piezas = (() => {
   const S = 150, COLS = 8, raiz = new URL('..', document.currentScript.src).href;
-  const HOJAS = { c: { src: raiz + 'IMG/Toppings/piezas-carnes.webp?v=1', filas: 8 }, v: { src: 'https://d2ol7oe51mr4n9.cloudfront.net/user_3O5JYrC8dETzxDj2P7PF1ITkvZV/7d004d24-2cf9-44ff-bb16-08fd5e85ae15.webp', filas: 12 } };
+  const HOJAS = { c: { src: raiz + 'IMG/Toppings/piezas-carnes.webp?v=1', filas: 8 }, v: { src: 'https://d2ol7oe51mr4n9.cloudfront.net/user_3O5JYrC8dETzxDj2P7PF1ITkvZV/dbf16375-4108-4663-9d3e-6d9dd5db0fdf.webp', filas: 13 } };
   const CAT = {
     /* lechuga y papa ripio vienen en las especialidades, no se venden sueltas */
     'Lechuga': { h: 'v', f: 9, n: 62, t: 126 }, 'Papa ripio': { h: 'v', f: 11, n: 15, t: 112 },
     'Queso extra': { fino: 1, h: 'v', f: 10, n: 17, t: 112 },
-    'Jamón': { h: 'c', f: 0, n: 11, t: 82 }, 'Tocineta': { h: 'c', f: 1, n: 10, t: 100 }, 'Pepperoni': { h: 'c', f: 2, n: 10, t: 78 },
+    'Jamón': { h: 'c', f: 0, n: 11, t: 82 }, 'Tocineta': { h: 'c', f: 1, n: 10, t: 100 }, 'Pepperoni': { h: 'v', f: 12, n: 11, t: 90, pn: 34, pt: 118 },
     'Pollo desmechado': { h: 'c', f: 3, n: 26, t: 104 }, 'Carne desmechada': { h: 'c', f: 4, n: 28, t: 108 }, 'Carne molida': { h: 'c', f: 5, n: 24, t: 70 },
     'Chorizo': { h: 'c', f: 6, n: 14, t: 84 }, 'Camarones': { h: 'c', f: 7, n: 9, t: 92 },
     'Champiñones': { h: 'v', f: 0, n: 11, t: 88, pn: 34, pt: 104 }, 'Piña': { h: 'v', f: 1, n: 11, t: 78, pn: 36, pt: 84 }, 'Maíz': { fino: 1, h: 'v', f: 2, n: 46, t: 34, pn: 190, pt: 32 },
