@@ -547,8 +547,6 @@
   .pk .pieza.ic { width: 1.5em; height: 1.5em; } .tops i .pieza.ic, .sec i .pieza.ic { width: 1.4em; height: 1.4em; }
   .sec canvas.capa { position: absolute; inset: 0; width: 100%; height: 100%; }
   .opts-base .op em { position: relative; } .opts-base .op em .pieza { position: absolute; right: -4px; bottom: -4px; width: 60%; height: 60%; }
-  .armador--iso .opts-base .op em { width: 76px; height: 76px; border-radius: var(--r-2); } .armador--iso .opts-base .op { grid-template-columns: 76px 1fr; }
-  .armador--iso .opts-base .op em img { transform: scale(1.25); }
 
   .escena.stage { width: 100%; max-width: none; aspect-ratio: 1; overflow: hidden; perspective: 1400px; }
   .escena::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; display: none; }
@@ -595,8 +593,6 @@
   .escena.stage { width: 100%; max-width: none; height: auto; aspect-ratio: 1 / 0.86; overflow: visible; background: radial-gradient(50% 50% at 50% 52%, rgb(255 170 80 / 0.14), transparent); }
   .isla { inset: auto; left: 50%; top: 47.5%; width: 104%; aspect-ratio: 1; translate: -50% -50%; }
   .armador--iso .vista h1 { margin-bottom: calc(-1 * var(--e-2)); }
-  .armador--iso .opts-base .op em { border-radius: var(--r-2); } .armador--iso .opts-base .op em img { transform: scale(1.1); }
-  .armador--iso .opts-base:has(> .op:only-child) { grid-template-columns: minmax(0, 1fr); }
 
   /* --- pizza a tu gusto: sin cuadros punteados ni letreros torcidos --- */
   .armador .custombar { background: none; border: 0; padding: 0; box-shadow: none; color: var(--crema); }
@@ -617,17 +613,8 @@
     .armador .step { padding: var(--e-4) 0.75rem; } .armador .step > h3 { padding-left: 0.15rem; }
     .armador .opts.opts-ex .op { grid-template-columns: 44px minmax(0, 1fr) auto; column-gap: 0.6rem; padding: 0.6rem 0.55rem; }
     .armador .opts.opts-ex .op em { width: 44px; height: 44px; } .armador .opts.opts-ex .udn { min-width: 1.6rem; }
-    /* especialidades de salchicosteña y mazorcada: filas a lo ancho, con el texto completo */
-    .armador--iso .vista { padding: var(--e-4) var(--e-3); gap: var(--e-3); }
-    .armador--iso .opts-base { display: grid; grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: minmax(0, 1fr); gap: 0.7rem; margin: 0; padding: 0; overflow: visible; -webkit-mask-image: none; mask-image: none; }
-    .armador--iso .opts-base > .op { grid-template-columns: 84px minmax(0, 1fr); grid-template-rows: auto auto; grid-template-areas: "em tx" "em pr"; justify-items: start; align-items: center; text-align: left; gap: 0.45rem 0.9rem; height: auto; padding: 0.8rem; border-radius: var(--r-3); }
-    .armador--iso .opts-base .op em { width: 84px; height: 84px; margin: 0; }
-    .armador--iso .opts-base .tx { justify-items: start; } .armador--iso .opts-base .op .tx small { display: block; -webkit-line-clamp: none; font-size: 0.95rem; }
-    .armador--iso .opts-base .op .pr { justify-self: start; margin: 0; }
-    .armador--iso .opts-base .op.on::after { top: -7px; right: -5px; }
   }
 }
-@layer components { .armador--iso .pista-desliza { display: none !important; } }
 @layer components {
   .armador--iso .vista h1 { white-space: nowrap; font-size: clamp(1.45rem, 7.4vw, 2.35rem); }
   .armador--iso .escena.stage { max-width: 470px; }
@@ -635,4 +622,16 @@
   @media (min-width: 900px) { .armador .add { backdrop-filter: none; } }
   /* tableta: el plato no ocupa toda la pantalla */
   @media (min-width: 600px) and (max-width: 899px) { .armador--iso .escena.stage { max-width: 400px; } }
+}
+/* Salchicosteña y mazorcada usan las mismas tarjetas de la pizza; aquí solo va lo que cambia:
+   la foto llena el círculo, y si hay una sola especialidad ocupa el ancho, como "Pizza a tu gusto". */
+@layer components {
+  .armador--iso .opts-base .op em img:not(.icono) { transform: scale(1.12); }
+  .armador--iso .opts-base:has(> .op:only-child) { display: grid; grid-auto-flow: row; grid-template-columns: minmax(0, 1fr); overflow: visible; -webkit-mask-image: none; mask-image: none; }
+  .armador--iso .opts-base:has(> .op:only-child) + .pista-desliza { display: none; }
+  @media (max-width: 899px) {
+    .armador--iso .opts-base > .op:only-child { grid-template-columns: 84px minmax(0, 1fr); grid-template-rows: auto; grid-template-areas: "em tx" "em pr"; justify-items: start; align-items: center; text-align: left; column-gap: var(--e-4); row-gap: 0.45rem; height: auto; padding: var(--e-4); }
+    .armador--iso .opts-base > .op:only-child .tx { justify-items: start; } .armador--iso .opts-base > .op:only-child .tx small { display: block; }
+    .armador--iso .opts-base > .op:only-child em { width: 84px; height: 84px; margin: 0; } .armador--iso .opts-base > .op:only-child .pr { justify-self: start; margin: 0; }
+  }
 }
