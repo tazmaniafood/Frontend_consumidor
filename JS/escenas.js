@@ -19,7 +19,7 @@
   gsap.timeline({ delay: html.classList.contains('telon') ? 1.3 : 0.2 })
     .from(letras, { yPercent: 60, opacity: 0, duration: 0.7, ease: 'power4.out', stagger: 0.03 }, 0.35)
     .from('.portada__mesa', { yPercent: 38, duration: 1.25, ease: 'power4.out' }, 0)
-    .from('.portada__pie > *', { y: 24, opacity: 0, duration: 0.7, ease: 'power3.out', stagger: 0.09 }, 0.95);
+    .from('.portada__pie > *', { y: 24, opacity: 0, duration: 0.7, ease: 'power3.out', stagger: 0.12 }, 0.9);
   /* al bajar, el letrero se hunde detrás de la comida y la comida se acerca */
   gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: po, start: 'top top', end: 'bottom top', scrub: true } })
     .to('.portada__titulo', { y: () => innerHeight * 0.42 }, 0)
@@ -28,8 +28,8 @@
   /* cada título de sección sube desde su propia línea, una sola vez */
   $$('.titulo').forEach(t => gsap.from(t, { clipPath: 'inset(0 0 100% 0)', y: 60, duration: 0.85, ease: 'power4.out', clearProps: 'clipPath,transform', scrollTrigger: { trigger: t, start: 'top 88%', once: true } }));
 
-  /* ---------- 2. Tornamesa: cada empujón cambia el disco ----------
-     El scroll solo decide CUÁL pizza toca; el cambio corre a su propio ritmo, completo y
+  /* ---------- 2. Vitrina: cada empujón sirve otro plato ----------
+     El scroll solo decide CUÁL plato toca; el cambio corre a su propio ritmo, completo y
      siempre de a uno. Solo se mueven transform y opacity, que es lo que un celular hace fluido. */
   const PASO = 0.95; /* segundos que dura cada cambio */
   const vit = $('.vitrina'), marco = $('.vitrina__marco'), af = $$('.afiche', vit), N = af.length;
@@ -38,18 +38,18 @@
     a.style.zIndex = i + 2;
     if (!i) return;
     const antes = af[i - 1], t = i - 1, pl = $('.afiche__plato', a);
-    /* sale el disco que sonaba */
-    tl.to($$('.afiche__nombre, .afiche__pie', antes), { opacity: 0, y: -26, duration: 0.24, ease: 'power2.in' }, t)
-      .to($('.afiche__plato', antes), { x: () => innerWidth * 0.8, rotation: 120, duration: 0.5, ease: 'power2.in' }, t)
-      /* y cae el nuevo en el plato, todavía girando */
-      .from(pl, { y: () => innerHeight * 1.05, duration: 0.6, ease: 'power3.out' }, t + 0.34)
-      .from($('img', pl), { rotation: -220, duration: 0.64, ease: 'power3.out' }, t + 0.34)
-      .from($('.afiche__nombre', a), { opacity: 0, y: 44, duration: 0.36, ease: 'power3.out' }, t + 0.54)
-      .from($('.afiche__pie', a), { opacity: 0, y: 30, duration: 0.36, ease: 'power3.out' }, t + 0.62);
+    /* el plato servido se va empujado por la mesa, con un poquito de giro */
+    tl.to($('.afiche__tx', antes).children, { opacity: 0, y: -22, duration: 0.22, ease: 'power2.in', stagger: 0.02 }, t)
+      .to($('.afiche__plato', antes), { x: () => innerWidth * 0.75, rotation: 9, duration: 0.46, ease: 'power2.in' }, t)
+      /* y ponen el nuevo desde arriba: cae, asienta y rebota apenas */
+      .from(pl, { y: () => -innerHeight * 1.05, rotation: -7, duration: 0.46, ease: 'power2.in' }, t + 0.26)
+      .to(pl, { scaleY: 0.955, scaleX: 1.02, transformOrigin: '50% 82%', duration: 0.07, ease: 'power2.out' }, t + 0.72)
+      .to(pl, { scaleY: 1, scaleX: 1, duration: 0.2, ease: 'back.out(3)' }, t + 0.79)
+      .from($('.afiche__tx', a).children, { opacity: 0, y: 40, duration: 0.34, ease: 'power3.out', stagger: 0.05 }, t + 0.5);
   });
-  /* el primer disco cae en el plato mientras la sección llega */
+  /* el primer plato llega a la mesa mientras aparece la sección */
   gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: vit, start: 'top 85%', end: () => 'top ' + $('.carpa').offsetHeight, scrub: true } })
-    .from($('.afiche__plato', af[0]), { yPercent: 70 }, 0).from($('.giro img', af[0]), { rotation: -140 }, 0);
+    .from($('.afiche__plato', af[0]), { yPercent: 45, scale: 0.86 }, 0);
   let actual = 0, meta = 0, corriendo = null;
   /* solo se pintan los afiches que están a la vista en este instante */
   function pintar() { const t = tl.time(), a = Math.floor(t + 0.001), b = Math.ceil(t - 0.001); af.forEach((x, i) => { x.style.visibility = i === a || i === b ? 'visible' : 'hidden'; }); }
@@ -63,8 +63,8 @@
     trigger: vit, start: () => 'top ' + $('.carpa').offsetHeight, end: () => '+=' + (vit.offsetHeight - marco.offsetHeight),
   });
 
-  /* UN GESTO = UNA PIZZA. Mientras la vitrina está fija, la rueda, el dedo y el teclado no
-     mueven la página: piden la pizza siguiente o la anterior. En la primera y en la última,
+  /* UN GESTO = UN PLATO. Mientras la vitrina está fija, la rueda, el dedo y el teclado no
+     mueven la página: piden el plato siguiente o el anterior. En el primero y en el último,
      el gesto hacia afuera sigue de largo con el scroll normal. */
   let ultGesto = 0;
   function gesto() { return performance.now() - ultGesto < 1500; }
@@ -105,9 +105,9 @@
     e.preventDefault(); if (!corriendo && !e.repeat) pedir(d);
   });
 
-  /* Si la página llega con impulso (un deslizón largo), frena en la primera pizza, o en la
-     última si viene de abajo. Los enlaces a otra sección pasan de largo, y si la mueven
-     con la barra de scroll, las pizzas siguen a la barra. */
+  /* Si la página llega con impulso (un deslizón largo), frena en el primer plato, o en el
+     último si viene de abajo. Los enlaces a otra sección pasan de largo, y si la mueven
+     con la barra de scroll, los platos siguen a la barra. */
   let yAntes = scrollY, enlace = 0;
   addEventListener('click', e => { if (e.target.closest('a[href^="#"]')) enlace = performance.now(); }, true);
   const quedarse = k => { if (meta !== k) saltarA(k); scrollTo({ top: sitio(k), behavior: 'instant' }); yAntes = scrollY; };

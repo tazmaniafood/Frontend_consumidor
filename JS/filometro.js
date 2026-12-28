@@ -63,7 +63,7 @@
     nivel = n; golpe = quieto ? 1 : 0.82;
     if (window.gsap && !quieto) gsap.to({ v: golpe }, { v: 1, duration: 0.7, ease: 'elastic.out(1, 0.45)', onUpdate() { golpe = this.targets()[0].v; } });
     const a = document.createElement('a'); a.href = '#combos'; a.textContent = COMBOS[NIVELES[n - 1].combo];
-    a.addEventListener('click', () => document.querySelector(`[data-mesa="${[2, 0, 1][NIVELES[n - 1].combo]}"]`)?.click());
+    a.addEventListener('click', e => { if (innerWidth < 900) e.preventDefault(); window.PaloFilo?.sirve([2, 0, 1][NIVELES[n - 1].combo]); });
     reco.replaceChildren(en ? 'For that much filo: ' : 'Para ese filo, pídete el ', a);
     dibujar(performance.now());
   }

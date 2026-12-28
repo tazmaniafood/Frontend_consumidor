@@ -16,18 +16,20 @@
 
   const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* Combos: la respuesta cambia la mesa */
-  const gente = [...document.querySelectorAll('[data-mesa]')], serv = [...document.querySelectorAll('.servido')], ops = [...document.querySelectorAll('.opcion')];
-  const servir = i => {
-    gente.forEach((b, j) => b.setAttribute('aria-pressed', j === i));
-    serv.forEach((s, j) => s.classList.toggle('on', j === i));
-    ops.forEach((o, j) => o.classList.toggle('on', j === i));
+  /* Combos: cuando la mesa aparece, llega la pizza girando y caen las bebidas, puesto por puesto.
+     El filómetro llama a uno con PaloFilo.sirve(n) para señalarlo. */
+  const puestos = [...document.querySelectorAll('.puesto')], suave = 'cubic-bezier(0.2, 0.9, 0.25, 1)';
+  const servir = (p, espera = 0) => {
     if (quieto) return;
-    const s = serv[i], suave = 'cubic-bezier(0.2, 0.9, 0.25, 1)';
-    s.querySelector('.servido__pizza').animate([{ transform: 'scale(1.5) rotate(-150deg)', opacity: 0 }, { opacity: 1, offset: 0.35 }, { transform: 'none' }], { duration: 800, easing: suave });
-    s.querySelectorAll('.servido__bebida').forEach((b, q) => b.animate([{ transform: 'translateY(-90vh)' }, { transform: 'translateY(0)', offset: 0.6 }, { transform: 'translateY(-7%)', offset: 0.78 }, { transform: 'none' }], { duration: 800, delay: 320 + q * 110, easing: 'ease-in', fill: 'backwards' }));
+    p.querySelector('.puesto__pizza').animate([{ transform: 'translateY(-60vh)', opacity: 0 }, { opacity: 1, offset: 0.4 }, { transform: 'none' }], { duration: 620, delay: espera, easing: suave, fill: 'backwards' });
+    p.querySelector('.puesto__pizza img').animate([{ transform: 'rotate(-160deg)' }, { transform: 'none' }], { duration: 950, delay: espera, easing: suave, fill: 'backwards' });
+    p.querySelectorAll('.beb').forEach((b, q) => b.animate([{ transform: 'translateY(-90vh)' }, { transform: 'translateY(0)', offset: 0.6 }, { transform: 'translateY(-7%)', offset: 0.78 }, { transform: 'none' }], { duration: 720, delay: espera + 300 + q * 110, easing: 'ease-in', fill: 'backwards' }));
   };
-  gente.forEach((b, i) => b.addEventListener('click', () => { if (b.getAttribute('aria-pressed') !== 'true') servir(i); }));
+  if (puestos.length && 'IntersectionObserver' in window) {
+    const vio = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; vio.unobserve(e.target); servir(e.target, innerWidth > 899 ? puestos.indexOf(e.target) * 170 : 0); }), { threshold: 0.35 });
+    puestos.forEach(p => vio.observe(p));
+  }
+  window.PaloFilo = { sirve: n => { const p = puestos[n]; if (!p) return; if (innerWidth < 900) p.scrollIntoView({ block: 'center' }); servir(p, 250); } };
 
   /* Conócenos: diccionario costeño. Para sumar una palabra, agrega una línea. */
   const en = document.documentElement.lang === 'en';

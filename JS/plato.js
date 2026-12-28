@@ -41,5 +41,7 @@ document.addEventListener('click',e=>{
     s=fresh();paint();window.Iso?.listo();
   }
 });
+/* Llegar con ?esp=Nombre (desde la portada) deja esa especialidad elegida */
+{const n=new URLSearchParams(location.search).get('esp'),i=G.base.findIndex(o=>o.n===n);if(i>=0)s.base=i}
 paint();
 })();
