@@ -538,3 +538,34 @@
 @layer components {
   .opts-ex .op em img.dibujo { width: 60%; height: 60%; object-fit: contain; }
 }
+
+/* ===== v120 · Plato isométrico y piezas ===== */
+@layer components {
+  .pieza { display: block; width: 100%; height: 100%; background-repeat: no-repeat; }
+  .op em .pieza { width: 84%; height: 84%; }
+  .cat-em .pieza { width: 88%; height: 88%; }
+  .pk .pieza.ic { width: 1.5em; height: 1.5em; } .tops i .pieza.ic, .sec i .pieza.ic { width: 1.4em; height: 1.4em; }
+  .sec canvas.capa { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .opts-base .op em { position: relative; } .opts-base .op em .pieza { position: absolute; right: -4px; bottom: -4px; width: 60%; height: 60%; }
+  .armador--iso .opts-base .op em { width: 76px; height: 76px; border-radius: var(--r-2); } .armador--iso .opts-base .op { grid-template-columns: 76px 1fr; }
+  .armador--iso .opts-base .op em img { transform: scale(1.25); }
+
+  .armador--iso .vista { padding: 0 0 var(--e-4); gap: var(--e-3); overflow: hidden; background: var(--noche); border-radius: var(--r-3); }
+  .armador--iso .vista h1 { position: absolute; z-index: 3; top: var(--e-4); left: var(--e-4); right: var(--e-4); font-size: clamp(1.9rem, 2.7vw, 2.8rem); pointer-events: none; }
+  .escena.stage { width: 100%; max-width: none; aspect-ratio: 1; overflow: hidden; perspective: 1400px; }
+  .escena::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: linear-gradient(rgb(13 9 25 / 0.7), transparent 26%), linear-gradient(to top, var(--noche), transparent 18%); }
+  .isla { position: absolute; inset: -2%; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform 0.25s ease-out; }
+  .isla img, .isla canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .armador--iso .vista__resumen { padding-inline: var(--e-4); min-height: 1.4em; }
+  @media (min-width: 900px) { .armador--iso .armador__grid { grid-template-columns: minmax(400px, 1fr) minmax(0, 1.1fr); } }
+  /* celular: el plato se queda arriba para ver caer lo que vas poniendo */
+  @media (max-width: 899px) {
+    .armador--iso .vista { position: sticky; top: var(--carpa-alto); z-index: 20; padding-bottom: 0; box-shadow: 0 14px 22px rgb(5 3 10 / 0.6); }
+    .escena.stage { aspect-ratio: auto; height: min(40svh, 78vw); }
+    .isla { inset: auto; left: 50%; top: 56%; width: max(100%, 46svh); aspect-ratio: 1; translate: -50% -50%; }
+    .armador--iso .vista h1 { top: 0.6rem; font-size: 1.55rem; }
+    .armador--iso .vista__resumen { display: none; }
+    .armador--iso .vista__total { position: absolute; z-index: 3; right: 0.7rem; bottom: 0.7rem; } .armador--iso .total { font-size: 1.4rem; padding: 0.4rem 0.7rem 0.32rem; }
+  }
+  @media (max-width: 720px) { .armador--iso .vista { top: 110px; } }
+}

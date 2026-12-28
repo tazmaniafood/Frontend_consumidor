@@ -17,7 +17,7 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],fmt
 const G={};
 $$('.op').forEach(el=>{
   const d=el.dataset;
-  (G[d.g]=G[d.g]||[]).push({el,n:el.querySelector('b').textContent,e:(im=>im?'img:'+im.getAttribute('src'):el.querySelector('em').textContent)(el.querySelector('em img')),pr:el.querySelector('.pr'),
+  (G[d.g]=G[d.g]||[]).push({el,n:el.querySelector('b').textContent,e:(im=>im?'img:'+im.getAttribute('src'):el.querySelector('em .pieza')?'pz:'+el.querySelector('b').textContent:el.querySelector('em').textContent)(el.querySelector('em img')),pr:el.querySelector('.pr'),
     p:+d.p||0,pz:d.pz?d.pz.split(',').map(Number):null,img:d.img||'',tp:(d.tp||'').split(' ').filter(Boolean),custom:d.custom==='1',layer:d.layer||'',escala:d.escala||'',ok:false});
 });
 
@@ -37,7 +37,8 @@ const price=()=>listo()?Math.max(...s.parts.map(p=>G.base[p.base].pz[s.size]))+s
 const nombre=k=>(s.n===2?'Mitad ':'Cuarto ')+(k+1);
 /* Capas de toppings (data-layer en el HTML): foto del ingrediente regado que se pone encima de la pizza.
    Los toppings sin capa se muestran con su ícono. */
-(G.ex||[]).forEach(o=>{if(o.layer)new Image().src=o.layer});
+(G.ex||[]).forEach(o=>{if(o.layer&&o.layer!=='pieza')new Image().src=o.layer});
+/* data-layer="pieza": la capa se arma regando las piezas sueltas del topping (JS/piezas.js) */
 /* cada capa va girada (y una sí, una no, volteada) para que al juntar varias no queden alineadas */
 /* orden de abajo hacia arriba: carne molida y queso primero (son los que más tapan), luego el resto */
 const FONDO=['Carne molida','Queso extra'];
@@ -48,7 +49,8 @@ const capas=p=>{
   const out=[];
   Uds.uniq(p.ex).sort((a,c)=>nivel(a)-nivel(c)).filter(i=>G.ex[i].layer).forEach((i,k)=>{
     for(let u=0,n=Uds.cnt(p.ex,i);u<n;u++){
-      const im=new Image();im.src=G.ex[i].layer;im.alt='';im.className='capa'+(u?' extra':'');
+      let im;if(G.ex[i].layer==='pieza')im=Piezas.capa(G.ex[i].n);else{im=new Image();im.src=G.ex[i].layer;im.alt=''}
+      im.className='capa'+(u?' extra':'');
       im.style.setProperty('--r',(i*67+k*41+u*137)%360+'deg');im.style.setProperty('--f',(k+u)%2?-1:1);
       if(G.ex[i].escala)im.style.setProperty('--s',G.ex[i].escala);
       im.dataset.k=i+'-'+u;out.push(im);
@@ -58,7 +60,7 @@ const capas=p=>{
 };
 const sinCapa=p=>Uds.uniq(p.ex).filter(i=>!G.ex[i].layer).map(i=>G.ex[i].e);
 /* Ícono de un topping: emoji o imagen (los que en el HTML tienen <img> dentro de <em>) */
-const ico=e=>{if(!e.startsWith('img:'))return document.createTextNode(e);const i=new Image();i.src=e.slice(4);i.alt='';i.className='ic';return i};
+const ico=e=>{if(e.startsWith('pz:')){const i=Piezas.icono(e.slice(3),1);i.classList.add('ic');return i}if(!e.startsWith('img:'))return document.createTextNode(e);const i=new Image();i.src=e.slice(4);i.alt='';i.className='ic';return i};
 const mark=(o,v)=>{o.el.classList.toggle('on',v);o.el.setAttribute('aria-pressed',v)};
 const reduce=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 

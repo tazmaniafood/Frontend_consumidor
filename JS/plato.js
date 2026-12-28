@@ -1,24 +1,25 @@
-/* Constructor genérico (salchipapas, mazorcada): especialidad + toppings extra + salsa extra.
-   Todo vive en el HTML como data-*: precio (data-p), nombre en el carrito (data-name)
-   y foto (data-img). Si la foto no existe todavía se muestra el plato con el emoji. */
+/* Constructor de salchicosteña y mazorcada: especialidad + toppings extra + salsa extra.
+   Todo vive en el HTML como data-*: precio (data-p), nombre en el carrito (data-name), foto del
+   plato (data-img) y, si la especialidad trae algo de más que la foto no muestra, data-lleva
+   ("Camarones,Tocineta"): esas piezas caen solas. El dibujo lo hace JS/iso.js. */
 (()=>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],fmt=n=>'$'+n.toFixed(2);
 const G={base:[],ex:[],sa:[]};
-$$('.op').forEach(el=>{const d=el.dataset;G[d.g].push({el,n:el.querySelector('b').textContent,full:d.name||el.querySelector('b').textContent,p:+d.p||0,img:d.img||'',ok:false})});
+$$('.op').forEach(el=>{const d=el.dataset;G[d.g].push({el,n:el.querySelector('b').textContent,full:d.name||el.querySelector('b').textContent,p:+d.p||0,img:d.img||'',lleva:(d.lleva||'').split(',').filter(Boolean)})});
 const fresh=()=>({base:0,ex:[],sa:[],q:1});
 let s=fresh(),shown='';
 const price=()=>G.base[s.base].p+s.ex.reduce((t,i)=>t+G.ex[i].p,0)+s.sa.reduce((t,i)=>t+G.sa[i].p,0);
 const mark=(o,v)=>{o.el.classList.toggle('on',v);o.el.setAttribute('aria-pressed',v)};
-const thumb=src=>{const i=new Image();i.src=src;i.alt='';return i};
-G.base.forEach(o=>{if(!o.img)return;const im=new Image();im.onload=()=>{o.ok=true;o.el.querySelector('em').replaceChildren(thumb(o.img));if(G.base[s.base]===o)paint()};im.src=o.img});
+G.base.forEach(o=>{if(!o.img)return;const im=new Image();im.src=o.img;im.alt='';const l=o.lleva[0]&&window.Piezas?[Piezas.icono(o.lleva[0],1)]:[];o.el.querySelector('em').replaceChildren(im,...l)});
+const cuenta=(a,L)=>Uds.uniq(a).map(i=>[L[i].n,Uds.cnt(a,i)]);
 function paint(){
-  const b=G.base[s.base],z=$('#pz'),img=$('#pzImg');
+  const b=G.base[s.base],img=$('#pzImg');
   G.base.forEach((o,i)=>mark(o,s.base===i));
   G.ex.forEach((o,i)=>{const c=Uds.cnt(s.ex,i);mark(o,c>0);Uds.paint(o.el,c)});
   G.sa.forEach((o,i)=>{const c=Uds.cnt(s.sa,i);mark(o,c>0);Uds.paint(o.el,c)});
-  z.classList.toggle('has-img',b.ok);
-  if(b.ok&&shown!==b.img){img.src=b.img;img.alt=b.full;shown=b.img;img.classList.remove('swap');void img.offsetWidth;img.classList.add('swap')}
-  if(!b.ok){img.removeAttribute('src');img.alt='';shown=''}
+  if(shown!==b.img){img.src=b.img;shown=b.img}
+  img.alt=b.full;
+  window.Iso?.poner({ex:cuenta(s.ex,G.ex),sa:cuenta(s.sa,G.sa),lleva:b.lleva});
   const t=price();
   $('#tot').textContent=fmt(t);
   $('#pvSub').textContent=[b.full,s.ex.length?'Extra: '+Uds.names(s.ex,G.ex).join(', '):'',s.sa.length?'Salsas: '+Uds.names(s.sa,G.sa).join(', '):''].filter(Boolean).join(' · ');
@@ -37,7 +38,7 @@ document.addEventListener('click',e=>{
     if(s.ex.length)lines.push('Extra: '+Uds.names(s.ex,G.ex).join(', '));
     if(s.sa.length)lines.push('Salsas: '+Uds.names(s.sa,G.sa).join(', '));
     Cart.add({name:b.full,lines:lines.length?lines:['Sin extras'],unit:price(),q:s.q});
-    s=fresh();paint();
+    s=fresh();paint();window.Iso?.listo();
   }
 });
 paint();
