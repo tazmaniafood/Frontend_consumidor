@@ -38,19 +38,16 @@
     a.style.zIndex = i + 2;
     if (!i) return;
     const antes = af[i - 1], t = i - 1;
-    /* lo servido se va empujado por la mesa */
-    tl.to($('.afiche__tx', antes).children, { opacity: 0, y: -22, duration: 0.2, ease: 'power2.in', stagger: 0.02 }, t)
-      .to($('.servido', antes), { x: () => innerWidth * 1.1, duration: 0.42, ease: 'power2.in' }, t)
-      /* llega la pizza girando, y las bebidas caen al lado una por una */
-      .from($('.servido__pizza', a), { y: () => -innerHeight, duration: 0.42, ease: 'power2.in' }, t + 0.22)
-      .from($('.giro img', a), { rotation: -230, duration: 0.7, ease: 'power3.out' }, t + 0.24)
-      .to($('.servido__pizza', a), { y: 7, duration: 0.05, ease: 'power2.out' }, t + 0.64).to($('.servido__pizza', a), { y: 0, duration: 0.16, ease: 'back.out(3)' }, t + 0.69)
-      .from($$('.beb', a), { y: () => -innerHeight, duration: 0.3, ease: 'power2.in', stagger: 0.09 }, t + 0.46)
-      .from($('.afiche__tx', a).children, { opacity: 0, y: 40, duration: 0.32, ease: 'power3.out', stagger: 0.05 }, t + 0.5);
+    /* se camina a la mesa siguiente: la foto nueva entra tapando a la otra, y las dos se
+       corren a distinta velocidad para que la calle tenga fondo */
+    tl.to($('.afiche__tx', antes).children, { opacity: 0, x: -50, duration: 0.24, ease: 'power2.in', stagger: 0.03 }, t)
+      .fromTo(a, { xPercent: 100 }, { xPercent: 0, duration: 0.8, ease: 'power3.inOut' }, t + 0.04)
+      .fromTo($('.afiche__foto', a), { xPercent: -55 }, { xPercent: 0, duration: 0.8, ease: 'power3.inOut' }, t + 0.04)
+      .to($('.afiche__foto', antes), { xPercent: -30, duration: 0.8, ease: 'power3.inOut' }, t + 0.04)
+      .from($('.afiche__tx', a).children, { opacity: 0, x: 70, duration: 0.36, ease: 'power3.out', stagger: 0.06 }, t + 0.5);
   });
-  /* el primero llega a la mesa mientras aparece la sección */
-  gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: vit, start: 'top 85%', end: () => 'top ' + $('.carpa').offsetHeight, scrub: true } })
-    .from($('.servido', af[0]), { yPercent: 40, scale: 0.86 }, 0).from($('.giro img', af[0]), { rotation: -140 }, 0);
+  /* la primera mesa se acerca mientras aparece la sección */
+  gsap.from($('.afiche__foto img', af[0]), { scale: 1.22, transformOrigin: '75% 70%', ease: 'none', scrollTrigger: { trigger: vit, start: 'top bottom', end: () => 'top ' + $('.carpa').offsetHeight, scrub: true } });
   let actual = 0, meta = 0, corriendo = null;
   /* solo se pintan los afiches que están a la vista en este instante */
   function pintar() { const t = tl.time(), a = Math.floor(t + 0.001), b = Math.ceil(t - 0.001); af.forEach((x, i) => { x.style.visibility = i === a || i === b ? 'visible' : 'hidden'; }); }
@@ -122,18 +119,21 @@
     else { const k = Math.round((y - st.start) / (st.end - st.start) * (N - 1)); if (k !== meta) { meta = k; avanzar(); } }
   }, { passive: true });
   af.forEach((x, i) => { x.inert = i !== 0; }); pintar();
-  /* el filómetro manda directo a un combo */
+  /* para abrir un combo directo desde un enlace o una prueba: PaloFilo.sirve(0, 1 o 2) */
   window.PaloFilo = { sirve: k => { enlace = performance.now(); saltarA(k); scrollTo({ top: sitio(k), behavior: 'instant' }); yAntes = scrollY; } };
   /* las fotos se descargan y decodifican antes de que toquen */
-  new IntersectionObserver(([e], o) => { if (!e.isIntersecting) return; o.disconnect(); $$('.giro img', vit).forEach(im => { im.loading = 'eager'; im.decode?.().catch(() => {}); }); }, { rootMargin: '150% 0px' }).observe(vit);
+  new IntersectionObserver(([e], o) => { if (!e.isIntersecting) return; o.disconnect(); $$('.afiche__foto img', vit).forEach(im => { im.loading = 'eager'; im.decode?.().catch(() => {}); }); }, { rootMargin: '150% 0px' }).observe(vit);
   /* mientras se ven los afiches, cada uno trae su botón: la barra del pulgar se esconde */
   ScrollTrigger.create({ trigger: vit, start: 'top 60%', end: 'bottom 70%', toggleClass: { targets: html, className: 'en-vitrina' } });
-  ScrollTrigger.create({ trigger: '.filometro', start: 'top 55%', end: 'bottom 60%', toggleClass: { targets: html, className: 'en-filo' } });
-  /* ---------- 3. Menú y combos se mueven en inicio.js (responden al toque, no al scroll) ---------- */
+
+  /* ---------- 3. Mostrador y la cuadra ---------- */
   [['.mostrador', 'en-menu'], ['.recos', 'en-mesa']].forEach(([q, c]) => ScrollTrigger.create({ trigger: q, start: 'top 60%', end: 'bottom 60%', toggleClass: { targets: html, className: c } }));
 
   /* los platos llegan girando al mostrador, uno tras otro */
   gsap.from('.plato__foto', { y: 90, rotation: -50, opacity: 0, duration: 0.9, ease: 'power4.out', stagger: 0.09, scrollTrigger: { trigger: '.mostrador__lista', start: 'top 82%', once: true } });
+
+  /* en la cuadra, cada plato se arrima a la mesa */
+  gsap.from('.casa__foto', { clipPath: 'inset(100% 0 0 0)', duration: 0.9, ease: 'power4.out', stagger: 0.1, clearProps: 'clipPath', scrollTrigger: { trigger: '.cuadra', start: 'top 80%', once: true } });
 
   addEventListener('load', () => ScrollTrigger.refresh());
   document.fonts?.ready.then(() => ScrollTrigger.refresh());

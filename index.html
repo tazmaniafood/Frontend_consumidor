@@ -16,9 +16,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="Styles/palfilo.css?v=155">
-<link rel="stylesheet" href="Styles/inicio.css?v=155">
-<link rel="stylesheet" href="Styles/checkout.css?v=155">
+<link rel="stylesheet" href="Styles/palfilo.css?v=156">
+<link rel="stylesheet" href="Styles/inicio.css?v=156">
+<link rel="stylesheet" href="Styles/checkout.css?v=156">
 </head>
 <body class="noche">
 <a class="sr" href="#contenido"><span class="es">Saltar al contenido</span><span class="en">Skip to content</span></a>
@@ -37,7 +37,7 @@
     <picture class="portada__mesa" aria-hidden="true"><source media="(max-aspect-ratio: 4/5)" srcset="https://d2ol7oe51mr4n9.cloudfront.net/user_3O5JYrC8dETzxDj2P7PF1ITkvZV/5986cdc2-914f-44bc-a92b-44dda7b1d75e.webp"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3O5JYrC8dETzxDj2P7PF1ITkvZV/fe05467c-aadc-4c1a-a605-0104400dbd33.webp" alt="" fetchpriority="high"></picture>
     <div class="portada__pie">
       <p class="portada__bajada"><span class="es">Salchicosteñas, pizza y mazorcada como las comemos en la Costa colombiana.</span><span class="en">Loaded fries, pizza and corn bowls, the way we eat them on Colombia’s coast.</span></p>
-      <a class="btn btn--primario portada__btn" id="pedirPortada" href="#menu"><span class="es">Pedir ahora</span><span class="en">Order now</span></a>
+      <a class="flecha portada__btn" id="pedirPortada" href="#menu"><span class="es">Pedir ahora</span><span class="en">Order now</span></a>
     </div>
   </section>
 
@@ -54,63 +54,67 @@
 
   <section class="recos" id="recomendados" aria-labelledby="t-recos">
     <h2 class="plana titulo" id="t-recos"><span class="es">Si no sabes qué pedir</span><span class="en">Not sure what to get?</span></h2>
-    <div class="recos__rueda">
-      <button class="reco" type="button" data-reco="0" data-pos="0" aria-label="Salchicosteña La Rebosá"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3O5JYrC8dETzxDj2P7PF1ITkvZV/2f5d45ce-a23c-4ddd-b6ab-af39c92277f9.webp" alt="" width="1200" height="1200" loading="lazy"></button>
-      <button class="reco" type="button" data-reco="1" data-pos="1" aria-label="Pizza La 4K"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3O5JYrC8dETzxDj2P7PF1ITkvZV/b4ceae8e-1803-4d99-8c50-f1ea973a5739.webp" alt="" width="1200" height="1200" loading="lazy"></button>
-      <button class="reco" type="button" data-reco="2" data-pos="2" aria-label="La Mazorcada de la Esquina"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3O5JYrC8dETzxDj2P7PF1ITkvZV/7a76f392-773a-4640-916f-1bf6a98619b3.webp" alt="" width="1200" height="1200" loading="lazy"></button>
-      <button class="reco" type="button" data-reco="3" data-pos="-1" aria-label="Salchicosteña La Pa’l Filo"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3O5JYrC8dETzxDj2P7PF1ITkvZV/07e83051-a8df-4ef5-9a30-4d679d1c4bf6.webp" alt="" width="1200" height="1200" loading="lazy"></button>
-    </div>
-    <div class="recos__tx" aria-live="polite">
-      <article class="ficha on" data-ficha="0">
+    <ul class="cuadra" role="list">
+      <li class="casa casa--rebosa">
+        <div class="casa__foto"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3O5JYrC8dETzxDj2P7PF1ITkvZV/22ce89de-8f2f-4007-a98a-6c14ed1f16ea.webp" alt="" width="1200" height="1600" loading="lazy"></div>
         <h3 class="letrero">La Rebosá</h3>
-        <p><span class="es">Salchicosteña con camarones y tocineta. La más llena de la casa.</span><span class="en">Loaded fries with shrimp and bacon. The fullest one we make.</span></p>
-        <a class="tiquete" href="Pages/salchipapas.html?esp=La%20Rebos%C3%A1"><b class="tiquete__precio"><small>$</small>19</b><span class="tiquete__ir"><span class="es">Pedir</span><span class="en">Order</span></span></a>
-      </article>
-      <article class="ficha" data-ficha="1" inert>
+        <div class="casa__zocalo">
+          <p><span class="es">Salchicosteña con camarones y tocineta. La más llena de la casa.</span><span class="en">Loaded fries with shrimp and bacon. The fullest one we make.</span></p>
+          <div class="tablas"><b class="costo"><small>$</small>19</b><a class="flecha" href="Pages/salchipapas.html?esp=La%20Rebos%C3%A1"><span class="es">Pedir</span><span class="en">Order</span><span class="sr"> La Rebosá</span></a></div>
+        </div>
+      </li>
+      <li class="casa casa--4k">
+        <div class="casa__foto"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3O5JYrC8dETzxDj2P7PF1ITkvZV/34955e50-6c0b-4d2a-b123-051301b80c21.webp" alt="" width="1200" height="1600" loading="lazy"></div>
         <h3 class="letrero">La 4K</h3>
-        <p><span class="es">Pizza con carne de res, pollo, chorizo, tocino, jamón y queso.</span><span class="en">Pizza with beef, chicken, chorizo, bacon, ham and cheese.</span></p>
-        <a class="tiquete" href="Pages/pizza.html?esp=La%204K"><b class="tiquete__precio"><small>$</small>22</b><span class="tiquete__ir"><span class="es">Pedir</span><span class="en">Order</span></span></a>
-      </article>
-      <article class="ficha" data-ficha="2" inert>
+        <div class="casa__zocalo">
+          <p><span class="es">Pizza con carne de res, pollo, chorizo, tocino, jamón y queso.</span><span class="en">Pizza with beef, chicken, chorizo, bacon, ham and cheese.</span></p>
+          <div class="tablas"><b class="costo"><small>$</small>22</b><a class="flecha" href="Pages/pizza.html?esp=La%204K"><span class="es">Pedir</span><span class="en">Order</span><span class="sr"> La 4K</span></a></div>
+        </div>
+      </li>
+      <li class="casa casa--mazorca">
+        <div class="casa__foto"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3O5JYrC8dETzxDj2P7PF1ITkvZV/7928d767-a7c0-4c33-bf65-db2f7fc62432.webp" alt="" width="1200" height="1600" loading="lazy"></div>
         <h3 class="letrero">La Mazorcada</h3>
-        <p><span class="es">La de la esquina: maíz desgranado con carne, pollo, chorizo, lechuga y queso.</span><span class="en">Corn off the cob with beef, chicken, chorizo, lettuce and grated cheese.</span></p>
-        <a class="tiquete" href="Pages/mazorcada.html"><b class="tiquete__precio"><small>$</small>16</b><span class="tiquete__ir"><span class="es">Pedir</span><span class="en">Order</span></span></a>
-      </article>
-      <article class="ficha" data-ficha="3" inert>
+        <div class="casa__zocalo">
+          <p><span class="es">Maíz desgranado con carne, pollo, chorizo, lechuga y queso.</span><span class="en">Corn off the cob with beef, chicken, chorizo, lettuce and cheese.</span></p>
+          <div class="tablas"><b class="costo"><small>$</small>16</b><a class="flecha" href="Pages/mazorcada.html"><span class="es">Pedir</span><span class="en">Order</span><span class="sr"> La Mazorcada</span></a></div>
+        </div>
+      </li>
+      <li class="casa casa--clasica">
+        <div class="casa__foto"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3O5JYrC8dETzxDj2P7PF1ITkvZV/8aa2dda1-1dcb-4b17-be10-e1fa3d1a366f.webp" alt="" width="1200" height="1600" loading="lazy"></div>
         <h3 class="letrero">La Pa’l Filo</h3>
-        <p><span class="es">La salchicosteña clásica: papas, salchicha, pollo, carne, maíz, lechuga y queso.</span><span class="en">Our classic loaded fries: sausage, chicken, beef, corn, lettuce and cheese.</span></p>
-        <a class="tiquete" href="Pages/salchipapas.html"><b class="tiquete__precio"><small>$</small>16</b><span class="tiquete__ir"><span class="es">Pedir</span><span class="en">Order</span></span></a>
-      </article>
-      <button class="recos__flecha recos__flecha--antes" type="button" data-mover="-1"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr"><span class="es">Plato anterior</span><span class="en">Previous dish</span></span></button>
-      <button class="recos__flecha recos__flecha--despues" type="button" data-mover="1"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr"><span class="es">Plato siguiente</span><span class="en">Next dish</span></span></button>
-    </div>
+        <div class="casa__zocalo">
+          <p><span class="es">La salchicosteña clásica: papas, salchicha, pollo, carne, lechuga y queso.</span><span class="en">Our classic loaded fries: sausage, chicken, beef, lettuce and cheese.</span></p>
+          <div class="tablas"><b class="costo"><small>$</small>16</b><a class="flecha" href="Pages/salchipapas.html"><span class="es">Pedir</span><span class="en">Order</span><span class="sr"> La Pa’l Filo</span></a></div>
+        </div>
+      </li>
+    </ul>
   </section>
 
   <section class="vitrina" id="combos" aria-labelledby="t-combos">
     <div class="vitrina__marco">
       <h2 class="plana vitrina__pregunta" id="t-combos"><span class="es">Combos: ¿cuántos son?</span><span class="en">Combos: how many of you?</span></h2>
       <article class="afiche" data-afiche="0">
-        <div class="servido" aria-hidden="true"><div class="servido__pizza"><span class="servido__plano"><span class="giro"><img src="IMG/Pizzas/tropical.webp?v=82" alt="" width="1000" height="1000" loading="lazy"></span></span></div><div class="servido__beb"><i class="beb beb--pepsi"></i></div></div>
+        <picture class="afiche__foto" aria-hidden="true"><source media="(max-width: 899px), (max-width: 1099px) and (orientation: portrait)" srcset="https://d2ol7oe51mr4n9.cloudfront.net/user_3O5JYrC8dETzxDj2P7PF1ITkvZV/3fa26d4c-f6d5-4070-b611-6ee427203f50.webp"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3O5JYrC8dETzxDj2P7PF1ITkvZV/d2204a35-3964-4b53-ac2a-64577a93bf48.webp" alt="" width="2200" height="1238" loading="lazy"></picture>
         <div class="afiche__tx">
           <h3 class="letrero afiche__nombre" style="--letras:7"><span class="es">Yo solo</span><span class="en">Just me</span></h3>
           <p><span class="es">Pizza Tropical Personal y una Pepsi en lata.</span><span class="en">Personal Tropical pizza and a can of Pepsi.</span></p>
-          <button class="tiquete" type="button" data-combo="Combo parcero" data-lineas="Pizza Tropical Personal|Pepsi en lata" data-precio="17.50"><b class="tiquete__precio"><small>$</small>17.50</b><span class="tiquete__ir"><span class="es">Agregar</span><span class="en">Add</span></span></button>
+          <div class="tablas"><b class="costo"><small>$</small>17<small>.50</small></b><button class="flecha" type="button" data-combo="Combo parcero" data-lineas="Pizza Tropical Personal|Pepsi en lata" data-precio="17.50"><span class="es">Agregar</span><span class="en">Add</span></button></div>
         </div>
       </article>
       <article class="afiche" data-afiche="1">
-        <div class="servido" aria-hidden="true"><div class="servido__pizza"><span class="servido__plano"><span class="giro"><img src="IMG/Pizzas/ay-dios-mio.webp?v=82" alt="" width="1000" height="1000" loading="lazy"></span></span></div><div class="servido__beb"><i class="beb beb--sprite"></i><i class="beb beb--sprite"></i></div></div>
+        <picture class="afiche__foto" aria-hidden="true"><source media="(max-width: 899px), (max-width: 1099px) and (orientation: portrait)" srcset="https://d2ol7oe51mr4n9.cloudfront.net/user_3O5JYrC8dETzxDj2P7PF1ITkvZV/048cc06f-51f6-4472-8cc4-c58b0526c71e.webp"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3O5JYrC8dETzxDj2P7PF1ITkvZV/44484e79-2033-4c1a-b0ac-4bebf6c7225a.webp" alt="" width="2200" height="1238" loading="lazy"></picture>
         <div class="afiche__tx">
           <h3 class="letrero afiche__nombre" style="--letras:9"><span class="es">Somos dos</span><span class="en">Two of us</span></h3>
           <p><span class="es">Pizza Ay Dios Mío Medium y dos Sprite en lata.</span><span class="en">Medium Ay Dios Mío pizza and two cans of Sprite.</span></p>
-          <button class="tiquete" type="button" data-combo="Combo ¡ay Dios mío!" data-lineas="Pizza Ay Dios Mío Medium|2 Sprite en lata" data-precio="27.00"><b class="tiquete__precio"><small>$</small>27.00</b><span class="tiquete__ir"><span class="es">Agregar</span><span class="en">Add</span></span></button>
+          <div class="tablas"><b class="costo"><small>$</small>27</b><button class="flecha" type="button" data-combo="Combo ¡ay Dios mío!" data-lineas="Pizza Ay Dios Mío Medium|2 Sprite en lata" data-precio="27.00"><span class="es">Agregar</span><span class="en">Add</span></button></div>
         </div>
       </article>
       <article class="afiche" data-afiche="2">
-        <div class="servido" aria-hidden="true"><div class="servido__pizza"><span class="servido__plano"><span class="giro"><img src="IMG/Pizzas/hawaiana.webp?v=82" alt="" width="1000" height="1000" loading="lazy"></span></span></div><div class="servido__beb"><i class="beb beb--coca beb--botella" style="--bx:2"></i></div></div>
+        <picture class="afiche__foto" aria-hidden="true"><source media="(max-width: 899px), (max-width: 1099px) and (orientation: portrait)" srcset="https://d2ol7oe51mr4n9.cloudfront.net/user_3O5JYrC8dETzxDj2P7PF1ITkvZV/909d8d47-ecfe-4056-a884-6350aa044622.webp"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3O5JYrC8dETzxDj2P7PF1ITkvZV/97dda1e8-6810-4cae-a041-7964512d769d.webp" alt="" width="2200" height="1238" loading="lazy"></picture>
         <div class="afiche__tx">
           <h3 class="letrero afiche__nombre" style="--letras:9"><span class="es">Todo <br>el parche</span><span class="en">The whole <br>crew</span></h3>
           <p><span class="es">Pizza Hawaiana Familiar y una Coca-Cola de 2 L.</span><span class="en">Family Hawaiian pizza and a 2 L Coca-Cola.</span></p>
-          <button class="tiquete" type="button" data-combo="Combo parche" data-lineas="Pizza Hawaiana Familiar|Coca-Cola 2 L" data-precio="29.50"><b class="tiquete__precio"><small>$</small>29.50</b><span class="tiquete__ir"><span class="es">Agregar</span><span class="en">Add</span></span></button>
+          <div class="tablas"><b class="costo"><small>$</small>29<small>.50</small></b><button class="flecha" type="button" data-combo="Combo parche" data-lineas="Pizza Hawaiana Familiar|Coca-Cola 2 L" data-precio="29.50"><span class="es">Agregar</span><span class="en">Add</span></button></div>
         </div>
       </article>
     </div>
@@ -124,20 +128,7 @@
       <article class="tesela tesela--dice" aria-live="polite"><p class="tesela__chico"><span class="es">Habla costeño</span><span class="en">Speak costeño</span></p><h3 class="plana" id="palabra">Filo</h3><p id="significa"><span class="es">Hambre, pero de la brava.</span><span class="en">Hunger. The serious kind.</span></p><button type="button" class="btn-texto" id="otraPalabra"><span class="es">Otra palabra</span><span class="en">Another word</span></button></article>
       <article class="tesela tesela--pizza"><img src="IMG/Pizzas/californiana.webp?v=82" alt="" width="1000" height="1000" loading="lazy"><h3 class="plana"><span class="es">Pizza de barrio</span><span class="en">Neighborhood pizza</span></h3></article>
       <article class="tesela tesela--cepa"><h3 class="plana"><span class="es">De pura cepa</span><span class="en">The real deal</span></h3><p><span class="es">Sabor, palabras y recetas de la Costa de verdad. Si un costeño lo prueba, lo reconoce.</span><span class="en">Real flavors, words and recipes from the Coast. Anyone from back home knows it at first bite.</span></p></article>
-      <article class="tesela tesela--ven"><h3 class="plana"><span class="es">Miércoles a domingo, de 6 a 11 pm</span><span class="en">Wednesday to Sunday, 6 to 11 pm</span></h3><p>San José, California</p><a class="btn btn--grande" href="#menu"><span class="es">Pedir ahora</span><span class="en">Order now</span></a></article>
-    </div>
-  </section>
-
-  <section class="filometro" id="filometro" aria-labelledby="t-filo">
-    <div class="envoltura filometro__grid">
-      <div class="filometro__tx">
-        <h2 class="plana titulo" id="t-filo"><span class="es">¿Cuánto filo tienes?</span><span class="en">How much filo you got?</span></h2>
-        <p><span class="es">Filo es hambre, pero de la brava. Toca las pizzas que te comerías ya y súbelo a tus historias.</span><span class="en">Filo is Colombian slang for hunger, the serious kind. Tap how many pizzas you could eat right now and post it to your story.</span></p>
-        <div class="nivel" id="nivelFilo" role="radiogroup" aria-labelledby="t-filo"><button type="button" role="radio" aria-checked="false" data-nivel="1"><img src="IMG/Pizzas/hawaiana.webp?v=82" alt="" width="1000" height="1000" loading="lazy"><span class="sr"><span class="es">Un filito</span><span class="en">A little</span></span></button><button type="button" role="radio" aria-checked="false" data-nivel="2"><img src="IMG/Pizzas/ay-dios-mio.webp?v=82" alt="" width="1000" height="1000" loading="lazy"><span class="sr"><span class="es">Tengo filo</span><span class="en">Got filo</span></span></button><button type="button" role="radio" aria-checked="true" data-nivel="3"><img src="IMG/Pizzas/la-4k.webp?v=82" alt="" width="1000" height="1000" loading="lazy"><span class="sr"><span class="es">Filo del bueno</span><span class="en">Serious filo</span></span></button><button type="button" role="radio" aria-checked="false" data-nivel="4"><img src="IMG/Pizzas/californiana.webp?v=82" alt="" width="1000" height="1000" loading="lazy"><span class="sr"><span class="es">Cule filo</span><span class="en">Cule filo</span></span></button><button type="button" role="radio" aria-checked="false" data-nivel="5"><img src="IMG/Pizzas/tropical.webp?v=82" alt="" width="1000" height="1000" loading="lazy"><span class="sr"><span class="es">Me muero del filo</span><span class="en">Dying of filo</span></span></button></div>
-        <div class="filometro__acc"><button class="btn btn--primario btn--grande" type="button" id="subirFilo"><span class="es">Compartir mi filo</span><span class="en">Share my filo</span></button><button class="btn btn--linea btn--grande" type="button" id="otraPizza"><span class="es">Cambiar pizza</span><span class="en">Swap pizza</span></button></div>
-        <p class="filometro__reco" id="recoFilo"></p>
-      </div>
-      <div class="pegado"><canvas id="historia" width="1080" height="1920" role="img" aria-label="Afiche para historias de Instagram"></canvas></div>
+      <article class="tesela tesela--ven"><h3 class="plana"><span class="es">Miércoles a domingo, de 6 a 11 pm</span><span class="en">Wednesday to Sunday, 6 to 11 pm</span></h3><p>San José, California</p><a class="flecha" href="#menu"><span class="es">Pedir ahora</span><span class="en">Order now</span></a></article>
     </div>
   </section>
 </main>
@@ -163,16 +154,15 @@
 </aside>
 <template id="tpl-item"><div class="linea-pedido"><div class="fila"><b class="nm"></b><span class="pt"></span></div><p class="ln"></p><div class="fila"><div class="contador"><button type="button" data-c="-1" aria-label="Uno menos">−</button><span class="qn"></span><button type="button" data-c="1" aria-label="Uno más">+</button></div><button class="btn-texto" type="button" data-c="del"><span class="es">Quitar</span><span class="en">Remove</span></button></div></div></template>
 <div class="aviso" id="toast" role="status"><span class="es">Agregado al carrito</span><span class="en">Added to cart</span></div>
-<script src="JS/cart.js?v=155"></script>
-<script src="JS/recarga.js?v=155"></script>
+<script src="JS/cart.js?v=156"></script>
+<script src="JS/recarga.js?v=156"></script>
 <script src="JS/lib/gsap.min.js"></script>
 <script src="JS/lib/ScrollTrigger.min.js"></script>
-<script src="JS/noche.js?v=155"></script>
-<script src="JS/inicio.js?v=155"></script>
-<script src="JS/escenas.js?v=155"></script>
-<script src="JS/filometro.js?v=155"></script>
-<script src="JS/checkout.js?v=155"></script>
-<script src="JS/horario.js?v=155"></script>
-<script src="JS/telon.js?v=155"></script>
+<script src="JS/noche.js?v=156"></script>
+<script src="JS/inicio.js?v=156"></script>
+<script src="JS/escenas.js?v=156"></script>
+<script src="JS/checkout.js?v=156"></script>
+<script src="JS/horario.js?v=156"></script>
+<script src="JS/telon.js?v=156"></script>
 </body>
 </html>

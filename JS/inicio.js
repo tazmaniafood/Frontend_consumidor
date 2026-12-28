@@ -16,32 +16,6 @@
 
   const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* Recomendados: avanza sola cada CADA ms mientras se ve. Si la persona la toca, manda ella y ya
-     no se mueve sola. Con flechas, tocando un plato de los lados o deslizando el dedo. */
-  const CADA = 4200, recos = [...document.querySelectorAll('.reco')], fichas = [...document.querySelectorAll('.ficha')], zona = document.querySelector('.recos');
-  if (zona) {
-    let frente = 0, reloj = null, manda = quieto, visto = false; const n = recos.length;
-    const alFrente = k => {
-      frente = (k + n) % n;
-      recos.forEach((p, i) => { const d = (i - frente + n) % n; p.dataset.pos = d === n - 1 ? -1 : d; p.tabIndex = p.dataset.pos === '2' ? -1 : 0; });
-      fichas.forEach((f, i) => { f.classList.toggle('on', i === frente); f.inert = i !== frente; });
-      if (!quieto) recos[frente].querySelector('img').animate([{ transform: 'none' }, { transform: 'translateY(-7%) rotate(-2.5deg)', offset: 0.4 }, { transform: 'translateY(1%) scale(1.015, 0.985)', offset: 0.78 }, { transform: 'none' }], { duration: 760, easing: 'ease-in-out' });
-    };
-    const parar = () => { clearInterval(reloj); reloj = null; };
-    const seguir = () => { parar(); if (!manda && visto && !document.hidden) reloj = setInterval(() => alFrente(frente + 1), CADA); };
-    const mover = k => { manda = true; parar(); alFrente(k); };
-    zona.addEventListener('click', e => {
-      const f = e.target.closest('[data-mover]'), p = e.target.closest('.reco');
-      if (f) mover(frente + +f.dataset.mover);
-      else if (p) { const i = +p.dataset.reco; if (i === frente) fichas[i].querySelector('a').click(); else mover(i); }
-    });
-    zona.addEventListener('mouseenter', parar); zona.addEventListener('mouseleave', seguir);
-    let x0 = 0, y0 = 0; zona.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
-    zona.addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4) mover(frente + (dx < 0 ? 1 : -1)); }, { passive: true });
-    document.addEventListener('visibilitychange', seguir);
-    if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { visto = e.isIntersecting; seguir(); }, { threshold: 0.45 }).observe(zona);
-  }
-
   /* Conócenos: diccionario costeño. Para sumar una palabra, agrega una línea. */
   const en = document.documentElement.lang === 'en';
   const PALABRAS = [

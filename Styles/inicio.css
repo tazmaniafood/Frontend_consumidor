@@ -1,14 +1,13 @@
 /* =====================================================================
    Pa'l Filo · Inicio: la esquina de noche
-   portada (la comida servida en una calle de la Costa) → mostrador → recomendados → vitrina (combos con el scroll)
-   → mostrador con los cuatro platos → combos en la mesa → conócenos → filómetro.
+   portada (la comida servida en una calle de la Costa) → mostrador (los cuatro platos)
+   → recomendados (la cuadra) → vitrina (combos con el scroll) → conócenos.
    Regla: todo es fotografía. No se mezclan dibujos ni íconos con la comida.
    La página es una sola noche: fondo oscuro de foto, luz de bombillo y UN color,
    el mango, para lo que se toca. El movimiento vive en JS/noche.js y JS/escenas.js.
    Las fotos de ambiente están en estas variables y en index.html.
    ===================================================================== */
 :root {
-  --foto-pared: url("https://d2ol7oe51mr4n9.cloudfront.net/user_3O5JYrC8dETzxDj2P7PF1ITkvZV/9476ea39-2304-4df5-b143-d0d1df1bc2be.webp");
   --foto-platos: url("https://d2ol7oe51mr4n9.cloudfront.net/user_3O5JYrC8dETzxDj2P7PF1ITkvZV/fe05467c-aadc-4c1a-a605-0104400dbd33.webp"); /* salchicosteña | pizza | mazorcada, recortadas */
   --foto-calle: url("https://d2ol7oe51mr4n9.cloudfront.net/user_3O5JYrC8dETzxDj2P7PF1ITkvZV/7893746d-21d3-4cc7-ab5e-66b04b6ced8a.webp");
   --foto-salchi: url("https://d2ol7oe51mr4n9.cloudfront.net/user_3O5JYrC8dETzxDj2P7PF1ITkvZV/07e83051-a8df-4ef5-9a30-4d679d1c4bf6.webp");
@@ -47,71 +46,52 @@
   /* texto y botón van juntos, centrados debajo de la comida */
   .portada__pie { position: absolute; left: var(--lado); right: var(--lado); bottom: clamp(1.1rem, 3svh, 2.2rem); display: flex; justify-content: center; align-items: center; gap: clamp(1.4rem, 2.6vw, 2.6rem); }
   .portada__bajada { max-width: 33ch; font-weight: 800; font-size: clamp(1.15rem, 0.85rem + 0.75vw, 1.6rem); line-height: 1.25; text-align: right; text-wrap: balance; }
-  .portada__btn.btn { flex: none; min-height: 68px; padding: 0.3rem 2.4rem 0.1rem; border: 0; border-radius: 16px; font-size: clamp(1.45rem, 1.1rem + 0.7vw, 1.9rem); }
+  .portada__btn { flex: none; min-height: 72px; font-size: clamp(1.45rem, 1.1rem + 0.7vw, 1.9rem); }
   .noche .btn { box-shadow: none; } .noche .btn:hover { box-shadow: none; translate: 0 -2px; } .noche .btn--primario:hover { filter: brightness(1.08); }
 
-  /* ---------- Tiquete: precio y botón en una sola pieza ----------
-     Como el tiquete del pedido: a la izquierda cuánto vale, a la derecha lo que se toca,
-     con las muescas de donde se arranca. Lo usan los recomendados y los combos. */
-  .tiquete { --m: 9px; display: inline-flex; align-items: stretch; padding: 0; border: 0; background: none; cursor: pointer; text-decoration: none; font-family: var(--f-letrero); color: var(--noche); }
-  .tiquete > * { display: grid; align-items: center; -webkit-mask: radial-gradient(circle var(--m) at var(--x) 0, #0000 97%, #000) 0 0 / 100% 51% no-repeat, radial-gradient(circle var(--m) at var(--x) 100%, #0000 97%, #000) 0 100% / 100% 51% no-repeat; mask: radial-gradient(circle var(--m) at var(--x) 0, #0000 97%, #000) 0 0 / 100% 51% no-repeat, radial-gradient(circle var(--m) at var(--x) 100%, #0000 97%, #000) 0 100% / 100% 51% no-repeat; }
-  .tiquete__precio { --x: 100%; grid-auto-flow: column; align-items: start !important; gap: 0.08em; padding: 0.42em 0.62em 0.3em 0.55em; border-radius: 12px 0 0 12px; background: var(--crema); font-weight: 400; font-size: clamp(2.3rem, 1.5rem + 1.7vw, 3.4rem); line-height: 1; font-variant-numeric: tabular-nums; }
-  .tiquete__precio small { margin-top: 0.12em; font-size: 0.5em; }
-  .tiquete__ir { --x: 0%; position: relative; padding: 0.2rem 1.7rem 0; border-radius: 0 12px 12px 0; background: var(--mango-deg); font-size: clamp(1.35rem, 1.1rem + 0.5vw, 1.7rem); text-transform: uppercase; letter-spacing: 0.02em; }
-  .tiquete__ir::before { content: ""; position: absolute; left: -1px; top: 14px; bottom: 14px; border-left: 2.5px dashed rgb(13 9 25 / 0.45); }
-  .tiquete__ir { transition: filter 0.2s; } .tiquete:hover .tiquete__ir { filter: brightness(1.1); } .tiquete:active { opacity: 0.85; }
-  .tiquete:focus-visible { outline: 3px solid var(--mango); outline-offset: 4px; border-radius: 14px; }
+  /* ---------- Las tablas del puesto: precio y botón ----------
+     Como los avisos pintados de los puestos de la Costa: una tablita uva con el precio,
+     medio torcida, y al lado la flecha mango que se toca. */
+  .tablas { display: inline-flex; align-items: center; gap: 0.7rem; }
+  .costo { position: relative; z-index: 1; flex: none; display: inline-flex; align-items: flex-start; gap: 0.05em; padding: 0.4em 0.5em 0.28em; rotate: -4deg; border-radius: 5px; background: var(--uva); color: var(--mango); font: 400 clamp(2.1rem, 1.5rem + 1.3vw, 3rem)/1 var(--f-letrero); box-shadow: inset 0 0 0 4px var(--uva), inset 0 0 0 6px rgb(255 241 220 / 0.9), 0 8px 16px rgb(5 3 10 / 0.5); }
+  .costo small { margin-top: 0.1em; font-size: 0.52em; }
+  .flecha { --p: 24px; position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; min-height: 62px; padding: 0.25rem calc(var(--p) + 1rem) 0.05rem 1.4rem; border: 0; background: none; color: var(--noche); font: 400 clamp(1.3rem, 1.1rem + 0.45vw, 1.65rem)/1 var(--f-letrero); text-transform: uppercase; letter-spacing: 0.02em; text-decoration: none; white-space: nowrap; cursor: pointer; }
+  .flecha::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 6px 0 0 6px; background: var(--fondo, var(--mango-deg)); clip-path: polygon(0 0, calc(100% - var(--p)) 0, 100% 50%, calc(100% - var(--p)) 100%, 0 100%); transform-origin: 0 50%; transition: transform 0.25s var(--rebote), filter 0.2s; }
+  .flecha:hover::before { transform: scaleX(1.06); filter: brightness(1.08); } .flecha:active::before { transform: scaleX(0.97); }
+  .flecha:focus-visible { outline: 3px solid var(--crema); outline-offset: 4px; border-radius: 6px; }
 
   /* ---------- Vitrina: los combos ----------
-     La pregunta se queda y cada gesto cambia la respuesta y lo que hay servido (JS/escenas.js).
-     A más gente, pizza más grande y más bebida: --w es el ancho de la pizza. */
-  .vitrina { background: var(--noche); }
-  .vitrina__marco { position: relative; overflow: hidden; background: radial-gradient(46vw 62vh at 73% 44%, rgb(255 168 78 / 0.3), transparent 72%), var(--noche); }
-  .vitrina__marco::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 56%; background: linear-gradient(to right, var(--noche) 8%, rgb(13 9 25 / 0.3) 62%, rgb(13 9 25 / 0.15)), linear-gradient(to top, var(--noche), transparent 40%), var(--foto-mesa) 50% 30% / cover; -webkit-mask: linear-gradient(transparent, #000 34%); mask: linear-gradient(transparent, #000 34%); }
-  .vitrina__pregunta { position: absolute; z-index: 20; left: var(--lado); top: clamp(1.4rem, 5svh, 3.2rem); font-size: clamp(1.7rem, 1.1rem + 1.7vw, 3rem); }
-  .afiche { --alto-serv: min(var(--alto) * 0.62, 40vw); position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); align-items: center; height: max(560px, var(--alto)); padding: 0 var(--lado); overflow: hidden; }
-  .afiche:nth-of-type(1) { --w: min(30vw, var(--alto) * 0.58); } .afiche:nth-of-type(2) { --w: min(34vw, var(--alto) * 0.68); } .afiche:nth-of-type(3) { --w: min(41vw, var(--alto) * 0.82); }
-  .afiche__tx { position: relative; z-index: 3; grid-area: 1 / 1; padding-top: 5svh; display: grid; justify-items: start; gap: clamp(1.1rem, 3svh, 1.9rem); }
-  .afiche__nombre { font-size: min(62vw / var(--letras), 8vw, 17svh); line-height: 0.96; white-space: nowrap; }
-  .afiche__tx p { max-width: 24ch; font-weight: 700; font-size: clamp(1.2rem, 1rem + 0.7vw, 1.65rem); line-height: 1.35; text-wrap: balance; }
-  .servido { position: relative; grid-area: 1 / 2; display: flex; justify-content: center; align-items: flex-end; height: var(--alto-serv); padding-bottom: 2%; }
-  /* la pizza está vista desde arriba: se acuesta sobre la mesa, se le pone su bandeja y gira despacio */
-  .servido__pizza { position: relative; flex: none; width: var(--w); aspect-ratio: 1 / 0.62; perspective: 1500px; }
-  .servido__pizza::before, .servido__pizza::after { content: ""; position: absolute; z-index: -1; left: -3%; right: -3%; top: 4%; bottom: -7%; border-radius: 50%; background: #0a0710; box-shadow: inset 0 -3px 5px rgb(255 241 220 / 0.18), 0 24px 34px 6px rgb(3 1 6 / 0.85); }
-  .servido__pizza::after { top: 1.5%; bottom: -3%; background: linear-gradient(#17111f, #0c0813); box-shadow: inset 0 2px 3px rgb(255 241 220 / 0.14); }
-  .servido__plano { position: absolute; left: 0; top: 50%; width: 100%; aspect-ratio: 1; transform: translateY(-50%) rotateX(51deg); }
-  .giro { display: block; animation: disco 70s linear infinite paused; } .en-vitrina .giro { animation-play-state: running; } /* 70s = una vuelta */
-  @keyframes disco { to { transform: rotate(1turn); } }
-  .giro img { width: 100%; height: auto; }
-  .servido__beb { position: relative; z-index: 1; flex: none; display: flex; align-items: flex-end; height: calc(var(--alto) * 0.33); margin-left: calc(var(--w) * -0.15); margin-bottom: -2%; }
-  .servido__beb .beb { height: 100%; margin-right: calc(var(--alto) * -0.018); filter: drop-shadow(0 14px 10px rgb(3 1 6 / 0.8)) brightness(0.96); }
-  .servido__beb .beb--botella { height: 180%; margin-left: calc(var(--alto) * -0.09); }
+     Una calle, tres mesas: las sillas dicen cuántos son. La pregunta se queda fija y cada gesto
+     pasa a la mesa siguiente (JS/escenas.js). Pizza y bebida vienen en la misma foto. */
+  .vitrina, .vitrina__marco { background: var(--noche); }
+  .vitrina__marco { position: relative; overflow: hidden; }
+  .vitrina__pregunta { position: absolute; z-index: 20; left: var(--lado); top: clamp(1.6rem, 6svh, 3.6rem); font-size: clamp(1.7rem, 1.1rem + 1.7vw, 3rem); text-shadow: 0 2px 14px rgb(13 9 25 / 0.8); }
+  .afiche { position: relative; display: grid; align-items: center; height: max(560px, var(--alto)); padding: 0 var(--lado); overflow: hidden; background: var(--noche); }
+  .afiche__foto { position: absolute; inset: 0; }
+  .afiche__foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 100% 72%; }
+  .afiche::before { content: ""; position: absolute; z-index: 1; inset: 0; background: linear-gradient(var(--noche), transparent 22%), linear-gradient(to right, rgb(13 9 25 / 0.9), rgb(13 9 25 / 0.62) 32%, transparent 58%); }
+  .afiche__tx { position: relative; z-index: 3; padding-top: 6svh; display: grid; justify-items: start; gap: clamp(1.1rem, 3svh, 1.9rem); }
+  .afiche__nombre { font-size: min(58vw / var(--letras), 7.6vw, 17svh); line-height: 0.96; white-space: nowrap; }
+  .afiche__tx p { max-width: 24ch; font-weight: 800; font-size: clamp(1.2rem, 1rem + 0.7vw, 1.65rem); line-height: 1.35; text-wrap: balance; }
   .con-escenas .vitrina { height: calc(var(--alto) * 2.4); }
   .con-escenas .vitrina__marco { position: sticky; top: var(--barra); height: var(--alto); contain: strict; }
   .con-escenas .afiche { position: absolute; inset: 0; height: auto; }
 
-  /* ---------- Recomendados: una ronda de platos ----------
-     Uno al frente y los demás esperando a los lados. Avanza sola hasta que la persona la toca
-     (JS/inicio.js). --d es el tamaño del plato del frente. */
-  .recos { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; justify-items: center; gap: clamp(0.6rem, 2svh, 1.4rem); min-height: max(700px, 100svh); padding: calc(var(--barra) + 1rem) var(--lado) 2.5rem; overflow: hidden; background: radial-gradient(44vw 40vh at 50% 44%, rgb(255 168 78 / 0.3), transparent 72%), var(--noche); }
-  .recos::before { content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: 34%; height: 46%; background: radial-gradient(60% 80% at 50% 40%, transparent, rgb(13 9 25 / 0.75)), var(--foto-mesa) 50% 30% / cover; -webkit-mask: linear-gradient(transparent, #000 34%, #000 56%, transparent); mask: linear-gradient(transparent, #000 34%, #000 56%, transparent); }
-  .recos .titulo { text-align: center; font-size: clamp(2.4rem, 1.2rem + 3.4vw, 5rem); }
-  .recos__rueda { --d: min(44vw, 49svh); position: relative; width: 100%; height: calc(var(--d) * 0.86); touch-action: pan-y; }
-  .reco { --x: 0; --y: 0; --e: 1; position: absolute; left: 50%; top: 50%; width: var(--d); height: var(--d); margin: calc(var(--d) / -2) 0 0 calc(var(--d) / -2); padding: 0; border: 0; background: none; cursor: pointer; transform: translate(calc(var(--d) * var(--x)), calc(var(--d) * var(--y))) scale(var(--e)); transition: transform 0.75s cubic-bezier(0.3, 1.15, 0.4, 1), opacity 0.45s; }
-  .reco::before { content: ""; position: absolute; inset: 54% 5% 6%; background: radial-gradient(closest-side, rgb(3 1 6 / 0.92), transparent); }
-  .reco img { position: relative; width: 100%; height: 100%; transition: filter 0.45s; }
-  .reco[data-pos="0"] { z-index: 3; }
-  .reco[data-pos="1"], .reco[data-pos="-1"] { --e: 0.6; --y: -0.04; z-index: 2; } .reco[data-pos="1"] { --x: 0.9; } .reco[data-pos="-1"] { --x: -0.9; }
-  .reco[data-pos="2"] { --e: 0.36; --y: -0.2; z-index: 1; opacity: 0; pointer-events: none; }
-  .reco:not([data-pos="0"]) img { filter: brightness(0.5); } .reco:is([data-pos="1"], [data-pos="-1"]):hover img { filter: brightness(0.8); }
-  .reco:focus-visible { outline: 3px solid var(--mango); outline-offset: -10px; border-radius: 30px; }
-  .recos__tx { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); width: min(100%, 820px); }
-  .ficha { grid-area: 1 / 1; display: grid; justify-items: center; align-content: start; gap: 0.8rem; text-align: center; visibility: hidden; opacity: 0; transform: translateY(18px); transition: opacity 0.2s, transform 0.2s, visibility 0.2s; }
-  .ficha.on { visibility: visible; opacity: 1; transform: none; transition: opacity 0.4s 0.22s, transform 0.5s 0.22s var(--ease), visibility 0s 0.2s; }
-  .ficha h3 { font-size: clamp(2rem, 1.2rem + 2.6vw, 4.2rem); line-height: 1; } .ficha p { max-width: 44ch; min-height: 2.7em; font-weight: 700; font-size: clamp(1.1rem, 1rem + 0.3vw, 1.3rem); line-height: 1.35; text-wrap: balance; }
-  .recos__flecha { position: absolute; bottom: 0.35rem; display: grid; place-items: center; width: 58px; height: 58px; padding: 0; border: 1.5px solid var(--linea-fuerte); border-radius: 50%; background: var(--noche); color: var(--crema); cursor: pointer; transition: color 0.2s, border-color 0.2s; }
-  .recos__flecha:hover { color: var(--mango); border-color: var(--mango); } .recos__flecha svg { width: 24px; height: 24px; margin-right: 3px; }
-  .recos__flecha--antes { left: 0; } .recos__flecha--despues { right: 0; } .recos__flecha--despues svg { rotate: 180deg; }
+  /* ---------- Recomendados: la cuadra ----------
+     Cuatro casas pegadas, cada una con su pared y su zócalo pintado (--zoc). */
+  .recos { padding-top: clamp(2.5rem, 7svh, 5rem); background: var(--noche); }
+  .recos .titulo { padding-inline: var(--lado); margin-bottom: clamp(1.4rem, 4svh, 2.6rem); }
+  .cuadra { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .casa { position: relative; display: grid; grid-template-rows: auto 1fr; background: var(--zoc); }
+  .casa--rebosa { --zoc: #6B1036; } .casa--4k { --zoc: #40206F; } .casa--mazorca { --zoc: #0B4B52; } .casa--clasica { --zoc: #7A3212; }
+  .casa__foto { position: relative; aspect-ratio: 3 / 4; overflow: hidden; }
+  .casa__foto img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.9s var(--ease); }
+  .casa__foto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(13 9 25 / 0.55), transparent 36%); }
+  .casa:hover .casa__foto img { transform: scale(1.05); }
+  .casa h3 { position: absolute; left: 0; right: 0; top: 0; padding: clamp(1.2rem, 1.8vw, 2.2rem) clamp(1rem, 1.6vw, 2rem) 0; font-size: min(3.55vw, 4.6rem); line-height: 1; white-space: nowrap; }
+  .casa__zocalo { display: grid; align-content: space-between; gap: 1.3rem; padding: clamp(1.1rem, 1.6vw, 1.8rem) clamp(1rem, 1.6vw, 2rem) clamp(1.6rem, 2vw, 2.4rem); }
+  .casa__zocalo p { font-weight: 800; font-size: clamp(1.05rem, 0.95rem + 0.3vw, 1.25rem); line-height: 1.35; text-wrap: pretty; }
+  .casa .tablas { justify-self: start; }
 
   /* ---------- Mostrador: los cuatro platos servidos ----------
      Una sola tabla de madera y cuatro platos vistos desde arriba. Al señalar uno, la luz
@@ -156,26 +136,7 @@
   .tesela--pizza img { position: absolute; z-index: -2; width: 150%; max-width: none; left: 8%; top: -8%; transition: transform 1.2s var(--ease); }
   .tesela--cepa { --f: var(--foto-platos); --fp: 50% 30%; grid-column: span 2; background: radial-gradient(80% 90% at 50% 20%, #3a2140, var(--noche)); } .tesela--cepa p { max-width: 44ch; }
   .tesela--ven { grid-column: span 2; background: var(--mango-deg); color: var(--noche); align-content: center; justify-items: start; gap: 0.7rem; } .tesela--ven h3 { max-width: 17ch; font-size: clamp(1.8rem, 1.2rem + 1.8vw, 3.2rem); }
-  .tesela--ven .btn { margin-top: 0.4rem; background: var(--noche); color: var(--crema); box-shadow: none; }
-
-  /* ---------- Filómetro: un afiche pegado en la pared ---------- */
-  .filometro { padding-block: var(--aire); background: linear-gradient(var(--noche), transparent 24%, transparent 74%, var(--noche)), radial-gradient(60% 80% at 74% 45%, rgb(255 170 80 / 0.16), transparent), linear-gradient(rgb(13 9 25 / 0.5), rgb(13 9 25 / 0.5)), var(--foto-pared) 50% 100% / cover, var(--noche); }
-  .filometro__grid { width: min(100% - 2 * var(--lado), 1500px); display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: var(--e-7); align-items: center; }
-  .filometro__tx { display: grid; gap: var(--e-5); justify-items: start; }
-  .filometro__tx > p { font-size: var(--t-2); font-weight: 700; max-width: 38ch; }
-  .nivel { display: flex; gap: clamp(0.3rem, 0.8vw, 0.8rem); }
-  .nivel button { width: clamp(58px, 7vw, 112px); aspect-ratio: 1; padding: 0; border: 0; border-radius: 50%; background: none; transition: transform 0.3s var(--rebote); }
-  .nivel button:hover { transform: scale(1.08); }
-  .nivel img { width: 100%; filter: drop-shadow(0 10px 8px rgb(5 3 10 / 0.7)); opacity: 0.32; transition: opacity 0.25s; }
-  .nivel button.puesta img { opacity: 1; }
-  .filometro__acc { display: flex; flex-wrap: wrap; gap: var(--e-3); }
-  .btn--linea { background: rgb(13 9 25 / 0.6); color: var(--crema); border: 2px solid var(--linea-fuerte); box-shadow: none; }
-  .btn--linea:hover { border-color: var(--mango); box-shadow: none; }
-  .filometro__reco a { color: var(--mango); font-weight: 800; }
-  .pegado { position: relative; justify-self: center; width: min(100%, 390px); rotate: 2.5deg; filter: drop-shadow(0 24px 20px rgb(5 3 10 / 0.75)); }
-  .pegado::before, .pegado::after { content: ""; position: absolute; z-index: 1; top: -14px; width: 96px; height: 30px; background: rgb(255 241 220 / 0.55); rotate: -32deg; left: -30px; }
-  .pegado::after { left: auto; right: -30px; rotate: 32deg; }
-  #historia { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; border: 10px solid var(--crema); }
+  .tesela--ven .flecha { --fondo: var(--noche); margin-top: 0.4rem; color: var(--crema); } .tesela--ven .flecha:hover::before { filter: none; }
 
   /* ---------- Tableta ---------- */
   @media (max-width: 1199px) { .mostrador__lista { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; } .plato__nombre { font-size: 2.05vw; } }
@@ -188,23 +149,21 @@
     .portada__mesa { bottom: 31svh; width: min(98vw, 50svh); } .portada::after { height: 56svh; }
     .portada__pie { left: var(--e-4); right: var(--e-4); bottom: clamp(1.4rem, 4svh, 2.6rem); flex-direction: column; gap: 1.2rem; }
     .portada__bajada { max-width: 27ch; text-align: center; font-size: clamp(1.15rem, 5vw, 1.7rem); }
-    .portada__btn.btn { width: min(100%, 420px); min-height: 66px; font-size: 1.6rem; }
+    .portada__btn { min-height: 68px; padding-left: 2.4rem; font-size: 1.6rem; }
 
-    .vitrina__marco { background: radial-gradient(80vw 40svh at 50% 44%, rgb(255 168 78 / 0.28), transparent 72%), var(--noche); }
-    .vitrina__marco::before { height: 52%; bottom: 14%; background: linear-gradient(to top, var(--noche), transparent 55%), var(--foto-mesa) 50% 100% / auto 190%; }
-    .vitrina__pregunta { left: 0; right: 0; top: 2.2svh; text-align: center; font-size: min(6.6vw, 2.6rem); }
-    .afiche { --alto-serv: 38svh; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto auto; justify-items: center; padding: 8svh var(--e-4) max(1.4rem, 3.4svh); }
-    .afiche:nth-of-type(1) { --w: min(52vw, 34svh); } .afiche:nth-of-type(2) { --w: min(56vw, 38svh); } .afiche:nth-of-type(3) { --w: min(68vw, 44svh); }
-    .afiche__tx { display: contents; text-align: center; }
-    .afiche__nombre { grid-area: 1 / 1; font-size: min(130vw / var(--letras), 14.5vw, 8.5svh); text-align: center; } .afiche__nombre br { display: none; } .afiche:nth-of-type(3) .afiche__nombre { font-size: min(10vw, 8.5svh); }
-    .servido { grid-area: 2 / 1; align-self: center; } .servido__beb { height: 20svh; }
-    .afiche__tx p { grid-area: 3 / 1; max-width: 28ch; font-size: 1.12rem; text-align: center; } .afiche__tx .tiquete { grid-area: 4 / 1; margin-top: 1rem; }
-    .tiquete__precio { font-size: 2.4rem; } .tiquete__ir { font-size: 1.4rem; }
+    .vitrina__pregunta { left: 0; right: 0; top: 2.4svh; text-align: center; font-size: min(6.6vw, 2.6rem); }
+    /* la respuesta va en el cielo de la foto y lo que trae, debajo de la mesa */
+    .afiche { grid-template-rows: auto minmax(0, 1fr) auto auto; justify-items: center; padding: 8svh var(--e-4) max(1.6rem, 3.6svh); }
+    .afiche__foto img { object-position: 50% 62%; }
+    .afiche::before { background: linear-gradient(rgb(13 9 25 / 0.92), rgb(13 9 25 / 0.45) 24%, transparent 38%), linear-gradient(to top, var(--noche) 16%, rgb(13 9 25 / 0.75) 30%, transparent 46%); }
+    .afiche__tx { display: contents; }
+    .afiche__nombre { position: relative; z-index: 3; grid-row: 1; font-size: min(130vw / var(--letras), 14.5vw, 8.5svh); text-align: center; } .afiche__nombre br { display: none; } .afiche:nth-of-type(3) .afiche__nombre { font-size: min(10vw, 8.5svh); }
+    .afiche__tx p { position: relative; z-index: 3; grid-row: 3; max-width: 28ch; font-size: 1.15rem; text-align: center; } .afiche .tablas { position: relative; z-index: 3; grid-row: 4; margin-top: 1.1rem; }
+    .costo { font-size: 2.3rem; } .flecha { font-size: 1.4rem; }
 
-    .recos { min-height: 0; padding: 2.6rem var(--e-4) 3rem; gap: 0.5rem; } .recos .titulo { font-size: min(9.4vw, 3.6rem); }
-    .recos__rueda { --d: min(84vw, 44svh); } .reco[data-pos="1"] { --x: 0.72; } .reco[data-pos="-1"] { --x: -0.72; } .reco[data-pos="1"], .reco[data-pos="-1"] { --e: 0.5; --y: -0.1; }
-    .ficha h3 { font-size: min(8.6vw, 3.4rem); white-space: nowrap; letter-spacing: 0; } .ficha p { max-width: 30ch; font-size: 1.1rem; min-height: 4em; }
-    .recos__flecha { width: 50px; height: 50px; }
+    .recos { padding-top: 2.6rem; } .recos .titulo { padding-inline: var(--e-4); text-align: center; font-size: min(9.4vw, 3.6rem); }
+    .cuadra { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .casa h3 { font-size: min(7vw, 4.6rem); }
 
     /* el mostrador es una lista: plato a la izquierda, lo que trae a la derecha */
     .mostrador { padding: calc(var(--barra) + 1.2rem) var(--e-4) 2rem; gap: 1.3rem; background: linear-gradient(var(--noche), rgb(13 9 25 / 0.5) 18%, rgb(13 9 25 / 0.55) 84%, var(--noche)), var(--foto-mesa) 50% 70% / auto 150%, var(--noche); }
@@ -220,17 +179,18 @@
     .tesela { padding: 1.1rem; } .tesela p { font-size: 1rem; } .tesela .tesela__grande { font-size: clamp(1.25rem, 5.3vw, 2rem); } .tesela--calle { --fp: 40% 50%; }
     .tesela--pizza { grid-row: span 2; } .tesela--pizza img { width: 190%; left: -20%; top: 2%; }
     .tesela--dice { order: 3; } .tesela--cepa { order: 4; } .tesela--ven { order: 5; }
-
-    .filometro__grid { width: calc(100% - 2rem); grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; gap: 1.6rem; }
-    .filometro__tx { display: contents; } .filometro__acc, .filometro__reco { order: 2; } .filometro__acc { justify-content: center; }
-    .nivel { order: 1; } .pegado { order: 1; width: min(62vw, 34svh); }
-    .en-vitrina .barra-pulgar.on, .en-filo .barra-pulgar.on, .en-mesa .barra-pulgar.on, .en-menu .barra-pulgar.on { translate: 0 110%; visibility: hidden; }
+    .en-vitrina .barra-pulgar.on, .en-mesa .barra-pulgar.on, .en-menu .barra-pulgar.on { translate: 0 110%; visibility: hidden; }
   }
   @media (max-width: 720px) { .inicio { --barra: 104px; } }
-  @media (max-width: 400px) { .ficha .tiquete__precio { font-size: 1.95rem; } .ficha .tiquete__ir { padding-inline: 1.1rem; font-size: 1.2rem; } .recos__flecha { width: 46px; height: 46px; } }
+  /* en el celular la cuadra se recorre de lado: se asoma la casa siguiente */
+  @media (max-width: 639px) {
+    .cuadra { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 84vw; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; } .cuadra::-webkit-scrollbar { display: none; }
+    .casa { scroll-snap-align: center; } .casa:first-child { scroll-snap-align: start; } .casa:last-child { scroll-snap-align: end; }
+    .casa h3 { font-size: 11.5vw; }
+  }
   @media (max-width: 899px) and (max-height: 720px) {
     .portada__mesa { bottom: 31.5svh; width: min(86vw, 42svh); }
-    .afiche { --alto-serv: 33svh; } .afiche__tx p { font-size: 1.02rem; } .ficha p { font-size: 1rem; }
+    .afiche__tx p { font-size: 1.05rem; } .afiche .tablas { margin-top: 0.8rem; }
   }
 
   /* ---------- Barra para el pulgar (celular): sale cuando el botón de la portada se va ---------- */
