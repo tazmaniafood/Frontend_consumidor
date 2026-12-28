@@ -19,6 +19,13 @@
   const logo = carga('IMG/Marca/logo-principal.png');
   /* la misma esquina de la portada es el fondo del afiche; si no carga, queda el color */
   const esquina = new Image(); esquina.crossOrigin = 'anonymous'; esquina.src = 'https://d2ol7oe51mr4n9.cloudfront.net/user_3O5JYrC8dETzxDj2P7PF1ITkvZV/983da843-8231-4c74-b588-4576bf36b782.webp';
+  let fondo = null; /* se pinta una sola vez */
+  const pintarFondo = () => {
+    if (!esquina.naturalWidth) return;
+    fondo = document.createElement('canvas'); fondo.width = W; fondo.height = H; const f = fondo.getContext('2d');
+    f.drawImage(esquina, 0, 0, W, H);
+    const v = f.createLinearGradient(0, 0, 0, 900); v.addColorStop(0, 'rgb(13 9 25 / 0.8)'); v.addColorStop(1, 'rgb(13 9 25 / 0.1)'); f.fillStyle = v; f.fillRect(0, 0, W, H);
+  };
   let nivel = 3, gira = 0, golpe = 1, visible = false, ultima = 0;
 
   function letrero(t, x, y, px, color) {
@@ -32,10 +39,7 @@
   function dibujar(t) {
     const k = NIVELES[nivel - 1], g = c.createRadialGradient(W / 2, 1130, 60, W / 2, 1130, 1250);
     g.addColorStop(0, k.f[0]); g.addColorStop(1, k.f[1]); c.fillStyle = g; c.fillRect(0, 0, W, H);
-    if (esquina.naturalWidth) {
-      c.drawImage(esquina, 0, 0, W, H);
-      const v = c.createLinearGradient(0, 0, 0, 900); v.addColorStop(0, 'rgb(13 9 25 / 0.8)'); v.addColorStop(1, 'rgb(13 9 25 / 0.1)'); c.fillStyle = v; c.fillRect(0, 0, W, H);
-    }
+    if (fondo) c.drawImage(fondo, 0, 0);
     /* torre de pizzas: una por nivel; la de adelante va de última */
     const d = 780 - k.n * 26, paso = k.n > 1 ? 350 / (k.n - 1) : 0;
     for (let i = k.n - 1; i >= 0; i--) {
@@ -75,5 +79,5 @@
   /* solo se redibuja cuando está en pantalla, a 30 cuadros */
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) requestAnimationFrame(cuadro); }).observe(cv);
   function cuadro(t) { if (!visible) return; if (t - ultima > 32) { ultima = t; dibujar(t); } if (!quieto) requestAnimationFrame(cuadro); }
-  Promise.all([document.fonts.load('400 100px "Lilita One"'), document.fonts.load('800 34px Nunito'), ...[...PZ, logo, esquina].map(i => i.decode().catch(() => {}))]).then(() => poner(3));
+  Promise.all([document.fonts.load('400 100px "Lilita One"'), document.fonts.load('800 34px Nunito'), ...[...PZ, logo, esquina].map(i => i.decode().catch(() => {}))]).then(() => { pintarFondo(); poner(3); });
 })();

@@ -74,7 +74,7 @@
     if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
     const ahora = performance.now(), fza = Math.abs(e.deltaY), d = Math.sign(e.deltaY);
     /* la inercia del trackpad llega seguida y cada vez más débil: no cuenta como gesto nuevo */
-    const nuevo = ahora - antesT > 140 || (fza >= 60 && fza >= antesD) || fza > antesD * 1.8 + 8;
+    const nuevo = ahora - antesT > 220 || (fza >= 60 && fza >= antesD) || fza > antesD * 1.8 + 8;
     antesD = fza; antesT = ultGesto = ahora;
     if (!d || !dentro()) return;
     if (corriendo) return e.preventDefault();

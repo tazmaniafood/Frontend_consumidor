@@ -30,7 +30,7 @@
   .portada__foto img { object-fit: cover; object-position: 74% 50%; }
   .portada__foto canvas { opacity: 0; }
   .portada__foto.viva canvas { opacity: 1; }
-  .portada__foto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(13 9 25 / 0.55), transparent 22%), linear-gradient(to top, var(--noche), rgb(13 9 25 / 0.3) 13%, transparent 34%), linear-gradient(75deg, rgb(13 9 25 / 0.88), rgb(13 9 25 / 0.45) 34%, transparent 56%); }
+  .portada__foto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(13 9 25 / 0.55), transparent 22%), linear-gradient(to top, var(--noche), rgb(13 9 25 / 0.3) 13%, transparent 34%), radial-gradient(62% 78% at 0% 88%, rgb(13 9 25 / 0.92), rgb(13 9 25 / 0.6) 48%, transparent); }
   .portada__tx { position: relative; z-index: 2; display: grid; justify-items: start; gap: 1.4rem; padding: 0 var(--lado) clamp(2.2rem, 6svh, 4.5rem); }
   .portada__titulo { font-size: min(7.6vw, 17svh, 9.5rem); line-height: 0.94; }
   .portada__titulo [data-letras] { display: block; }
@@ -43,10 +43,11 @@
      --s es el lado del tocadiscos; el plato queda en 49.8% / 49.2% y mide 72%. */
   .vitrina { --s: min(64vw, var(--alto) * 1.08); --cx: 70%; --cy: 50%; background: var(--noche); }
   .vitrina__marco { position: relative; background: radial-gradient(70vw 80vh at 38% -5%, rgb(150 84 32 / 0.28), transparent 70%), radial-gradient(50vw 70vh at 104% 60%, rgb(91 13 168 / 0.3), transparent 70%), var(--noche); }
-  .tornamesa { position: absolute; z-index: 0; left: var(--cx); top: var(--cy); width: var(--s); max-width: none; height: var(--s); translate: -50% -50%; --m: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent), linear-gradient(transparent, #000 7%, #000 93%, transparent); -webkit-mask: var(--m); mask: var(--m); -webkit-mask-composite: source-in; mask-composite: intersect; }
+  .tornamesa { position: absolute; z-index: 0; left: var(--cx); top: var(--cy); width: var(--s); max-width: none; height: var(--s); translate: -50% -50%; --m: linear-gradient(90deg, transparent 5.4%, #000 6.6%, #000 93.2%, transparent 94.4%), linear-gradient(transparent 5%, #000 6.2%, #000 93.4%, transparent 94.6%); -webkit-mask: var(--m); mask: var(--m); -webkit-mask-composite: source-in; mask-composite: intersect; }
   .afiche { position: relative; height: max(560px, var(--alto)); overflow: hidden; }
   .afiche__plato { --d: calc(var(--s) * 0.69); position: absolute; z-index: 2; left: calc(var(--cx) - var(--s) * 0.002 - var(--d) / 2); top: calc(var(--cy) - var(--s) * 0.008 - var(--d) / 2); width: var(--d); height: var(--d); }
-  .giro { animation: disco 60s linear infinite; }
+  .giro { animation: disco 60s linear infinite paused; } /* 60s = una vuelta */
+  .en-vitrina .giro { animation-play-state: running; }
   .giro img { width: 100%; }
   @keyframes disco { to { transform: rotate(1turn); } }
   .afiche__plato::before { content: ""; position: absolute; inset: 0 -3% -5%; border-radius: 50%; background: radial-gradient(closest-side, rgb(5 3 10 / 0.8) 88%, transparent); }
