@@ -416,7 +416,6 @@ html, body { overflow-x: clip; }
 .pie__meta { color: var(--texto-2); }
 /* en celular la carpa tiene dos filas: los enlaces a secciones dejan ver el título */
 @media (max-width: 720px) { html { scroll-padding-top: 111px; } }
-@media (max-width: 480px) { .menu { gap: 0; justify-content: space-between; } .menu a { padding-inline: 0.32rem; font-size: 0.88rem; letter-spacing: 0; } }
 
 /* ---------- Halar para recargar ---------- */
 html { overscroll-behavior-y: contain; }
@@ -435,3 +434,22 @@ html { overscroll-behavior-y: contain; }
    --bx elige la columna (0, 1 o 2). */
 .beb { display: block; aspect-ratio: 1 / 2; background: url("https://d2ol7oe51mr4n9.cloudfront.net/user_3O5JYrC8dETzxDj2P7PF1ITkvZV/407ae8b1-a1df-4a0f-9cd1-36c8b09144ba.webp") calc(var(--bx, 0) * 50%) calc(var(--by, 0) * 50%) / 300% 300% no-repeat; }
 .beb--sprite { --by: 1; } .beb--pepsi { --by: 2; }
+
+/* ---------- v121 · Cabecera limpia (todas las páginas) ----------
+   Sin dibujitos detrás. Las secciones son pestañas: la actual va en mango con una raya
+   debajo, sin caja, así ninguna toca los bordes ni empuja a la otra. */
+.carpa::before { background: var(--noche); filter: none; -webkit-mask: none; mask: none; border-bottom: 1px solid var(--linea); }
+.menu a, .menu a:hover { position: relative; background: none; text-transform: none; letter-spacing: 0.01em; font-size: 1.12rem; transition: color 0.2s; }
+.menu a[aria-current="page"], .menu a[aria-current="page"]:hover { background: none; color: var(--mango); }
+.menu a::after { content: ""; position: absolute; left: 0.55rem; right: 0.55rem; bottom: 0; height: 3px; border-radius: 3px; background: var(--mango); transform: scaleX(0); transition: transform 0.28s var(--ease); }
+.menu a[aria-current="page"]::after, .menu a:hover::after { transform: none; }
+.menu a:focus-visible { outline: 2px solid var(--mango); outline-offset: -2px; border-radius: 8px; }
+@media (max-width: 720px) {
+  .carpa__fila { padding-top: 10px; column-gap: 10px; }
+  .sello { width: 46px; height: 46px; }
+  .carpa .cartelito { margin-inline: auto 0; }
+  .carrito-btn { min-width: 46px; height: 42px; }
+  .menu { justify-content: space-between; gap: 0; margin-top: 2px; padding: 0 8px; overflow: visible; }
+  .menu a { display: grid; place-items: center; min-height: 46px; padding: 0 9px; font-size: clamp(0.78rem, 4.15vw, 1.05rem); letter-spacing: 0; }
+  .menu a::after { left: 9px; right: 9px; bottom: -1px; }
+}
