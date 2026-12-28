@@ -48,7 +48,7 @@
   }
   const fuera = 'script, style, .es, .en, [lang="es"], input, textarea';
   function nodo(n) {
-    if (n.nodeType === 3) { const v = n.nodeValue, t = v.trim(); if (!t || n.parentElement?.closest(fuera)) return; const x = n.parentElement.id === 'pvSub' && t.includes(' · ') ? t.split(' · ').map((y, k) => k ? tr(y) : y).join(' · ') : tr(t); /* el primero es el nombre del plato */ if (x !== t) n.nodeValue = v.replace(t, () => x); return; }
+    if (n.nodeType === 3) { const v = n.nodeValue, t = v.trim(); if (!t || !n.parentElement || n.parentElement.closest(fuera)) return; const x = n.parentElement.id === 'pvSub' && t.includes(' · ') ? t.split(' · ').map((y, k) => k ? tr(y) : y).join(' · ') : tr(t); /* el primero es el nombre del plato */ if (x !== t) n.nodeValue = v.replace(t, () => x); return; }
     if (n.nodeType !== 1 || n.matches(fuera)) return; n.childNodes.forEach(nodo);
   }
   const zonas = document.querySelectorAll('main.armador, main.bebidas, #items, #toast');
