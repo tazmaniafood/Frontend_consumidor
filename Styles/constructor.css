@@ -348,7 +348,7 @@
 /* v73: toppings y salsas en fila que se arrastra (no infinita), tres a la vista en celular */
 @layer components {
   .opts-ex, .tp.all .opts-ex {
-    --vis: 3; display: grid !important; grid-auto-flow: column; grid-template-columns: none !important;
+    --vis: 3; display: grid !important; grid-auto-flow: column; grid-template-columns: none;
     grid-auto-columns: calc((100% - (var(--vis) - 1) * var(--e-3)) / var(--vis)); gap: var(--e-3) !important;
     overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 4px 2px var(--e-3);
   }
@@ -628,3 +628,11 @@
   }
 }
 @layer components { .armador--iso .pista-desliza { display: none !important; } }
+@layer components {
+  .armador--iso .vista h1 { white-space: nowrap; font-size: clamp(1.45rem, 7.4vw, 2.35rem); }
+  .armador--iso .escena.stage { max-width: 470px; }
+  .armador--iso .vista__resumen { min-height: 1.4em; }
+  @media (min-width: 900px) { .armador .add { backdrop-filter: none; } }
+  /* tableta: el plato no ocupa toda la pantalla */
+  @media (min-width: 600px) and (max-width: 899px) { .armador--iso .escena.stage { max-width: 400px; } }
+}
