@@ -1,7 +1,5 @@
 /* Piezas sueltas de los toppings (fotos recortadas).
-   Dos hojas con casillas de 150 px y 8 variantes por fila:
-     carnes:    IMG/Toppings/piezas-carnes.webp
-     vegetales: IMG/Toppings/piezas-vegetales.webp
+   Dos hojas (carnes y vegetales) con casillas de 200 px y 8 variantes por fila.
    Las usan la pizza (JS/pizza.js), el plato isométrico (JS/iso.js) y los íconos de los botones.
 
    CATÁLOGO: para cada topping, la hoja, la fila y
@@ -10,15 +8,15 @@
      fino = 1 si la pieza no lleva canto (hebras y granos)
      pn  = cuántas van regadas en la pizza, pt = su tamaño ahí (1000 = ancho de la pizza) */
 window.Piezas = (() => {
-  const S = 150, COLS = 8, raiz = new URL('..', document.currentScript.src).href;
-  const HOJAS = { c: { src: raiz + 'IMG/Toppings/piezas-carnes.webp?v=1', filas: 8 }, v: { src: 'https://d2ol7oe51mr4n9.cloudfront.net/user_3O5JYrC8dETzxDj2P7PF1ITkvZV/dbf16375-4108-4663-9d3e-6d9dd5db0fdf.webp', filas: 13 } };
+  const S = 200, COLS = 8, NUBE = 'https://d2ol7oe51mr4n9.cloudfront.net/user_3O5JYrC8dETzxDj2P7PF1ITkvZV/';
+  const HOJAS = { c: { src: NUBE + '40ac0be0-b643-43c0-b0db-e7a39adc4866.webp', filas: 7 }, v: { src: NUBE + 'a7bee98e-faa5-4d11-9bb1-e066073135bb.webp', filas: 13 } };
   const CAT = {
     /* lechuga y papa ripio vienen en las especialidades, no se venden sueltas */
     'Lechuga': { h: 'v', f: 9, n: 62, t: 126 }, 'Papa ripio': { h: 'v', f: 11, n: 15, t: 112 },
     'Queso extra': { fino: 1, h: 'v', f: 10, n: 17, t: 112 },
-    'Jamón': { h: 'c', f: 0, n: 11, t: 82 }, 'Tocineta': { h: 'c', f: 1, n: 10, t: 100 }, 'Pepperoni': { h: 'v', f: 12, n: 11, t: 90, pn: 34, pt: 118 },
-    'Pollo desmechado': { h: 'c', f: 3, n: 26, t: 104 }, 'Carne desmechada': { h: 'c', f: 4, n: 28, t: 108 }, 'Carne molida': { h: 'c', f: 5, n: 24, t: 70 },
-    'Chorizo': { h: 'c', f: 6, n: 14, t: 84 }, 'Camarones': { h: 'c', f: 7, n: 9, t: 92 },
+    'Jamón': { h: 'c', f: 0, n: 11, t: 82, pn: 34, pt: 108 }, 'Tocineta': { h: 'c', f: 1, n: 10, t: 88, pn: 34, pt: 112 }, 'Pepperoni': { h: 'v', f: 12, n: 11, t: 90, pn: 34, pt: 118 },
+    'Pollo desmechado': { h: 'c', f: 2, n: 20, t: 92, pn: 62, pt: 118 }, 'Carne desmechada': { h: 'c', f: 3, n: 20, t: 94, pn: 62, pt: 120 }, 'Carne molida': { h: 'c', f: 4, n: 22, t: 54, pn: 90, pt: 62 },
+    'Chorizo': { h: 'c', f: 5, n: 14, t: 76, pn: 34, pt: 100 }, 'Camarones': { h: 'c', f: 6, n: 9, t: 92 },
     'Champiñones': { h: 'v', f: 0, n: 11, t: 88, pn: 34, pt: 104 }, 'Piña': { h: 'v', f: 1, n: 11, t: 78, pn: 36, pt: 84 }, 'Maíz': { fino: 1, h: 'v', f: 2, n: 46, t: 34, pn: 190, pt: 32 },
     'Cebolla': { h: 'v', f: 3, n: 15, t: 84, pn: 48, pt: 94 }, 'Pimentón': { h: 'v', f: 4, n: 14, t: 82, pn: 46, pt: 92 }, 'Tomate': { h: 'v', f: 5, n: 10, t: 84, pn: 26, pt: 112 },
     'Jalapeño': { h: 'v', f: 6, n: 11, t: 62, pn: 38, pt: 68 }, 'Durazno': { h: 'v', f: 7, n: 9, t: 92, pn: 27, pt: 112 }, 'Cereza': { h: 'v', f: 8, n: 9, t: 56, pn: 26, pt: 62 },
@@ -34,7 +32,7 @@ window.Piezas = (() => {
     } catch (e) { /* sin permiso para leer la foto, queda como viene */ }
     return b;
   }
-  const cargar = h => hoja[h] ||= new Promise(r => { const i = new Image(); if (h === 'v') i.crossOrigin = 'anonymous'; i.onload = () => r(h === 'v' ? aclara(i) : i); i.onerror = () => r(null); i.src = HOJAS[h].src; });
+  const cargar = h => hoja[h] ||= new Promise(r => { const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => r(h === 'v' ? aclara(i) : i); i.onerror = () => r(null); i.src = HOJAS[h].src; });
   /* azar con semilla: el mismo topping cae siempre igual */
   const azar = s => () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
   const pinta = (c, im, f, k, x, y, t, g) => { c.save(); c.translate(x, y); c.rotate(g); c.drawImage(im, k * S, f * S, S, S, -t / 2, -t / 2, t, t); c.restore(); };
@@ -56,7 +54,7 @@ window.Piezas = (() => {
   /* Capa para la pizza: el topping regado en un círculo, sin amontonarse */
   const hechas = {};
   function capa(n) {
-    const p = CAT[n], L = 900, cv = document.createElement('canvas'); cv.width = cv.height = L;
+    const p = CAT[n], L = 1200, cv = document.createElement('canvas'); cv.width = cv.height = L;
     cargar(p.h).then(im => {
       if (!im) return;
       if (!hechas[n]) {
