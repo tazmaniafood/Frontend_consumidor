@@ -433,5 +433,5 @@ html { overscroll-behavior-y: contain; }
 /* ---------- Fotos reales de las bebidas ----------
    Una sola imagen con 9 casillas: filas Coca-Cola, Sprite, Pepsi; columnas lata, 1.5 L, 2 L.
    --bx elige la columna (0, 1 o 2). */
-.beb { display: block; aspect-ratio: 1 / 2; background: url("https://d2ol7oe51mr4n9.cloudfront.net/user_3O5JYrC8dETzxDj2P7PF1ITkvZV/89b5c9cb-f778-45a0-8424-72d3066224ce.webp") calc(var(--bx, 0) * 50%) calc(var(--by, 0) * 50%) / 300% 300% no-repeat; }
+.beb { display: block; aspect-ratio: 1 / 2; background: url("https://d2ol7oe51mr4n9.cloudfront.net/user_3O5JYrC8dETzxDj2P7PF1ITkvZV/407ae8b1-a1df-4a0f-9cd1-36c8b09144ba.webp") calc(var(--bx, 0) * 50%) calc(var(--by, 0) * 50%) / 300% 300% no-repeat; }
 .beb--sprite { --by: 1; } .beb--pepsi { --by: 2; }

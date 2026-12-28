@@ -10,7 +10,7 @@
      pn  = cuántas van regadas en la pizza, pt = su tamaño ahí (1000 = ancho de la pizza) */
 window.Piezas = (() => {
   const S = 150, COLS = 8, raiz = new URL('..', document.currentScript.src).href;
-  const HOJAS = { c: { src: raiz + 'IMG/Toppings/piezas-carnes.webp?v=1', filas: 8 }, v: { src: 'VEGETALES_URL', filas: 10 } };
+  const HOJAS = { c: { src: raiz + 'IMG/Toppings/piezas-carnes.webp?v=1', filas: 8 }, v: { src: 'https://d2ol7oe51mr4n9.cloudfront.net/user_3O5JYrC8dETzxDj2P7PF1ITkvZV/4aec2b1d-f860-4e33-a132-62becb727ba6.webp', filas: 10 } };
   const CAT = {
     'Lechuga': { h: 'v', f: 9, n: 44, t: 84 }, /* viene en las especialidades, no se vende suelta */
     'Queso extra': { h: 'q', f: 0, n: 64, t: 92 }, /* hebras: se pintan aquí mismo */

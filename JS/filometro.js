@@ -18,7 +18,7 @@
   const PZ = ['hawaiana', 'ay-dios-mio', 'la-4k', 'californiana', 'tropical', 'camarones'].map(n => carga('IMG/Pizzas/' + n + '.webp?v=82'));
   const logo = carga('IMG/Marca/logo-principal.png');
   /* la misma esquina de la portada es el fondo del afiche; si no carga, queda el color */
-  const esquina = new Image(); esquina.crossOrigin = 'anonymous'; esquina.src = 'https://d2ol7oe51mr4n9.cloudfront.net/user_3O5JYrC8dETzxDj2P7PF1ITkvZV/983da843-8231-4c74-b588-4576bf36b782.webp';
+  const esquina = new Image(); esquina.crossOrigin = 'anonymous'; esquina.src = 'https://d2ol7oe51mr4n9.cloudfront.net/user_3O5JYrC8dETzxDj2P7PF1ITkvZV/7893746d-21d3-4cc7-ab5e-66b04b6ced8a.webp';
   /* sombra ya pintada: dibujarla es mucho más liviano que pedirle un desenfoque al celular en cada cuadro */
   const sombra = document.createElement('canvas'); sombra.width = sombra.height = 300;
   { const m = sombra.getContext('2d'), z = m.createRadialGradient(150, 150, 105, 150, 150, 150); z.addColorStop(0, 'rgb(5 3 10 / 0.75)'); z.addColorStop(1, 'rgb(5 3 10 / 0)'); m.fillStyle = z; m.fillRect(0, 0, 300, 300); }
@@ -26,7 +26,8 @@
   const pintarFondo = () => {
     if (!esquina.naturalWidth) return;
     fondo = document.createElement('canvas'); fondo.width = W; fondo.height = H; const f = fondo.getContext('2d');
-    f.drawImage(esquina, 0, 0, W, H);
+    /* llena el alto y recorta los lados (0.5 = centro) */
+    const an = H * esquina.naturalWidth / esquina.naturalHeight; f.drawImage(esquina, (W - an) * 0.5, 0, an, H);
     const v = f.createLinearGradient(0, 0, 0, 900); v.addColorStop(0, 'rgb(13 9 25 / 0.8)'); v.addColorStop(1, 'rgb(13 9 25 / 0.1)'); f.fillStyle = v; f.fillRect(0, 0, W, H);
   };
   let nivel = 3, gira = 0, golpe = 1, visible = false, ultima = 0;
