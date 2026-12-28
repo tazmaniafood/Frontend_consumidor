@@ -124,7 +124,7 @@
   .tesela { position: relative; overflow: hidden; isolation: isolate; display: grid; align-content: end; gap: 0.5rem; padding: clamp(1.2rem, 1.8vw, 2rem); border-radius: 6px; background: var(--sup-2); }
   .tesela h3 { font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2.4rem); } .tesela p { font-weight: 700; line-height: 1.4; text-wrap: pretty; }
   .tesela::before { content: ""; position: absolute; inset: 0; z-index: -2; background: var(--f, none) var(--fp, 50% 50%) / cover; transition: transform 1.2s var(--ease); }
-  .tesela::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgb(13 9 25 / 0.94), rgb(13 9 25 / 0.55) 38%, transparent 70%); }
+  .tesela::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgb(13 9 25 / 0.94), rgb(13 9 25 / 0.72) 40%, transparent 78%); }
   .tesela:hover::before, .tesela--pizza:hover img { transform: scale(1.05); }
   .tesela--calle { --f: var(--foto-calle); grid-area: span 2 / span 2; }
   .tesela .tesela__grande { max-width: 27ch; font-size: clamp(1.35rem, 1rem + 1.2vw, 2.1rem); line-height: 1.25; }
@@ -183,6 +183,7 @@
     .mostrador .titulo { text-align: center; font-size: min(9vw, 4rem); }
     .mostrador__lista { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
     .plato { grid-template-columns: minmax(0, 0.82fr) minmax(0, 1fr); align-items: center; gap: 1rem; text-align: left; }
+    @media (min-width: 640px) { .mostrador__lista { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.4rem 1.6rem; } .plato { grid-template-columns: 1fr; text-align: center; } .plato .plato__tx { justify-items: center; } }
     .plato__tx { justify-items: start; gap: 0.35rem; } .plato__desc { min-height: 0; } .plato__nombre { font-size: min(6vw, 3rem); }
 
     .mesa { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto; background: linear-gradient(to top, var(--noche) 42%, transparent 62%), linear-gradient(var(--noche), transparent 14%), var(--foto-mesa) 50% 0 / auto 74% no-repeat, var(--noche); }
@@ -194,7 +195,7 @@
     .opcion__det .btn { width: 100%; }
 
     .conocenos { width: calc(100% - 2rem); } .conocenos .titulo { text-align: center; }
-    .mosaico { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(210px, 46vw); }
+    .mosaico { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(max(200px, 44vw), auto); }
     .tesela--pico, .tesela--ven, .tesela--dice { grid-column: span 2; }
     .tesela { padding: 1.1rem; } .tesela p { font-size: 1rem; } .tesela .tesela__grande { font-size: clamp(1.25rem, 5.3vw, 2rem); } .tesela--calle { --fp: 40% 50%; }
     .tesela--pizza { grid-row: span 2; } .tesela--pizza img { width: 190%; left: -20%; top: 2%; }
