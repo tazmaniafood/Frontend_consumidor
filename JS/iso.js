@@ -1,5 +1,5 @@
 /* Plato isométrico (salchicosteña y mazorcada).
-   La foto es la base: una montaña de papas con salchicha, o de maíz, tirada al centro de la mesa.
+   La foto es la base, recortada: una montaña de papas con salchicha, o de maíz, en su envase negro.
    Encima, un canvas donde los ingredientes caen en la cima y ruedan por la montaña hasta su
    puesto: primero los de la especialidad, uno detrás de otro, y luego los extras que la gente
    escoge. Las salsas se sirven aparte, así que no se dibujan. JS/plato.js le dice qué hay con
