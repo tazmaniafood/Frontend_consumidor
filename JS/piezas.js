@@ -81,6 +81,5 @@ window.Piezas = (() => {
   }
   /* los botones de toppings cambian su dibujo por la foto de la pieza */
   document.querySelectorAll('.op[data-g="ex"]').forEach(o => { const n = o.querySelector('b').textContent; if (CAT[n]) o.querySelector('em').replaceChildren(icono(n, 1)); });
-  document.querySelectorAll('.cat').forEach(c => c.querySelector('.cat-em')?.replaceChildren(icono(c.dataset.cat === 'pro' ? 'Chorizo' : 'Tomate', 1)));
   return { CAT, COLS, S, cargar, azar, pinta, sombra, canto, capa, icono };
 })();

@@ -561,16 +561,11 @@
    El plato se ve completo y nada lo tapa; los botones son planos, como en la portada;
    toppings y salsas son una lista: foto, nombre, precio y − n +, sin deslizar ni cortarse. */
 @layer components {
-  .armador :is(.op, .btn, .cat, .total, .cat-em, .contador, .cathead .btn), .armador .opts-base .op.on, .armador .opts-base .op.on em { box-shadow: none; }
+  .armador :is(.op, .btn, .cat, .total, .contador, .cathead .btn), .armador .opts-base .op.on, .armador .opts-base .op.on em { box-shadow: none; }
   .armador .btn:hover { box-shadow: none; }
 
-  /* --- categorías: sobrias, un solo color para lo que se toca --- */
-  .armador .cat { gap: 0.9rem; padding: 0.8rem 0.9rem; border: 1.5px solid var(--linea-fuerte); border-radius: var(--r-3); background: var(--noche); }
-  .armador .cat:hover { transform: none; border-color: var(--mango); } .armador .cat:active { transform: scale(0.98); box-shadow: none; }
-  .armador .cat-em, .armador .cat:hover .cat-em { width: 52px; height: 52px; border: 0; background: var(--sup-2); rotate: none; }
-  .armador .cat-tx b { color: var(--crema); font-size: 1.4rem; } .armador .cat-tx small { font-size: 0.95rem; line-height: 1.25; }
-  .armador .cat .go { display: grid; width: auto; height: auto; background: none; color: var(--mango); font-size: 1.9rem; }
-  .armador .cat .cnt { top: -10px; right: -6px; background: var(--mango); color: var(--noche); border: 2px solid var(--noche); }
+  /* --- categorías: Proteínas en rojo y Vegetales en verde, con su emoji; el nombre siempre cabe --- */
+  .armador .cat-tx b { font-size: clamp(1.35rem, 1.9vw, 1.7rem); white-space: nowrap; } .armador .cat-tx small { font-size: 0.95rem; line-height: 1.25; }
 
   /* --- toppings y salsas en lista --- */
   .armador .opts.opts-ex { display: grid; grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: repeat(auto-fill, minmax(min(100%, 255px), 1fr)); gap: 0.6rem; margin: 0; padding: 0; overflow: visible; -webkit-mask-image: none; mask-image: none; }
@@ -603,9 +598,6 @@
   .armador .tp.all .catpanel { margin-top: var(--e-5); padding: 0; background: none; border: 0; }
   .armador .tp.all .cathead { position: static; margin-bottom: var(--e-3); }
   .armador .tp.all .cathead b { padding: 0; background: none; border: 0; color: var(--crema); font-size: var(--t-2); rotate: none; }
-
-  /* --- flecha de las categorías --- */
-  .armador .cat .go { font-size: 0; } .armador .cat .go::before { content: ""; width: 9px; height: 9px; margin-right: 4px; border: solid var(--mango); border-width: 3px 3px 0 0; rotate: 45deg; }
 
   @media (max-width: 899px) {
     .armador { padding-top: var(--e-4); }

@@ -52,3 +52,7 @@
   .info h2 { color: var(--mango); }
   @media (max-width: 720px) { .marco { aspect-ratio: 1 / 0.82; } }
 }
+@layer components {
+  .bb { grid-template-columns: minmax(0, 1fr); } .bb > * { min-width: 0; }
+  @media (max-width: 400px) { .buy { gap: 0.6rem; } .buy .btn { font-size: 0.9rem; padding-inline: 0.4rem; letter-spacing: 0; } .buy .contador button { width: 34px; height: 34px; } }
+}
