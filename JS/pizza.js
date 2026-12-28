@@ -80,7 +80,8 @@ function drawPizza(){
   $('#pz').classList.toggle('has-img',b.ok);$('#pz').classList.toggle('custom',b.custom);
   /* reusa las capas que ya estaban para que solo se anime la que se acaba de agregar */
   const box=$('#capas'),old=new Map([...box.children].map(e=>[e.dataset.k,e]));
-  box.replaceChildren(...capas(p).map(im=>old.get(im.dataset.k)||im));
+  const tarda=window.Plato?.espera()||0;
+  box.replaceChildren(...capas(p).map(im=>{const ya=old.get(im.dataset.k);if(!ya)im.style.animationDelay=tarda+'ms';return ya||im}));
   drawTops(b.custom?sinCapa(p):[]);
   if(b.ok&&shown!==b.img){
     img.src=b.img;img.alt='Pizza '+b.n;shown=b.img;
@@ -169,6 +170,7 @@ function paint(){
   $('#edgeLab').innerHTML='Borde'+(split?'<small>'+nombre(s.act).toLowerCase()+'</small>':'');
   G.ex.forEach((o,i)=>{const c=Uds.cnt(p.ex,i);mark(o,c>0);o.pr.textContent='+'+fmt(o.p);Uds.paint(o.el,c)});
   G.sa.forEach((o,i)=>{const c=Uds.cnt(s.sa,i);mark(o,c>0);Uds.paint(o.el,c)});
+  window.Chorro?.poner(Uds.uniq(s.sa).map(i=>[G.sa[i].n,Uds.cnt(s.sa,i)]));
   /* La pizza */
   const z=$('#pz');
   z.className='pz'+(split?' is-split':['',' bocadillo',' queso'][p.edge]);

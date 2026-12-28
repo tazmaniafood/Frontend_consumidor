@@ -31,16 +31,17 @@ if(tp){
   show(null);count();
 }
 
-/* ---------- 3) Después de elegir una opción, volver a la vista del plato si no se ve ---------- */
-const pv=document.querySelector('.pv'),stage=document.querySelector('.stage');
+/* ---------- 3) Cualquier cambio de topping o salsa sube la página hasta el plato ----------
+   Se espera un instante por si la persona sigue tocando; la caída y el chorro arrancan cuando
+   el plato ya se ve (Plato.espera en JS/chorro.js). Tamaño y borde no suben. */
+const pv=document.querySelector('.pv');let reloj=0;
+const subir=()=>{
+  /* pizza por partes: si aún falta elegir el sabor de alguna parte, se queda en la lista */
+  if(!pv||Plato.seVe()||document.querySelector('#split .sec.vacia'))return;
+  document.getElementById('stage').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});
+};
 document.addEventListener('click',e=>{
-  /* tamaño y borde no suben a la pizza */
-  if(!pv||!e.target.closest('.op, #backEsp')||e.target.closest('[data-step]')||e.target.closest('[data-g="size"],[data-g="edge"],[data-g="sa"]'))return;
-  setTimeout(()=>{
-    /* pizza por partes: si aún falta elegir el sabor de alguna parte, se queda en la lista */
-    if(document.querySelector('#split .sec.vacia'))return;
-    const r=stage.getBoundingClientRect(),top=(document.querySelector('.carpa')?.getBoundingClientRect().bottom||0);
-    if(r.top<top||r.bottom>innerHeight)pv.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
-  },120);
+  if(!e.target.closest('.op, #backEsp')||e.target.closest('[data-g="size"],[data-g="edge"]'))return;
+  clearTimeout(reloj);reloj=setTimeout(subir,Plato.GRACIA);
 });
 })();

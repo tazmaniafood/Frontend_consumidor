@@ -19,7 +19,8 @@ function paint(){
   G.sa.forEach((o,i)=>{const c=Uds.cnt(s.sa,i);mark(o,c>0);Uds.paint(o.el,c)});
   if(shown!==b.img){img.src=b.img;shown=b.img}
   img.alt=b.full;
-  window.Iso?.poner({ex:cuenta(s.ex,G.ex),sa:cuenta(s.sa,G.sa),lleva:b.lleva});
+  window.Iso?.poner({ex:cuenta(s.ex,G.ex),lleva:b.lleva});
+  window.Chorro?.poner(cuenta(s.sa,G.sa));
   const t=price();
   $('#tot').textContent=fmt(t);
   $('#pvSub').textContent=[b.full,s.ex.length?'Extra: '+Uds.names(s.ex,G.ex).join(', '):'',s.sa.length?'Salsas: '+Uds.names(s.sa,G.sa).join(', '):''].filter(Boolean).join(' · ');

@@ -47,7 +47,7 @@
     position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain;
     transform: rotate(var(--r, 0deg)) scaleX(var(--f, 1)) scale(var(--s, 1.03));
     filter: drop-shadow(1px 3px 2px rgb(13 9 25 / 0.45));
-    animation: capa 0.35s ease-out;
+    animation: capa 0.35s ease-out backwards;
   }
   @keyframes capa { from { opacity: 0; transform: rotate(var(--r, 0deg)) scaleX(var(--f, 1)) scale(1.1); } }
   /* Pizza a tu gusto: ingredientes regados en espiral */
@@ -559,7 +559,7 @@
 
 /* ===== v121 · Armador ordenado (pizza, salchicosteña y mazorcada) =====
    El plato se ve completo y nada lo tapa; los botones son planos, como en la portada;
-   toppings y salsas son una lista: foto, nombre, precio y − n +, sin deslizar ni cortarse. */
+   toppings y salsas son tarjetas paradas en una fila que corre de lado, para que ocupe poco. */
 @layer components {
   .armador :is(.op, .btn, .cat, .total, .contador, .cathead .btn), .armador .opts-base .op.on, .armador .opts-base .op.on em { box-shadow: none; }
   .armador .btn:hover { box-shadow: none; }
@@ -567,19 +567,19 @@
   /* --- categorías: Proteínas en rojo y Vegetales en verde, con su emoji; el nombre siempre cabe --- */
   .armador .cat-tx b { font-size: clamp(1.35rem, 1.9vw, 1.7rem); white-space: nowrap; } .armador .cat-tx small { font-size: 0.95rem; line-height: 1.25; }
 
-  /* --- toppings y salsas en lista --- */
-  .armador .opts.opts-ex { display: grid; grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: repeat(auto-fill, minmax(min(100%, 255px), 1fr)); gap: 0.6rem; margin: 0; padding: 0; overflow: visible; -webkit-mask-image: none; mask-image: none; }
-  .armador .opts.opts-ex .op { container-type: normal; display: grid; grid-template-columns: 50px minmax(0, 1fr) auto; grid-template-rows: auto auto; grid-template-areas: "em tx uds" "em pr uds"; align-items: center; justify-items: start; gap: 0.15rem 0.7rem; min-height: 72px; padding: 0.6rem 0.65rem; text-align: left; border: 1.5px solid var(--linea); border-radius: var(--r-3); background: var(--noche); color: var(--crema); }
+  /* --- toppings y salsas: tarjetas paradas en una fila que corre de lado --- */
+  .armador .opts.opts-ex { grid-auto-columns: 138px; gap: 0.7rem !important; margin: 0; padding: 2px 2px 0.6rem; scroll-snap-type: x proximity; }
+  .armador .opts.opts-ex .op { container-type: normal; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(2.5em, auto) auto; justify-items: center; align-items: center; gap: 0.45rem; height: 100%; padding: 0.9rem 0.6rem 0.65rem; text-align: center; border: 1.5px solid var(--linea); border-radius: var(--r-3); background: var(--noche); color: var(--crema); }
   .armador .opts.opts-ex .op:hover { transform: none; border-color: var(--linea-fuerte); }
   .armador .opts.opts-ex .op.on { border-color: var(--mango); background: color-mix(in srgb, var(--mango) 12%, var(--noche)); }
-  .armador .opts.opts-ex .op em { grid-area: em; width: 50px; height: 50px; margin: 0; border: 0; background: var(--sup-2); }
-  .armador .opts.opts-ex .tx { grid-area: tx; align-self: end; min-width: 0; } .armador .opts.opts-ex .tx b { display: block; font-size: 1.02rem; line-height: 1.15; }
-  .armador .opts.opts-ex .prud { display: contents; }
-  .armador .opts.opts-ex .prud .pr { grid-area: pr; align-self: start; padding: 0; background: none; color: var(--mango); font-size: 0.98rem; }
-  .armador .opts.opts-ex .uds { grid-area: uds; justify-self: end; width: auto; max-width: none; gap: 0; padding: 0; border: 0; }
-  .armador .opts.opts-ex .ud { width: 40px; height: 40px; font-size: 1.3rem; background: var(--sup-2); color: var(--crema); }
+  .armador .opts.opts-ex .op em { width: 68px; height: 68px; margin: 0; border: 0; background: var(--sup-2); font-size: 34px; }
+  .armador .opts.opts-ex .tx b { font-size: 1.02rem; line-height: 1.2; }
+  .armador .opts.opts-ex .prud { display: grid; justify-items: center; gap: 0.5rem; width: 100%; }
+  .armador .opts.opts-ex .prud .pr { padding: 0; background: none; color: var(--mango); font-size: 1rem; }
+  .armador .opts.opts-ex .uds { display: flex; align-items: center; justify-content: space-between; width: 100%; max-width: none; gap: 0; padding: 0; border: 0; }
+  .armador .opts.opts-ex .ud { width: 42px; height: 42px; font-size: 1.3rem; background: var(--sup-2); color: var(--crema); }
   .armador .opts.opts-ex .ud:last-child, .armador .opts.opts-ex .op.on .ud { background: var(--mango); color: var(--noche); }
-  .armador .opts.opts-ex .udn { flex: none; min-width: 1.9rem; text-align: center; font-size: 1.1rem; }
+  .armador .opts.opts-ex .udn { flex: 1; min-width: 1.2rem; text-align: center; font-size: 1.15rem; }
 
   /* --- barra de agregar: sólida, para que no se lea lo que pasa por detrás --- */
   @media (min-width: 900px) { .armador .add { bottom: 0; padding: var(--e-5) 0 var(--e-4); border: 0; border-radius: 0; background: linear-gradient(transparent, var(--noche) 26%); } }
@@ -603,8 +603,7 @@
     .armador { padding-top: var(--e-4); }
     /* más aire útil: los nombres largos caben completos junto a los botones */
     .armador .step { padding: var(--e-4) 0.75rem; } .armador .step > h3 { padding-left: 0.15rem; }
-    .armador .opts.opts-ex .op { grid-template-columns: 44px minmax(0, 1fr) auto; column-gap: 0.6rem; padding: 0.6rem 0.55rem; }
-    .armador .opts.opts-ex .op em { width: 44px; height: 44px; } .armador .opts.opts-ex .udn { min-width: 1.6rem; }
+    .armador .opts.opts-ex { grid-auto-columns: 128px; }
   }
 }
 @layer components {
@@ -627,3 +626,5 @@
     .armador--iso .opts-base > .op:only-child em { width: 84px; height: 84px; margin: 0; } .armador--iso .opts-base > .op:only-child .pr { justify-self: start; margin: 0; }
   }
 }
+/* el chorro de salsa: un lienzo con aire por encima del plato (JS/chorro.js) */
+@layer components { #pz > canvas.chorro { position: absolute; z-index: 6; left: 0; top: -45%; width: 100%; height: 145%; pointer-events: none; } }

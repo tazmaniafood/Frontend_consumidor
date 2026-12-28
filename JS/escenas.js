@@ -26,7 +26,8 @@
     .to('.portada__foto', { yPercent: 22 }, 0)
     .to('.portada__mesa img', { scale: 1.12, transformOrigin: '50% 100%' }, 0);
   /* cada título de sección sube desde su propia línea, una sola vez */
-  $$('.titulo').forEach(t => gsap.from(t, { clipPath: 'inset(0 0 100% 0)', y: 60, duration: 0.85, ease: 'power4.out', clearProps: 'clipPath,transform', scrollTrigger: { trigger: t, start: 'top 88%', once: true } }));
+/* el recorte deja aire alrededor para que no se coma los signos ni las tildes */
+  $$('.titulo').forEach(t => gsap.fromTo(t, { clipPath: 'inset(-25% -5% 105% -5%)', y: 70 }, { clipPath: 'inset(-25% -5% -25% -5%)', y: 0, duration: 1.05, ease: 'expo.out', clearProps: 'clipPath,transform', scrollTrigger: { trigger: t, start: 'top 88%', once: true } }));
 
   /* ---------- 2. Vitrina: cada empujón sirve otro combo ----------
      El scroll solo decide CUÁL combo toca; el cambio corre a su propio ritmo, completo y
@@ -40,11 +41,9 @@
     const antes = af[i - 1], t = i - 1;
     /* se camina a la mesa siguiente: la foto nueva entra tapando a la otra, y las dos se
        corren a distinta velocidad para que la calle tenga fondo */
-    tl.to($('.afiche__tx', antes).children, { opacity: 0, x: -50, duration: 0.24, ease: 'power2.in', stagger: 0.03 }, t)
-      .fromTo(a, { xPercent: 100 }, { xPercent: 0, duration: 0.8, ease: 'power3.inOut' }, t + 0.04)
+    tl.fromTo(a, { xPercent: 100 }, { xPercent: 0, duration: 0.8, ease: 'power3.inOut' }, t + 0.04)
       .fromTo($('.afiche__foto', a), { xPercent: -55 }, { xPercent: 0, duration: 0.8, ease: 'power3.inOut' }, t + 0.04)
-      .to($('.afiche__foto', antes), { xPercent: -30, duration: 0.8, ease: 'power3.inOut' }, t + 0.04)
-      .from($('.afiche__tx', a).children, { opacity: 0, x: 70, duration: 0.36, ease: 'power3.out', stagger: 0.06 }, t + 0.5);
+      .to($('.afiche__foto', antes), { xPercent: -30, duration: 0.8, ease: 'power3.inOut' }, t + 0.04);
   });
   /* la primera mesa se acerca mientras aparece la sección */
   gsap.from($('.afiche__foto img', af[0]), { scale: 1.22, transformOrigin: '75% 70%', ease: 'none', scrollTrigger: { trigger: vit, start: 'top bottom', end: () => 'top ' + $('.carpa').offsetHeight, scrub: true } });
@@ -53,10 +52,11 @@
   function pintar() { const t = tl.time(), a = Math.floor(t + 0.001), b = Math.ceil(t - 0.001); af.forEach((x, i) => { x.style.visibility = i === a || i === b ? 'visible' : 'hidden'; }); }
   function avanzar() {
     if (corriendo || actual === meta) return;
+    Combos.marca(meta);
     const sig = actual + Math.sign(meta - actual), lejos = Math.abs(meta - actual) > 1;
-    corriendo = tl.tweenTo(sig, { duration: lejos ? PASO * 0.45 : PASO, ease: 'none', onComplete() { corriendo = null; actual = sig; af.forEach((x, i) => { x.inert = i !== actual; }); avanzar(); } });
+    corriendo = tl.tweenTo(sig, { duration: lejos ? PASO * 0.45 : PASO, ease: 'none', onComplete() { corriendo = null; actual = sig; avanzar(); } });
   }
-  const saltarA = k => { corriendo?.kill(); corriendo = null; actual = meta = k; tl.time(k); pintar(); af.forEach((x, i) => { x.inert = i !== k; }); };
+  const saltarA = k => { corriendo?.kill(); corriendo = null; actual = meta = k; tl.time(k); pintar(); Combos.marca(k); };
   const st = ScrollTrigger.create({
     trigger: vit, start: () => 'top ' + $('.carpa').offsetHeight, end: () => '+=' + (vit.offsetHeight - marco.offsetHeight),
   });
@@ -118,7 +118,9 @@
     else if (porGesto) { if (Math.abs(y - sitio(meta)) > 1.5) scrollTo({ top: sitio(meta), behavior: 'instant' }); }
     else { const k = Math.round((y - st.start) / (st.end - st.start) * (N - 1)); if (k !== meta) { meta = k; avanzar(); } }
   }, { passive: true });
-  af.forEach((x, i) => { x.inert = i !== 0; }); pintar();
+  pintar();
+  /* tocar un nombre del tablero camina hasta esa mesa */
+  Combos.alTocar = k => { enlace = performance.now(); meta = k; scrollTo({ top: sitio(k), behavior: 'instant' }); yAntes = scrollY; avanzar(); };
   /* para abrir un combo directo desde un enlace o una prueba: PaloFilo.sirve(0, 1 o 2) */
   window.PaloFilo = { sirve: k => { enlace = performance.now(); saltarA(k); scrollTo({ top: sitio(k), behavior: 'instant' }); yAntes = scrollY; } };
   /* las fotos se descargan y decodifican antes de que toquen */
@@ -129,11 +131,20 @@
   /* ---------- 3. Mostrador y la cuadra ---------- */
   [['.mostrador', 'en-menu'], ['.recos', 'en-mesa']].forEach(([q, c]) => ScrollTrigger.create({ trigger: q, start: 'top 60%', end: 'bottom 60%', toggleClass: { targets: html, className: c } }));
 
-  /* los platos llegan girando al mostrador, uno tras otro */
-  gsap.from('.plato__foto', { y: 90, rotation: -50, opacity: 0, duration: 0.9, ease: 'power4.out', stagger: 0.09, scrollTrigger: { trigger: '.mostrador__lista', start: 'top 82%', once: true } });
+  /* los platos se sirven uno tras otro: suben, se asientan y detrás llega su nombre. Espera a
+     que las fotos estén decodificadas, para que ninguna aparezca a mitad de camino. */
+  const lista = $('.mostrador__lista'), fotosP = $$('.plato__foto', lista), txP = $$('.plato__tx', lista);
+  gsap.set(fotosP, { y: 90, scale: 0.84, opacity: 0, transformOrigin: '50% 80%' }); gsap.set(txP, { y: 26, opacity: 0 });
+  const listaF = new Set(); fotosP.forEach(f => { const im = $('img', f); if (im) { im.loading = 'eager'; listaF.add(im.src); } f.querySelectorAll('i').forEach(i => { const u = getComputedStyle(i).backgroundImage.match(/url\("?([^")]+)/); if (u) listaF.add(u[1]); }); });
+  const decodificadas = Promise.race([Promise.all([...listaF].map(u => { const im = new Image(); im.src = u; return im.decode().catch(() => {}); })), new Promise(r => setTimeout(r, 2500))]);
+  ScrollTrigger.create({ trigger: lista, start: 'top 78%', once: true, onEnter: () => decodificadas.then(() => {
+    gsap.to(fotosP, { y: 0, scale: 1, duration: 1.25, ease: 'expo.out', stagger: 0.12, clearProps: 'transform' });
+    gsap.to(fotosP, { opacity: 1, duration: 0.45, ease: 'power1.out', stagger: 0.12, clearProps: 'opacity' });
+    gsap.to(txP, { y: 0, opacity: 1, duration: 0.9, ease: 'expo.out', stagger: 0.12, delay: 0.28, clearProps: 'transform,opacity' });
+  }) });
 
-  /* en la cuadra, cada plato se arrima a la mesa */
-  gsap.from('.casa__foto', { clipPath: 'inset(100% 0 0 0)', duration: 0.9, ease: 'power4.out', stagger: 0.1, clearProps: 'clipPath', scrollTrigger: { trigger: '.cuadra', start: 'top 80%', once: true } });
+  /* el carrusel entra completo desde la derecha */
+  gsap.from('.carril__vista', { x: 140, opacity: 0, duration: 1.1, ease: 'expo.out', clearProps: 'transform,opacity', scrollTrigger: { trigger: '.carril', start: 'top 82%', once: true } });
 
   addEventListener('load', () => ScrollTrigger.refresh());
   document.fonts?.ready.then(() => ScrollTrigger.refresh());

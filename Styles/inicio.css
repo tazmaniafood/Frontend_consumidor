@@ -61,36 +61,53 @@
   .flecha:focus-visible { outline: 3px solid var(--crema); outline-offset: 4px; border-radius: 6px; }
 
   /* ---------- Vitrina: los combos ----------
-     Una calle, tres mesas: las sillas dicen cuántos son. La pregunta se queda fija y cada gesto
-     pasa a la mesa siguiente (JS/escenas.js). Pizza y bebida vienen en la misma foto. */
+     A la izquierda, un tablero fijo con las tres respuestas; la escogida se prende y muestra
+     lo que trae. Atrás, la mesa de cada combo (JS/carrusel.js marca, JS/escenas.js camina). */
   .vitrina, .vitrina__marco { background: var(--noche); }
-  .vitrina__marco { position: relative; overflow: hidden; }
-  .vitrina__pregunta { position: absolute; z-index: 20; left: var(--lado); top: clamp(1.6rem, 6svh, 3.6rem); font-size: clamp(1.7rem, 1.1rem + 1.7vw, 3rem); text-shadow: 0 2px 14px rgb(13 9 25 / 0.8); }
-  .afiche { position: relative; display: grid; align-items: center; height: max(560px, var(--alto)); padding: 0 var(--lado); overflow: hidden; background: var(--noche); }
+  .vitrina__marco { position: relative; overflow: hidden; height: max(560px, var(--alto)); }
+  .vitrina__marco::after { content: ""; position: absolute; z-index: 10; inset: 0; pointer-events: none; background: linear-gradient(var(--noche), transparent 18%), linear-gradient(to right, rgb(13 9 25 / 0.94), rgb(13 9 25 / 0.74) 30%, transparent 56%); }
+  .afiche { position: absolute; inset: 0; overflow: hidden; background: var(--noche); }
+  html:not(.con-escenas) .afiche:not(.on) { visibility: hidden; }
   .afiche__foto { position: absolute; inset: 0; }
   .afiche__foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 100% 72%; }
-  .afiche::before { content: ""; position: absolute; z-index: 1; inset: 0; background: linear-gradient(var(--noche), transparent 22%), linear-gradient(to right, rgb(13 9 25 / 0.9), rgb(13 9 25 / 0.62) 32%, transparent 58%); }
-  .afiche__tx { position: relative; z-index: 3; padding-top: 6svh; display: grid; justify-items: start; gap: clamp(1.1rem, 3svh, 1.9rem); }
-  .afiche__nombre { font-size: min(58vw / var(--letras), 7.6vw, 17svh); line-height: 0.96; white-space: nowrap; }
-  .afiche__tx p { max-width: 24ch; font-weight: 800; font-size: clamp(1.2rem, 1rem + 0.7vw, 1.65rem); line-height: 1.35; text-wrap: balance; }
+  .tablero { position: absolute; z-index: 20; left: var(--lado); top: 0; bottom: 0; width: min(46vw, 780px); display: grid; align-content: center; gap: clamp(1rem, 3.4svh, 2.2rem); }
+  .tablero__pregunta { font: 800 clamp(1.25rem, 1rem + 0.8vw, 1.75rem)/1.2 var(--f-texto); color: var(--crema); }
+  .tablero__lista { display: grid; justify-items: start; }
+  .combo__nombre { padding: 0.09em 0; border: 0; background: none; color: color-mix(in srgb, var(--crema) 50%, var(--noche)); font-size: min(4.9vw, 10.5svh, 6rem); line-height: 1; text-align: left; white-space: nowrap; cursor: pointer; transition: color 0.3s; }
+  .combo__nombre:hover { color: var(--crema); } .combo.on .combo__nombre { color: var(--mango); }
+  .combo__nombre:focus-visible { outline: 3px solid var(--crema); outline-offset: 4px; border-radius: 6px; }
+  .combo__detalle { display: grid; grid-template-rows: 0fr; visibility: hidden; opacity: 0; transition: grid-template-rows 0.5s var(--ease), opacity 0.3s, visibility 0.5s; }
+  .combo__detalle > div { min-height: 0; overflow: hidden; }
+  .combo.on .combo__detalle { grid-template-rows: 1fr; visibility: visible; opacity: 1; }
+  .combo__detalle p { padding-top: 0.35rem; font-weight: 800; font-size: clamp(1.15rem, 0.95rem + 0.6vw, 1.5rem); line-height: 1.4; }
+  .combo__aparte { display: inline-block; padding-block: 0.35rem; color: var(--texto-2); font-weight: 700; font-size: 1rem; text-underline-offset: 4px; } .combo__aparte:hover { color: var(--crema); }
+  .combo__pide { display: flex; align-items: center; gap: 1.3rem; padding: 1rem 0.6rem 1.5rem 0; }
+  .combo__precio { display: inline-flex; align-items: flex-start; color: var(--crema); font-size: clamp(2.5rem, 1.8rem + 1.7vw, 3.8rem); line-height: 1; } .combo__precio small { font-size: 0.5em; margin-top: 0.12em; }
   .con-escenas .vitrina { height: calc(var(--alto) * 2.4); }
   .con-escenas .vitrina__marco { position: sticky; top: var(--barra); height: var(--alto); contain: strict; }
-  .con-escenas .afiche { position: absolute; inset: 0; height: auto; }
 
   /* ---------- Recomendados: la cuadra ----------
-     Cuatro casas pegadas, todas en la misma noche morada: lo único vivo es la comida y lo que se toca. */
+     Un carrusel sin fin: pasa solo, se arrastra o se mueve con las flechas (JS/carrusel.js).
+     Casas pegadas, todas en la misma noche morada: lo único vivo es la comida y lo que se toca. */
   .recos { scroll-margin-top: var(--barra); padding-top: clamp(1.4rem, 4svh, 3rem); background: var(--noche); }
   .recos .titulo { padding-inline: var(--lado); margin-bottom: clamp(1.1rem, 2.6svh, 2rem); }
-  .cuadra { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .carril { position: relative; --casa: clamp(340px, 29vw, 560px); }
+  .cuadra { display: grid; grid-auto-flow: column; grid-auto-columns: var(--casa); width: max-content; will-change: transform; }
+  .carril__vista { overflow: hidden; cursor: grab; touch-action: pan-y pinch-zoom; }
+  .carril__vista.arrastra { cursor: grabbing; user-select: none; } .carril__vista.arrastra a { pointer-events: none; } .cuadra img { -webkit-user-drag: none; }
+  .carril__mandos { position: absolute; z-index: 5; right: var(--lado); bottom: calc(100% + clamp(1.1rem, 2.6svh, 2rem)); display: flex; gap: 0.6rem; }
+  .carril__mandos button { width: 56px; height: 56px; display: grid; place-items: center; border: 2px solid var(--linea-fuerte); border-radius: 6px; background: none; color: var(--crema); cursor: pointer; transition: border-color 0.2s, color 0.2s; }
+  .carril__mandos button::before { content: ""; width: 13px; height: 13px; border: solid currentColor; border-width: 4px 4px 0 0; rotate: 45deg; translate: -3px 0; } .carril__mandos button:first-child::before { rotate: -135deg; translate: 3px 0; }
+  .carril__mandos button:hover { border-color: var(--mango); color: var(--mango); } .carril__mandos button:focus-visible { outline: 3px solid var(--crema); outline-offset: 3px; }
   .casa { position: relative; display: grid; grid-template-rows: auto 1fr; background: linear-gradient(var(--sup-2), var(--noche)); }
-  .casa__foto { position: relative; height: clamp(330px, 100svh - var(--barra) - 21.5rem, 33.3vw); overflow: hidden; container-type: inline-size; } /* para que foto, precio y botón quepan juntos en la pantalla */
+  .casa__foto { position: relative; height: clamp(330px, 100svh - var(--barra) - 21.5rem, calc(var(--casa) * 1.333)); overflow: hidden; container-type: inline-size; } /* para que foto, precio y botón quepan juntos en la pantalla */
   .casa__foto img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; transition: transform 0.9s var(--ease); }
   /* ::before tiñe la pared de noche morada sin tocar el plato; ::after la oscurece para que se lea el nombre */
   .casa__foto::before, .casa__foto::after { content: ""; position: absolute; inset: 0; }
   .casa__foto::before { z-index: 1; background: #3d1a78; mix-blend-mode: color; opacity: 0.88; -webkit-mask: linear-gradient(to top, transparent 80cqw, #000 93cqw); mask: linear-gradient(to top, transparent 80cqw, #000 93cqw); }
   .casa__foto::after { z-index: 1; background: linear-gradient(rgb(13 9 25 / 0.78), rgb(13 9 25 / 0.35) 26%, transparent 46%), linear-gradient(to top, color-mix(in srgb, var(--uva) 24%, var(--noche)), transparent 16%); }
   .casa:hover .casa__foto img { transform: scale(1.05); }
-  .casa h3 { position: absolute; z-index: 2; left: 0; right: 0; top: 0; padding: clamp(1.2rem, 1.8vw, 2.2rem) clamp(1rem, 1.6vw, 2rem) 0; font-size: min(3.05vw, 4.4rem); line-height: 1; white-space: nowrap; }
+  .casa h3 { position: absolute; z-index: 2; left: 0; right: 0; top: 0; padding: clamp(1.2rem, 1.8vw, 2.2rem) clamp(1rem, 1.6vw, 2rem) 0; font-size: calc(var(--casa) * 0.12); line-height: 1; white-space: nowrap; }
   .casa__zocalo { display: grid; align-content: space-between; gap: 1.3rem; padding: clamp(1.1rem, 1.6vw, 1.8rem) clamp(1rem, 1.6vw, 2rem) clamp(1.6rem, 2vw, 2.4rem); }
   .casa__zocalo p { font-weight: 800; font-size: clamp(1.05rem, 0.95rem + 0.3vw, 1.25rem); line-height: 1.35; text-wrap: pretty; }
   .casa .tablas { justify-self: start; }
@@ -103,9 +120,10 @@
   .mostrador__lista { display: grid; grid-template-columns: 1.25fr 1fr 1fr 1fr; gap: clamp(1rem, 2vw, 2.6rem); align-items: end; }
   .plato { position: relative; display: grid; gap: 1.3rem; text-decoration: none; text-align: center; }
   .plato__foto { position: relative; display: block; width: 100%; aspect-ratio: 1; }
+  .plato__foto > *, .trio .beb { will-change: transform; } /* cada foto en su propia capa: la sombra no se recalcula en cada cuadro */
   .plato__foto::before { content: ""; position: absolute; inset: -16%; border-radius: 50%; background: radial-gradient(closest-side, rgb(255 178 84 / 0.6), rgb(255 140 50 / 0.16) 62%, transparent); opacity: 0.45; transition: opacity 0.35s; }
   .plato__foto > img, .servida { position: relative; display: block; width: 100%; aspect-ratio: 1; border-radius: 50%; filter: drop-shadow(0 22px 18px rgb(5 3 10 / 0.8)); transition: transform 0.6s cubic-bezier(0.2, 0.9, 0.25, 1); }
-  .servida { border-radius: 0; background: var(--foto-salchi) 50% 50% / 112% auto no-repeat; }
+  .servida { width: 112%; margin: -6%; border-radius: 0; background: var(--foto-salchi) 50% 50% / contain no-repeat; }
   .servida--mazorca { background-image: var(--foto-mazorca); }
   .trio { position: absolute; inset: 4% 0 0; display: flex; justify-content: center; align-items: flex-end; }
   .trio .beb { flex: none; width: 41%; margin-inline: -3.5%; filter: drop-shadow(0 16px 12px rgb(5 3 10 / 0.8)); transition: transform 0.5s cubic-bezier(0.2, 0.9, 0.25, 1); }
@@ -127,17 +145,20 @@
   .tesela h3 { font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2.4rem); } .tesela p { font-weight: 700; line-height: 1.4; text-wrap: pretty; }
   .tesela::before { content: ""; position: absolute; inset: 0; z-index: -2; background: var(--f, none) var(--fp, 50% 50%) / cover; transition: transform 1.2s var(--ease); }
   .tesela::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgb(13 9 25 / 0.94), rgb(13 9 25 / 0.72) 40%, transparent 78%); }
-  .tesela:hover::before, .tesela--pizza:hover img { transform: scale(1.05); }
+  .tesela:hover::before, .reel:hover video { transform: scale(1.05); }
   .tesela--calle { --f: var(--foto-calle); grid-area: span 2 / span 2; }
   .tesela .tesela__grande { max-width: 27ch; font-size: clamp(1.35rem, 1rem + 1.2vw, 2.1rem); line-height: 1.25; }
-  .tesela--salsa { --f: var(--foto-salchi); grid-row: span 2; background: radial-gradient(90% 50% at 50% 34%, #43264a, var(--noche)); } .tesela--salsa::before { background-position: 50% 12%; background-size: 128% auto; background-repeat: no-repeat; }
+  /* reels: video vertical en silencio, solo corre mientras se ve (JS/carrusel.js) */
+  .reel { grid-row: span 2; } .reel video { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+  .reel::after { background: linear-gradient(to top, rgb(13 9 25 / 0.92), rgb(13 9 25 / 0.5) 22%, transparent 46%); }
+  .reel h3 a { color: inherit; text-decoration: none; } .reel h3 a::after { content: ""; position: absolute; inset: 0; } .reel:hover h3 { color: var(--mango); }
+  .reel:has(a:focus-visible) { outline: 3px solid var(--crema); outline-offset: 3px; }
+  .conocenos__nota { color: var(--texto-2); font-size: 0.9rem; text-align: center; }
   .tesela--dice { background: var(--crema); color: var(--noche); align-content: center; } .tesela--dice::after, .tesela--ven::after { display: none; }
   .tesela--dice h3 { font-size: clamp(2rem, 1.2rem + 2.2vw, 3.6rem); overflow-wrap: anywhere; }
   .tesela--dice .btn-texto { justify-self: start; color: var(--noche); font-size: 1rem; } .tesela--dice .btn-texto:hover { color: var(--uva); }
   .tesela--dice :focus-visible, .tesela--ven :focus-visible { outline-color: var(--uva); }
-  .tesela--pizza img { position: absolute; z-index: -2; width: 150%; max-width: none; left: 8%; top: -8%; transition: transform 1.2s var(--ease); }
-  .tesela--cepa { --f: var(--foto-platos); --fp: 50% 30%; grid-column: span 2; background: radial-gradient(80% 90% at 50% 20%, #3a2140, var(--noche)); } .tesela--cepa p { max-width: 44ch; }
-  .tesela--ven { grid-column: span 2; background: var(--mango-deg); color: var(--noche); align-content: center; justify-items: start; gap: 0.7rem; } .tesela--ven h3 { max-width: 17ch; font-size: clamp(1.8rem, 1.2rem + 1.8vw, 3.2rem); }
+  .tesela--ven { background: var(--mango-deg); color: var(--noche); align-content: center; justify-items: start; gap: 0.7rem; } .tesela--ven h3 { font-size: clamp(1.5rem, 0.9rem + 1.15vw, 2.3rem); }
   .tesela--ven .flecha { --fondo: var(--noche); margin-top: 0.4rem; color: var(--crema); } .tesela--ven .flecha:hover::before { filter: none; }
 
   /* ---------- Tableta ---------- */
@@ -153,20 +174,20 @@
     .portada__bajada { max-width: 27ch; text-align: center; font-size: clamp(1.15rem, 5vw, 1.7rem); }
     .portada__btn { min-height: 68px; padding-left: 2.4rem; font-size: 1.6rem; }
 
-    .vitrina__pregunta { left: 0; right: 0; top: 2.4svh; text-align: center; font-size: min(6.6vw, 2.6rem); }
-    /* la respuesta va en el cielo de la foto y lo que trae, debajo de la mesa */
-    .afiche { grid-template-rows: auto minmax(0, 1fr) auto auto; justify-items: center; padding: 8svh var(--e-4) max(1.6rem, 3.6svh); }
-    .afiche__foto img { top: -8%; height: 108%; object-position: 50% 70%; }
-    .afiche::before { background: linear-gradient(rgb(13 9 25 / 0.92), rgb(13 9 25 / 0.45) 24%, transparent 38%), linear-gradient(to top, var(--noche) 12%, rgb(13 9 25 / 0.72) 25%, transparent 36%); }
-    .afiche__tx { display: contents; }
-    .afiche__nombre { position: relative; z-index: 3; grid-row: 1; font-size: min(130vw / var(--letras), 14.5vw, 8.5svh); text-align: center; } .afiche__nombre br { display: none; } .afiche:nth-of-type(3) .afiche__nombre { font-size: min(10vw, 8.5svh); }
-    .afiche__tx p { position: relative; z-index: 3; grid-row: 3; max-width: 28ch; font-size: 1.15rem; text-align: center; } .afiche .tablas { position: relative; z-index: 3; grid-row: 4; margin-top: 1.1rem; }
+    /* las tres respuestas van arriba, en el cielo de la foto; lo que trae, debajo de la mesa */
+    .vitrina__marco::after { background: linear-gradient(rgb(13 9 25 / 0.96), rgb(13 9 25 / 0.6) 20%, transparent 36%), linear-gradient(to top, var(--noche) 16%, rgb(13 9 25 / 0.8) 30%, transparent 42%); }
+    .afiche__foto img { top: -10%; height: 110%; object-position: 50% 70%; }
+    .tablero { left: var(--e-4); right: var(--e-4); width: auto; align-content: start; gap: 1.6svh; padding-top: 2.6svh; }
+    .tablero__pregunta { text-align: center; font-size: min(5.6vw, 2.2rem); }
+    .tablero__lista { grid-template-columns: auto auto auto; justify-content: space-between; }
+    .combo__nombre { padding: 0.7rem 0; font-size: min(5.5vw, 2.8rem); } .combo.on .combo__nombre { box-shadow: inset 0 -4px 0 var(--mango); }
+    .combo__detalle { position: absolute; left: 0; right: 0; bottom: max(1.4rem, 3svh); grid-template-rows: 1fr; text-align: center; transition: opacity 0.3s, visibility 0.3s; }
+    .combo__detalle p { font-size: 1.2rem; } .combo__pide { justify-content: center; padding: 0.7rem 0 0; }
     .costo { font-size: 2.3rem; } .flecha { font-size: 1.4rem; }
 
     .recos { padding-top: 2.6rem; } .recos .titulo { padding-inline: var(--e-4); text-align: center; font-size: min(9.4vw, 3.6rem); }
-    .cuadra { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .carril { --casa: min(80vw, 460px); } .carril__mandos { position: static; justify-content: center; padding: 1.2rem 0 0.4rem; }
     .casa__foto { height: auto; aspect-ratio: 3 / 4; }
-    .casa h3 { font-size: min(5.9vw, 4.6rem); }
 
     /* el mostrador es una lista: plato a la izquierda, lo que trae a la derecha */
     .mostrador { padding: calc(var(--barra) + 1.2rem) var(--e-4) 2rem; gap: 1.3rem; background: linear-gradient(var(--noche), rgb(13 9 25 / 0.5) 18%, rgb(13 9 25 / 0.55) 84%, var(--noche)), var(--foto-mesa) 50% 70% / auto 150%, var(--noche); }
@@ -178,22 +199,14 @@
 
     .conocenos { width: calc(100% - 2rem); } .conocenos .titulo { text-align: center; }
     .mosaico { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(max(200px, 44vw), auto); }
-    .tesela--cepa, .tesela--ven, .tesela--dice { grid-column: span 2; }
+    .reel--cepa, .tesela--ven, .tesela--dice { grid-column: span 2; }
     .tesela { padding: 1.1rem; } .tesela p { font-size: 1rem; } .tesela .tesela__grande { font-size: clamp(1.25rem, 5.3vw, 2rem); } .tesela--calle { --fp: 40% 50%; }
-    .tesela--pizza { grid-row: span 2; } .tesela--pizza img { width: 190%; left: -20%; top: 2%; }
-    .tesela--dice { order: 3; } .tesela--cepa { order: 4; } .tesela--ven { order: 5; }
     .en-vitrina .barra-pulgar.on, .en-mesa .barra-pulgar.on, .en-menu .barra-pulgar.on { translate: 0 110%; visibility: hidden; }
   }
   @media (max-width: 720px) { .inicio { --barra: 104px; } }
-  /* en el celular la cuadra se recorre de lado: se asoma la casa siguiente */
-  @media (max-width: 639px) {
-    .cuadra { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 84vw; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; } .cuadra::-webkit-scrollbar { display: none; }
-    .casa { scroll-snap-align: center; } .casa:first-child { scroll-snap-align: start; } .casa:last-child { scroll-snap-align: end; }
-    .casa h3 { font-size: 11.5vw; }
-  }
   @media (max-width: 899px) and (max-height: 720px) {
     .portada__mesa { bottom: 31.5svh; width: min(86vw, 42svh); }
-    .afiche__tx p { font-size: 1.05rem; } .afiche .tablas { margin-top: 0.8rem; }
+    .combo__detalle p { font-size: 1.05rem; }
   }
 
   /* ---------- Barra para el pulgar (celular): sale cuando el botón de la portada se va ---------- */

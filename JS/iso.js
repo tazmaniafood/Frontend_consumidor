@@ -46,7 +46,7 @@ window.Iso = (() => {
   const CAPA = ['Lechuga', 'Queso extra', 'Papa ripio', 'Carne molida', 'Pollo desmechado', 'Carne desmechada', 'Maíz', 'Chorizo', 'Tocineta', 'Camarones'];
   let turno = 0;
   function poner({ ex, lleva }) {
-    const ya = performance.now(), quiero = new Map(), toca = () => { if (quieto) return -1e6; turno = Math.max(turno, ya); const t = turno; turno += PERILLAS.turno; return t; };
+    const ya = performance.now(), quiero = new Map(), toca = () => { if (quieto) return -1e6; turno = Math.max(turno, ya + (window.Plato?.espera() || 0)); const t = turno; turno += PERILLAS.turno; return t; };
     [...lleva].sort((a, b) => CAPA.indexOf(a) - CAPA.indexOf(b)).forEach((n, k) => quiero.set(n + '#L', [n, 9, k]));
     ex.forEach(([n, q]) => { for (let u = 0; u < q; u++) quiero.set(n + '#' + u, [n, u, 0]); });
     const hay = new Set(piezas.filter(p => !p.sale).map(p => p.id));
