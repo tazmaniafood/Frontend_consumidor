@@ -79,7 +79,7 @@ window.Iso = (() => {
       const L = a.createImageData(W, W), l = (x, i) => x[i] * 0.3 + x[i + 1] * 0.59 + x[i + 2] * 0.11, tope = 1 - PERILLAS.tapa * 0.72;
       for (let i = 0; i < d.length; i += 4) {
         const yo = l(d, i), c1 = l(cerca, i), c0 = l(lejos, i) + 1, f = Math.max(0.42, Math.min(1.06, 0.98 + (c1 / c0 - 1) * 0.9)), v = 255 * Math.min(1, 1 - PERILLAS.luz * (1 - f));
-        L.data[i] = v; L.data[i + 1] = v * 0.985; L.data[i + 2] = v * 0.955; L.data[i + 3] = 255;
+        L.data[i] = 30; L.data[i + 1] = 12; L.data[i + 2] = 4; L.data[i + 3] = 255 - v; /* sombra tibia, no gris */
         const z = ru[i] / 255, he = (yo - c1 - 3) / 11, manto = (z - tope) / 0.1;
         d[i + 3] = d[i + 3] * Math.max(0, Math.min(1, Math.min(he, manto * 1.6)));
       }
@@ -94,7 +94,7 @@ window.Iso = (() => {
     const f = lista.length + ':' + (lista.length ? lista[0].id + lista[lista.length - 1].id : '') + cv.width; if (!sucio && f === firma) return capaQ; sucio = false; firma = f;
     capaQ = capaQ && capaQ.width === cv.width ? capaQ : lienzo(cv.width); const k = capaQ.getContext('2d'); k.setTransform(1, 0, 0, 1, 0, 0); k.clearRect(0, 0, cv.width, cv.width); k.setTransform(esc, 0, 0, esc, 0, 0);
     for (const p of lista) pon(k, p, 0, 0, 1, 1, p.g, 1, [0, 1]);
-    if (luz) { const forma = lienzo(cv.width); forma.getContext('2d').drawImage(capaQ, 0, 0); k.globalCompositeOperation = 'multiply'; k.drawImage(luz, 0, 0, 1000, 1000); k.globalCompositeOperation = 'destination-in'; k.setTransform(1, 0, 0, 1, 0, 0); k.drawImage(forma, 0, 0); k.globalCompositeOperation = 'source-over'; k.setTransform(esc, 0, 0, esc, 0, 0); }
+    if (luz) { k.globalCompositeOperation = 'source-atop'; k.drawImage(luz, 0, 0, 1000, 1000); k.globalCompositeOperation = 'source-over'; }
     if (hebras) k.drawImage(hebras, 0, 0, 1000, 1000);
     return capaQ;
   }
