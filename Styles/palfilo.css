@@ -32,9 +32,9 @@
     /* Letras */
     --f-letrero: 'Lilita One', system-ui, sans-serif;
     --f-texto: 'Nunito', system-ui, sans-serif;
-    --t-0: clamp(0.8rem, 0.78rem + 0.1vw, 0.86rem);
-    --t-1: clamp(0.94rem, 0.9rem + 0.15vw, 1rem);
-    --t-2: clamp(1.1rem, 1rem + 0.4vw, 1.3rem);
+    --t-0: clamp(0.9rem, 0.88rem + 0.1vw, 0.96rem);
+    --t-1: clamp(1rem, 0.97rem + 0.15vw, 1.06rem);
+    --t-2: clamp(1.2rem, 1.1rem + 0.4vw, 1.4rem);
     --t-3: clamp(1.5rem, 1.2rem + 1.2vw, 2.1rem);
     --t-4: clamp(2.2rem, 1.6rem + 2.6vw, 3.6rem);
     --t-5: clamp(2.8rem, 1.8rem + 4.6vw, 5.6rem);
@@ -48,29 +48,23 @@
     --borde: 2px solid var(--noche);
     --sombra: 4px 5px 0 var(--uva);
     --sombra-chica: 3px 3px 0 var(--uva);
-    --ancho: 1200px;
+    --ancho: 1280px;
     --carpa-alto: 76px;
     --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
     --rebote: cubic-bezier(0.34, 1.56, 0.64, 1);
-    /* Faldón de la carpa: copia literal de la guía (tokens.css) */
-    --falda-borde: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='54' viewBox='0 0 56 54'%3E%3Cpath d='M0 45 C 10 46, 24 35, 28 26 C 32 35, 46 46, 56 45' fill='none' stroke='%23FFF1DC' stroke-opacity='.28' stroke-width='1.5'/%3E%3C/svg%3E");
-    --falda-borde-arriba: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='54' viewBox='0 0 56 54'%3E%3Cg transform='translate(0 54) scale(1 -1)'%3E%3Cpath d='M0 45 C 10 46, 24 35, 28 26 C 32 35, 46 46, 56 45' fill='none' stroke='%23FFF1DC' stroke-opacity='.28' stroke-width='1.5'/%3E%3C/g%3E%3C/svg%3E");
-    --falda-forma: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='54' viewBox='0 0 56 54'%3E%3Cpath d='M0 0 H56 V45 C 46 46, 32 35, 28 26 C 24 35, 10 46, 0 45 Z' fill='%23000'/%3E%3C/svg%3E");
-    --falda-forma-arriba: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='54' viewBox='0 0 56 54'%3E%3Cg transform='translate(0 54) scale(1 -1)'%3E%3Cpath d='M0 0 H56 V45 C 46 46, 32 35, 28 26 C 24 35, 10 46, 0 45 Z' fill='%23000'/%3E%3C/g%3E%3C/svg%3E");
-    /* En la carpa el faldón va más corto: mismo dibujo, sin la franja lisa de arriba */
-    --falda-forma-corta: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='34' viewBox='0 20 56 34'%3E%3Cpath d='M0 0 H56 V45 C 46 46, 32 35, 28 26 C 24 35, 10 46, 0 45 Z' fill='%23000'/%3E%3C/svg%3E");
-    --falda-borde-corta: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='34' viewBox='0 20 56 34'%3E%3Cpath d='M0 45 C 10 46, 24 35, 28 26 C 32 35, 46 46, 56 45' fill='none' stroke='%23FFF1DC' stroke-opacity='.28' stroke-width='1.5'/%3E%3C/svg%3E");
     /* Degradados: el mango de lo que se toca y el amanecer que une noche y crema */
     --mango-deg: linear-gradient(180deg, #FFCB47, #FF9D1E);
     --noche-deg: linear-gradient(180deg, color-mix(in srgb, var(--uva) 38%, var(--noche)), color-mix(in srgb, var(--uva) 8%, var(--noche)));
-    --velo: linear-gradient(rgb(13 9 25 / 0.55), rgb(13 9 25 / 0.55));
+    /* la baldosa costeña es un susurro: el velo deja pasar apenas el 13% */
+    --velo: linear-gradient(rgb(13 9 25 / 0.87), rgb(13 9 25 / 0.87));
     --baldosa: url("../IMG/Marca/azulejos-costenos.svg") 0 0 / 320px 160px, var(--noche);
   }
 }
 
 @layer reset {
   *, *::before, *::after { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; font-synthesis: none; scroll-padding-top: var(--carpa-alto); }
+  /* Letra grande para todo público: 1rem = 18px y nada de lo que se lee baja de 16px */
+  html { font-size: 112.5%; -webkit-text-size-adjust: 100%; font-synthesis: none; scroll-padding-top: var(--carpa-alto); }
   body, h1, h2, h3, h4, p, figure, ul, ol, fieldset { margin: 0; }
   ul[role="list"], ol[role="list"] { padding: 0; list-style: none; }
   img, svg { display: block; max-width: 100%; height: auto; }
@@ -120,16 +114,10 @@
   .plana { font-family: var(--f-letrero); font-weight: 400; text-transform: uppercase; letter-spacing: 0.02em; line-height: 1.05; }
 
   /* ---------- Carpa (barra de arriba) ---------- */
-  /* La sombrilla: baldosa en un solo tono recortada en ondas (::before) y su hilo crema (::after) */
-  .carpa { position: sticky; top: 0; z-index: 40; isolation: isolate; padding-top: env(safe-area-inset-top, 0px); }
-  .carpa::before, .carpa::after, .pie::before, .pie::after { content: ""; position: absolute; left: 0; right: 0; z-index: -1; pointer-events: none; }
-  .carpa::before, .pie::before { background: var(--velo), var(--baldosa); filter: grayscale(1) sepia(0.5) hue-rotate(215deg) brightness(0.8); }
-  .carpa::before {
-    top: 0; height: calc(100% + 34px);
-    -webkit-mask: linear-gradient(#000, #000) 0 0 / 100% calc(100% - 34px) no-repeat, var(--falda-forma-corta) 0 100% / 56px 34px repeat-x;
-    mask: linear-gradient(#000, #000) 0 0 / 100% calc(100% - 34px) no-repeat, var(--falda-forma-corta) 0 100% / 56px 34px repeat-x;
-  }
-  .carpa::after { top: 100%; height: 34px; background: var(--falda-borde-corta) 0 0 / 56px 34px repeat-x; }
+  /* Borde recto; la baldosa se desvanece hacia abajo */
+  .carpa { position: sticky; top: 0; z-index: 40; isolation: isolate; background: var(--noche); padding-top: env(safe-area-inset-top, 0px); }
+  .carpa::before, .pie::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: var(--velo), var(--baldosa); filter: grayscale(1) sepia(0.5) hue-rotate(215deg); }
+  .carpa::before { -webkit-mask: linear-gradient(#000, transparent); mask: linear-gradient(#000, transparent); }
   .carpa__fila { display: flex; align-items: center; gap: var(--e-3); min-height: var(--carpa-alto); padding-inline: max(var(--e-4), env(safe-area-inset-left)); }
   .sello { flex: none; display: block; width: 60px; height: 60px; border-radius: 50%; overflow: hidden; background: var(--noche); border: 2px solid var(--crema); view-transition-name: sello; transition: rotate 0.2s var(--ease); }
   .sello:hover { rotate: -8deg; }
@@ -183,7 +171,7 @@
   .btn--primario { background: var(--mango-deg); }
   .btn--secundario { background: var(--crema); }
   .btn--whatsapp { background: var(--lima); }
-  .btn--chico { font-size: 0.85rem; padding: 0.6rem 0.9rem 0.52rem; }
+  .btn--chico { font-size: 0.9rem; padding: 0.6rem 0.9rem 0.52rem; }
   .btn--grande { font-size: 1.15rem; padding: 1rem 1.6rem 0.9rem; }
   .btn:disabled, .btn[aria-disabled="true"] {
     background: color-mix(in srgb, var(--crema) 22%, var(--noche)); color: color-mix(in srgb, var(--crema) 55%, var(--noche));
@@ -217,7 +205,7 @@
 
   /* ---------- Precios ---------- */
   .precio {
-    display: inline-block; font: 900 0.85rem/1 var(--f-texto); letter-spacing: 0.01em; font-variant-numeric: tabular-nums;
+    display: inline-block; font: 900 0.9rem/1 var(--f-texto); letter-spacing: 0.01em; font-variant-numeric: tabular-nums;
     color: var(--mango); background: var(--noche); border-radius: var(--r-pill); padding: 0.38rem 0.7rem; border: 1px solid rgb(255 183 0 / 0.35);
   }
   .precio:empty { display: none; }
@@ -227,10 +215,10 @@
     background: var(--mango); border: var(--borde); border-radius: var(--r-2); padding: 0.55rem 1rem 0.45rem; box-shadow: var(--sombra);
     font-variant-numeric: tabular-nums;
   }
-  .total small { font: 900 0.7rem/1 var(--f-texto); text-transform: uppercase; letter-spacing: 0.08em; }
+  .total small { font: 900 0.9rem/1 var(--f-texto); text-transform: uppercase; letter-spacing: 0.08em; }
 
   /* ---------- Etiquetas ---------- */
-  .etiqueta { display: inline-block; font: 400 0.78rem/1 var(--f-letrero); text-transform: uppercase; letter-spacing: 0.04em; padding: 0.42rem 0.6rem 0.36rem; border-radius: var(--r-1); }
+  .etiqueta { display: inline-block; font: 400 0.9rem/1 var(--f-letrero); text-transform: uppercase; letter-spacing: 0.04em; padding: 0.42rem 0.6rem 0.36rem; border-radius: var(--r-1); }
   .etiqueta--promo { background: var(--tomate); color: var(--crema); }
   .etiqueta--suave { border: 1.5px solid var(--linea-fuerte); color: var(--crema); }
   .etiqueta--mango { background: var(--mango); color: var(--noche); }
@@ -253,14 +241,8 @@
   .cenefa { display: block; height: 10px; width: 120px; background: radial-gradient(circle at 5px 5px, var(--n, var(--mango)) 3px, transparent 3.5px) 0 0 / 14px 10px repeat-x; }
 
   /* ---------- Pie ---------- */
-  .pie { position: relative; margin-top: calc(var(--e-8) + 54px); padding: var(--e-6) 0 calc(var(--e-6) + env(safe-area-inset-bottom, 0px)); isolation: isolate; text-align: center; }
-  /* El mismo faldón, con las puntas hacia arriba */
-  .pie::before {
-    top: -54px; bottom: 0;
-    -webkit-mask: var(--falda-forma-arriba) 0 0 / 56px 54px repeat-x, linear-gradient(#000, #000) 0 54px / 100% calc(100% - 54px) no-repeat;
-    mask: var(--falda-forma-arriba) 0 0 / 56px 54px repeat-x, linear-gradient(#000, #000) 0 54px / 100% calc(100% - 54px) no-repeat;
-  }
-  .pie::after { top: -54px; height: 54px; background: var(--falda-borde-arriba) 0 0 / 56px 54px repeat-x; }
+  .pie { position: relative; margin-top: var(--e-8); padding: var(--e-7) 0 calc(var(--e-6) + env(safe-area-inset-bottom, 0px)); isolation: isolate; text-align: center; }
+  .pie::before { -webkit-mask: linear-gradient(transparent, #000 60%); mask: linear-gradient(transparent, #000 60%); }
   .pie__logo { width: min(280px, 70vw); margin: 0 auto var(--e-3); }
   .pie__lema { font: 400 var(--t-2)/1.1 var(--f-letrero); text-transform: uppercase; color: var(--crema); }
   .pie__redes { display: flex; justify-content: center; gap: var(--e-3); margin: var(--e-5) 0; padding: 0; list-style: none; }
@@ -355,11 +337,11 @@ html[data-abierto="no"] .cartelito__caja { --tubo: var(--tomate); }
 .cartelito__caja:hover, .cartelito__caja:focus-visible, .cartelito__caja[aria-expanded="true"] { padding-bottom: 0.8rem; }
 .cartelito__caja:hover .cartelito__detalle, .cartelito__caja:focus-visible .cartelito__detalle, .cartelito__caja[aria-expanded="true"] .cartelito__detalle { width: 232px; max-height: 140px; opacity: 1; margin-top: 0.65rem; }
 .horario__dias { display: flex; gap: 4px; padding-top: 0.6rem; border-top: 1.5px dashed var(--linea-fuerte); }
-.horario__dia { display: grid; place-items: center; width: 27px; height: 27px; border-radius: 50%; font: 400 0.8rem/1 var(--f-letrero); color: var(--texto-3); border: 1.5px solid var(--linea); }
+.horario__dia { display: grid; place-items: center; width: 27px; height: 27px; border-radius: 50%; font: 400 0.9rem/1 var(--f-letrero); color: var(--texto-3); border: 1.5px solid var(--linea); }
 .horario__dia.abre { color: var(--crema); border-color: var(--tubo); }
 .horario__dia.hoy { background: var(--mango); color: var(--noche); border-color: var(--noche); box-shadow: 2px 2px 0 var(--uva); }
 .horario__horas { font: 400 1.25rem/1 var(--f-letrero); color: var(--mango); letter-spacing: 0.02em; }
-.horario__zona { font: 700 0.75rem/1.2 var(--f-texto); color: var(--texto-2); text-transform: none; letter-spacing: 0; }
+.horario__zona { font: 700 0.9rem/1.2 var(--f-texto); color: var(--texto-2); text-transform: none; letter-spacing: 0; }
 @media (max-width: 720px) {
   /* en celular se abre por encima, sin empujar el carrito */
   .cartelito { height: 38px; width: 112px; }
@@ -433,4 +415,17 @@ html, body { overflow-x: clip; }
 .cartelito__luz { box-shadow: none; }
 .pie__meta { color: var(--texto-2); }
 /* en celular la carpa tiene dos filas: los enlaces a secciones dejan ver el título */
-@media (max-width: 720px) { html { scroll-padding-top: 104px; } }
+@media (max-width: 720px) { html { scroll-padding-top: 111px; } }
+@media (max-width: 480px) { .menu { gap: 0; justify-content: space-between; } .menu a { padding-inline: 0.32rem; font-size: 0.88rem; letter-spacing: 0; } }
+
+/* ---------- Halar para recargar ---------- */
+html { overscroll-behavior-y: contain; }
+.recarga {
+  position: fixed; z-index: 55; top: 0; left: 50%; width: max-content; display: flex; align-items: center; gap: 0.7rem; padding: 0.45rem 1.2rem 0.45rem 0.5rem; white-space: nowrap; pointer-events: none;
+  border-radius: var(--r-pill); background: var(--crema); color: var(--noche); font: 800 1rem/1 var(--f-texto); transform: translate(-50%, calc(-100% - 8px + var(--y, 0px)));
+}
+.recarga img { width: 48px; height: 48px; rotate: var(--g, 0deg); }
+.recarga.suelta { transition: transform 0.28s var(--ease); }
+.recarga.lista { background: var(--mango); }
+.recarga.girando img { animation: recarga 0.6s linear infinite; }
+@keyframes recarga { to { rotate: 1turn; } }

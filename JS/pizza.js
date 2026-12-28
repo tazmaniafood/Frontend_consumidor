@@ -193,7 +193,7 @@ function paint(){
   $('#q').textContent=s.q;
   const add=$('#addBtn'),falta=s.parts.findIndex(q=>q.base==null);
   add.disabled=t==null;
-  add.textContent=t==null?'Elige el sabor de la parte '+(falta+1):'Agregar al carrito · '+fmt(t*s.q);
+  add.textContent=t==null?'Elige el sabor de la parte '+(falta+1):'Agregar · '+fmt(t*s.q);
 }
 
 /* Cambia entre Entera y Mitad y mitad */

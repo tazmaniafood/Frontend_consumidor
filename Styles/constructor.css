@@ -5,7 +5,7 @@
    extra con cantidad, total y barra de agregar.
    ===================================================================== */
 @layer components {
-  .armador { padding-block: calc(var(--e-5) + 24px) calc(var(--e-8) + 40px); }
+  .armador { padding-block: var(--e-5) calc(var(--e-8) + 40px); }
   .volver { display: inline-flex; margin-bottom: var(--e-4); }
   .armador__grid { display: grid; gap: var(--e-5); align-items: start; }
   @media (min-width: 900px) {
@@ -15,7 +15,7 @@
 
   /* ---------- Vista del plato ---------- */
   .vista { display: grid; gap: var(--e-4); justify-items: center; text-align: center; padding: var(--e-5) var(--e-4); border-radius: var(--r-4); background: var(--sup-1); border: 1.5px solid var(--linea); }
-  .vista h1 { font-size: var(--t-4); }
+  .vista h1 { font-size: clamp(2.2rem, 3.3vw, 3.2rem); }
   .vista .segmento { width: 100%; justify-content: space-between; }
   .vista__resumen { min-height: 2.6em; color: var(--texto-2); font-weight: 700; font-size: var(--t-0); max-width: 40ch; }
   .vista__total { display: flex; justify-content: center; }
@@ -82,8 +82,8 @@
   .cuts path.borde.bocadillo { stroke: var(--tomate); }
   .cuts path.borde.queso { stroke: var(--mango); }
   .slab { position: absolute; z-index: 2; transform: translate(-50%, -50%); display: grid; justify-items: center; gap: 3px; max-width: 42%; pointer-events: none; }
-  .slab i { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--crema); color: var(--noche); border: var(--borde); font: 900 0.85rem/1 var(--f-texto); font-style: normal; transition: transform 0.2s var(--rebote); }
-  .slab b { background: var(--noche); color: var(--crema); border-radius: var(--r-1); padding: 2px 8px; font-size: 0.78rem; font-weight: 900; line-height: 1.3; }
+  .slab i { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--crema); color: var(--noche); border: var(--borde); font: 900 0.9rem/1 var(--f-texto); font-style: normal; transition: transform 0.2s var(--rebote); }
+  .slab b { background: var(--noche); color: var(--crema); border-radius: var(--r-1); padding: 2px 8px; font-size: 0.9rem; font-weight: 900; line-height: 1.3; }
   .slab.act i { background: var(--mango); transform: scale(1.15); }
   .slab.act b { background: var(--mango); color: var(--noche); }
   .slab.vacia b { background: var(--tomate); color: var(--crema); }
@@ -123,7 +123,7 @@
   .seg .op { flex: 1; display: grid; justify-items: center; gap: 2px; background: transparent; border: 0; border-radius: var(--r-pill); padding: 0.5rem 0.4rem; color: var(--crema); }
   .seg .op em { display: none; }
   .seg .op b { font-weight: 900; font-size: 0.9rem; }
-  .seg .op .pr { font-weight: 800; font-size: 0.72rem; color: var(--texto-3); }
+  .seg .op .pr { font-weight: 800; font-size: 0.9rem; color: var(--texto-3); }
   .seg .op .pr:empty { display: none; }
   .seg .op.on { background: var(--mango); color: var(--noche); box-shadow: 2px 3px 0 var(--uva); }
   .seg .op.on .pr { color: color-mix(in srgb, var(--noche) 75%, transparent); }
@@ -147,8 +147,8 @@
   .bordes .op em { grid-area: em; width: 30px; height: 30px; border-radius: 50%; background: url("../IMG/Pizzas/base-queso.webp") center / cover; border: 5px solid var(--aro, #C9803A); box-shadow: 0 0 0 2px var(--noche); }
   .bordes .op:nth-child(2) em { --aro: var(--tomate); }
   .bordes .op:nth-child(3) em { --aro: var(--mango); }
-  .bordes .op .tx b { font-weight: 900; font-size: 0.88rem; }
-  .bordes .op .pr { grid-area: pr; font-weight: 800; font-size: 0.72rem; color: var(--texto-3); }
+  .bordes .op .tx b { font-weight: 900; font-size: 0.9rem; }
+  .bordes .op .pr { grid-area: pr; font-weight: 800; font-size: 0.9rem; color: var(--texto-3); }
   .bordes .op .pr:empty { display: none; }
   .bordes .op:has(.pr:empty) { grid-template-areas: "em tx" "em tx"; }
   .bordes .op.on { background: var(--crema); color: var(--noche); border: var(--borde); box-shadow: var(--sombra-chica); }
@@ -188,7 +188,7 @@
   .opts-base .pr { grid-area: pr; justify-self: start; }
   .opts-base .op.on { background: var(--mango); color: var(--noche); border: var(--borde); box-shadow: var(--sombra); }
   .opts-base .op.on .tx small { color: color-mix(in srgb, var(--noche) 78%, transparent); }
-  .opts-base .op.on::after { content: "✓"; position: absolute; top: -9px; right: -9px; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: var(--lima); color: var(--noche); font-weight: 900; font-size: 0.85rem; border: var(--borde); }
+  .opts-base .op.on::after { content: "✓"; position: absolute; top: -9px; right: -9px; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: var(--lima); color: var(--noche); font-weight: 900; font-size: 0.9rem; border: var(--borde); }
   /* "Pizza a tu gusto": la opción destacada, de primera y a lo ancho */
   .opts-base .op.cartel { order: -1; grid-column: 1 / -1; grid-template-columns: 76px 1fr; padding: var(--e-4); border-style: dashed; border-color: rgb(255 183 0 / 0.55); }
   .opts-base .op.cartel em { width: 76px; height: 76px; }
@@ -241,7 +241,7 @@
   .tp.all .opts-ex .op:hover { transform: translateY(-3px) rotate(-1.5deg); }
   .tp.all .opts-ex .op.on { background: var(--mango); box-shadow: 2px 3px 0 var(--uva); }
   .tp.all .opts-ex .op em { width: 50px; height: 50px; background: color-mix(in srgb, var(--crema) 80%, var(--noche)); border: 2px solid var(--noche); }
-  .tp.all .opts-ex .tx b { font-size: 0.82rem; }
+  .tp.all .opts-ex .tx b { font-size: 0.9rem; }
   .tp.all .prud .pr { background: var(--noche); color: var(--crema); }
   .tp.all .uds { border-color: var(--noche); }
   .tp.all .udn { color: var(--noche); }
@@ -266,7 +266,7 @@
   .opts-ex .tx b { font-weight: 900; font-size: 0.92rem; line-height: 1.2; }
   .opts-ex .op.on { border: 2px solid var(--mango); background: color-mix(in srgb, var(--mango) 14%, var(--noche)); }
   .prud { display: grid; justify-items: center; gap: 0.45rem; }
-  .prud .pr { font: 900 0.78rem/1 var(--f-texto); color: var(--crema); background: var(--sup-2); border-radius: var(--r-pill); padding: 0.35rem 0.6rem; }
+  .prud .pr { font: 900 0.9rem/1 var(--f-texto); color: var(--crema); background: var(--sup-2); border-radius: var(--r-pill); padding: 0.35rem 0.6rem; }
   .uds { display: inline-flex; align-items: center; gap: 0.15rem; padding: 0.15rem; border-radius: var(--r-pill); border: 1.5px solid var(--linea-fuerte); }
   .ud { display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: var(--crema); color: var(--noche); font: 900 1rem/1 var(--f-texto); user-select: none; transition: transform 0.1s; }
   .ud:hover { background: var(--mango); }
@@ -363,7 +363,7 @@
   /* pista "desliza" con una manito que va y viene */
   .opts-ex.desliza.al-inicio + .pista-desliza, .pista-desliza { display: none; }
   .opts-ex.desliza.al-inicio + .pista-desliza { display: flex; }
-  .pista-desliza { align-items: center; justify-content: flex-end; gap: 6px; margin: -4px 4px 4px 0; font: 800 0.78rem/1 var(--f-texto); color: var(--mango); }
+  .pista-desliza { align-items: center; justify-content: flex-end; gap: 6px; margin: -4px 4px 4px 0; font: 800 0.9rem/1 var(--f-texto); color: var(--mango); }
   .pista-desliza::after { content: "→"; font-weight: 900; animation: pista 1.2s ease-in-out infinite; }
   @keyframes pista { 50% { translate: 6px 0; } }
 }
@@ -380,7 +380,7 @@
 @layer components {
   .add { box-sizing: border-box; max-width: 100vw; }
   .add .btn { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  @media (max-width: 520px) { .add .btn { font-size: clamp(0.72rem, 3.5vw, 1rem); letter-spacing: 0; padding-inline: 0.6rem; justify-content: center; } .add .contador button { width: 34px; height: 34px; } }
+  @media (max-width: 520px) { .add .btn { font-size: clamp(0.9rem, 3.5vw, 1rem); letter-spacing: 0; padding-inline: 0.6rem; justify-content: center; } .add .contador button { width: 34px; height: 34px; } }
 }
 
 /* v74: en celular las especialidades van en fila que se arrastra (fichas anchas, no comprimidas) */
@@ -421,7 +421,7 @@
   .bordes .op em img { width: 78%; height: 78%; object-fit: contain; }
   .bordes .op .tx { min-width: 0; max-width: 100%; }
   .bordes .op .tx b { font-size: 0.98rem; overflow-wrap: anywhere; }
-  .bordes .op .pr { font-size: 0.78rem; }
+  .bordes .op .pr { font-size: 0.9rem; }
 
   /* La carpa con su faldón no se monta sobre el primer recuadro en celular */
   @media (max-width: 720px) { .armador { padding-top: calc(var(--e-5) + 30px); } }
@@ -429,7 +429,7 @@
   /* Sin hueco al final en celular */
   @media (max-width: 899px) {
     .armador { padding-bottom: var(--e-4); }
-    body:has(.add) .pie { margin-top: calc(var(--e-6) + 54px); }
+    body:has(.add) .pie { margin-top: var(--e-7); }
   }
 }
 
@@ -440,7 +440,7 @@
   /* Misma distancia arriba (faldón de la carpa) y abajo (faldón del pie) */
   @media (max-width: 899px) {
     .armador { padding-top: calc(25px + var(--e-5)); padding-bottom: 0; }
-    body:has(.add) .pie { margin-top: calc(45px + var(--e-5)); }
+    body:has(.add) .pie { margin-top: var(--e-6); }
   }
 }
 
@@ -462,7 +462,7 @@
     .opts-base .op em img.icono { width: 62%; height: 62%; }
     .opts-base .tx { justify-items: center; gap: 0.3rem; }
     .opts-base .op .tx b { font-size: 1.08rem; }
-    .opts-base .op .tx small { font-size: 0.8rem; line-height: 1.35; -webkit-line-clamp: 3; }
+    .opts-base .op .tx small { font-size: 0.9rem; line-height: 1.35; -webkit-line-clamp: 3; }
     .opts-base .op .pr { justify-self: center; margin-top: var(--e-3); font-size: 0.92rem; padding: 0.45rem 0.9rem; }
     /* Pizza a tu gusto: la etiqueta cuelga en la esquina y el nombre en letrero */
     .opts-base .op.cartel .tag { position: absolute; top: -10px; left: 12px; rotate: -4deg; box-shadow: var(--sombra-chica); }
@@ -478,9 +478,9 @@
   .opts-ex .op > * { max-width: 100%; }
   @container (max-width: 130px) {
     .opts-ex .op em { width: 48px; height: 48px; font-size: 25px; }
-    .opts-ex .tx b, .tp.all .opts-ex .tx b { font-size: 0.8rem; }
+    .opts-ex .tx b, .tp.all .opts-ex .tx b { font-size: 0.9rem; }
     .prud { gap: 0.35rem; }
-    .prud .pr { font-size: 0.68rem; padding: 0.3rem 0.5rem; white-space: nowrap; }
+    .prud .pr { font-size: 0.9rem; padding: 0.3rem 0.5rem; white-space: nowrap; }
     .uds { gap: 0; padding: 0.1rem; }
     .ud { width: 1.6rem; height: 1.6rem; font-size: 0.92rem; }
     .udn { min-width: 1.2rem; font-size: 0.92rem; }

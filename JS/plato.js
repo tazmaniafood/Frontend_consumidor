@@ -23,7 +23,7 @@ function paint(){
   $('#tot').textContent=fmt(t);
   $('#pvSub').textContent=[b.full,s.ex.length?'Extra: '+Uds.names(s.ex,G.ex).join(', '):'',s.sa.length?'Salsas: '+Uds.names(s.sa,G.sa).join(', '):''].filter(Boolean).join(' · ');
   $('#q').textContent=s.q;
-  $('#addBtn').textContent='Agregar al carrito · '+fmt(t*s.q);
+  $('#addBtn').textContent='Agregar · '+fmt(t*s.q);
 }
 document.addEventListener('click',e=>{
   const st=e.target.closest('[data-step]');
