@@ -20,6 +20,7 @@
   .noche .carpa { background: none; }
   .noche .carpa::before { opacity: 0; transition: opacity 0.35s; -webkit-mask: none; mask: none; filter: none; }
   .noche .carpa.solida::before { opacity: 1; }
+  .noche .pie::before { filter: none; }
   .noche .cartelito__caja, .noche .carrito-btn:not(.lleno) { background: rgb(13 9 25 / 0.6); }
   .noche .letrero { text-shadow: 0.05em 0.06em 0 var(--noche); }
 
