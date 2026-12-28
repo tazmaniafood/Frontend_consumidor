@@ -41,9 +41,9 @@
   /* ---------- Tornamesa: la pizza es el disco ----------
      El tocadiscos no se mueve; cada gesto cambia el disco (JS/escenas.js).
      --s es el lado del tocadiscos; el plato queda en 49.8% / 49.2% y mide 72%. */
-  .vitrina { --s: min(66vw, 112svh); --cx: 68%; --cy: 50%; background: var(--noche); }
-  .vitrina__marco { position: relative; }
-  .tornamesa { position: absolute; z-index: 0; left: var(--cx); top: var(--cy); width: var(--s); max-width: none; height: var(--s); translate: -50% -50%; -webkit-mask: radial-gradient(closest-side, #000 86%, transparent 100%); mask: radial-gradient(closest-side, #000 86%, transparent 100%); }
+  .vitrina { --s: min(64vw, var(--alto) * 1.08); --cx: 70%; --cy: 50%; background: var(--noche); }
+  .vitrina__marco { position: relative; background: radial-gradient(70vw 80vh at 38% -5%, rgb(150 84 32 / 0.28), transparent 70%), radial-gradient(50vw 70vh at 104% 60%, rgb(91 13 168 / 0.3), transparent 70%), var(--noche); }
+  .tornamesa { position: absolute; z-index: 0; left: var(--cx); top: var(--cy); width: var(--s); max-width: none; height: var(--s); translate: -50% -50%; --m: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent), linear-gradient(transparent, #000 7%, #000 93%, transparent); -webkit-mask: var(--m); mask: var(--m); -webkit-mask-composite: source-in; mask-composite: intersect; }
   .afiche { position: relative; height: max(560px, var(--alto)); overflow: hidden; }
   .afiche__plato { --d: calc(var(--s) * 0.69); position: absolute; z-index: 2; left: calc(var(--cx) - var(--s) * 0.002 - var(--d) / 2); top: calc(var(--cy) - var(--s) * 0.008 - var(--d) / 2); width: var(--d); height: var(--d); }
   .giro { animation: disco 60s linear infinite; }
