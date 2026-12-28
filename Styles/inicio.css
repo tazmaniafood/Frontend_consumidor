@@ -79,16 +79,16 @@
 
   /* ---------- Recomendados: la cuadra ----------
      Cuatro casas pegadas, cada una con su pared y su zócalo pintado (--zoc). */
-  .recos { padding-top: clamp(2.5rem, 7svh, 5rem); background: var(--noche); }
-  .recos .titulo { padding-inline: var(--lado); margin-bottom: clamp(1.4rem, 4svh, 2.6rem); }
+  .recos { scroll-margin-top: var(--barra); padding-top: clamp(1.4rem, 4svh, 3rem); background: var(--noche); }
+  .recos .titulo { padding-inline: var(--lado); margin-bottom: clamp(1.1rem, 2.6svh, 2rem); }
   .cuadra { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .casa { position: relative; display: grid; grid-template-rows: auto 1fr; background: var(--zoc); }
   .casa--rebosa { --zoc: #6B1036; } .casa--4k { --zoc: #40206F; } .casa--mazorca { --zoc: #0B4B52; } .casa--clasica { --zoc: #7A3212; }
-  .casa__foto { position: relative; aspect-ratio: 3 / 4; overflow: hidden; }
-  .casa__foto img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.9s var(--ease); }
+  .casa__foto { position: relative; height: clamp(330px, 100svh - var(--barra) - 21.5rem, 33.3vw); overflow: hidden; } /* para que foto, precio y botón quepan juntos en la pantalla */
+  .casa__foto img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 92%; transition: transform 0.9s var(--ease); }
   .casa__foto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(13 9 25 / 0.55), transparent 36%); }
   .casa:hover .casa__foto img { transform: scale(1.05); }
-  .casa h3 { position: absolute; left: 0; right: 0; top: 0; padding: clamp(1.2rem, 1.8vw, 2.2rem) clamp(1rem, 1.6vw, 2rem) 0; font-size: min(3.55vw, 4.6rem); line-height: 1; white-space: nowrap; }
+  .casa h3 { position: absolute; left: 0; right: 0; top: 0; padding: clamp(1.2rem, 1.8vw, 2.2rem) clamp(1rem, 1.6vw, 2rem) 0; font-size: min(3.05vw, 4.4rem); line-height: 1; white-space: nowrap; }
   .casa__zocalo { display: grid; align-content: space-between; gap: 1.3rem; padding: clamp(1.1rem, 1.6vw, 1.8rem) clamp(1rem, 1.6vw, 2rem) clamp(1.6rem, 2vw, 2.4rem); }
   .casa__zocalo p { font-weight: 800; font-size: clamp(1.05rem, 0.95rem + 0.3vw, 1.25rem); line-height: 1.35; text-wrap: pretty; }
   .casa .tablas { justify-self: start; }
@@ -154,8 +154,8 @@
     .vitrina__pregunta { left: 0; right: 0; top: 2.4svh; text-align: center; font-size: min(6.6vw, 2.6rem); }
     /* la respuesta va en el cielo de la foto y lo que trae, debajo de la mesa */
     .afiche { grid-template-rows: auto minmax(0, 1fr) auto auto; justify-items: center; padding: 8svh var(--e-4) max(1.6rem, 3.6svh); }
-    .afiche__foto img { object-position: 50% 62%; }
-    .afiche::before { background: linear-gradient(rgb(13 9 25 / 0.92), rgb(13 9 25 / 0.45) 24%, transparent 38%), linear-gradient(to top, var(--noche) 16%, rgb(13 9 25 / 0.75) 30%, transparent 46%); }
+    .afiche__foto img { top: -8%; height: 108%; object-position: 50% 70%; }
+    .afiche::before { background: linear-gradient(rgb(13 9 25 / 0.92), rgb(13 9 25 / 0.45) 24%, transparent 38%), linear-gradient(to top, var(--noche) 12%, rgb(13 9 25 / 0.72) 25%, transparent 36%); }
     .afiche__tx { display: contents; }
     .afiche__nombre { position: relative; z-index: 3; grid-row: 1; font-size: min(130vw / var(--letras), 14.5vw, 8.5svh); text-align: center; } .afiche__nombre br { display: none; } .afiche:nth-of-type(3) .afiche__nombre { font-size: min(10vw, 8.5svh); }
     .afiche__tx p { position: relative; z-index: 3; grid-row: 3; max-width: 28ch; font-size: 1.15rem; text-align: center; } .afiche .tablas { position: relative; z-index: 3; grid-row: 4; margin-top: 1.1rem; }
@@ -163,7 +163,8 @@
 
     .recos { padding-top: 2.6rem; } .recos .titulo { padding-inline: var(--e-4); text-align: center; font-size: min(9.4vw, 3.6rem); }
     .cuadra { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .casa h3 { font-size: min(7vw, 4.6rem); }
+    .casa__foto { height: auto; aspect-ratio: 3 / 4; }
+    .casa h3 { font-size: min(6.6vw, 4.6rem); }
 
     /* el mostrador es una lista: plato a la izquierda, lo que trae a la derecha */
     .mostrador { padding: calc(var(--barra) + 1.2rem) var(--e-4) 2rem; gap: 1.3rem; background: linear-gradient(var(--noche), rgb(13 9 25 / 0.5) 18%, rgb(13 9 25 / 0.55) 84%, var(--noche)), var(--foto-mesa) 50% 70% / auto 150%, var(--noche); }
