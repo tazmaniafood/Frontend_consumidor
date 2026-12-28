@@ -60,9 +60,9 @@ window.Iso = (() => {
   /* una pieza con su sombra, su canto y su cara. voltea = 1 quieta; menos mientras da vueltas en el aire */
   function pon(k, p, dx, dy, a, e, g, voltea, suelo) {
     const im = hojas[p.h], [m0, m1, m2, m3] = p.pl, m = Piezas.S / 2, T = p.t * e;
-    if (suelo != null) { k.save(); k.globalAlpha = 0.62 * a * suelo[1]; k.translate(p.x + dx + 5, p.y + suelo[0] + T * 0.1 + 5); k.transform(m0, m1, m2, m3, 0, 0); k.rotate(g); k.drawImage(sombras[p.h], p.k * m, p.f * m, m, m, -T * 0.55, -T * 0.55, T * 1.1, T * 1.1); k.restore(); }
+    if (suelo != null) { k.save(); k.globalAlpha = (Piezas.CAT[p.n].fino ? 0.4 : 0.62) * a * suelo[1]; k.translate(p.x + dx + 5, p.y + suelo[0] + T * 0.1 + 5); k.transform(m0, m1, m2, m3, 0, 0); k.rotate(g); k.drawImage(sombras[p.h], p.k * m, p.f * m, m, m, -T * 0.55, -T * 0.55, T * 1.1, T * 1.1); k.restore(); }
     const cara = (hoja, y) => { k.save(); k.translate(p.x + dx, p.y + dy + y); k.transform(m0, m1 * voltea, m2, m3 * voltea, 0, 0); Piezas.pinta(k, hoja, p.f, p.k, 0, 0, T, g); k.restore(); };
-    k.globalAlpha = a; const H = T * PERILLAS.canto; for (let i = 4; i > 0; i--) cara(cantos[p.h], H * i / 4 - H * 0.5); cara(im, -H * 0.5); k.globalAlpha = 1;
+    k.globalAlpha = a; const H = Piezas.CAT[p.n].fino ? 0 : T * PERILLAS.canto; for (let i = H ? 4 : 0; i > 0; i--) cara(cantos[p.h], H * i / 4 - H * 0.5); cara(im, -H * 0.5); k.globalAlpha = 1;
   }
 
   /* De la foto del plato salen dos capas: su luz (para sombrear las piezas) y sus hebras (para taparlas a ratos) */
@@ -80,8 +80,8 @@ window.Iso = (() => {
       for (let i = 0; i < d.length; i += 4) {
         const yo = l(d, i), c1 = l(cerca, i), c0 = l(lejos, i) + 1, f = Math.max(0.42, Math.min(1.06, 0.98 + (c1 / c0 - 1) * 0.9)), v = 255 * Math.min(1, 1 - PERILLAS.luz * (1 - f));
         L.data[i] = v; L.data[i + 1] = v * 0.985; L.data[i + 2] = v * 0.955; L.data[i + 3] = 255;
-        const z = ru[i] / 255, he = (yo - c1 - 6) / 26, manto = (z - tope) / 0.1;
-        d[i + 3] = d[i + 3] * Math.max(0, Math.min(1, Math.min(he + manto * 0.55, manto * 1.6)));
+        const z = ru[i] / 255, he = (yo - c1 - 3) / 11, manto = (z - tope) / 0.1;
+        d[i + 3] = d[i + 3] * Math.max(0, Math.min(1, Math.min(he, manto * 1.6)));
       }
       luz = lienzo(W); luz.getContext('2d').putImageData(L, 0, 0); hebras = lienzo(W); hebras.getContext('2d').putImageData(D, 0, 0); sucio = true;
     } catch (e) { luz = hebras = null; } /* si la foto no deja leerse, las piezas igual caen */

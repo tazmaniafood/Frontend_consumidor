@@ -7,6 +7,7 @@
    CATÁLOGO: para cada topping, la hoja, la fila y
      n   = cuántas piezas caen en el plato isométrico por cada unidad
      t   = tamaño de la pieza en el plato (1000 = ancho de la foto)
+     fino = 1 si la pieza no lleva canto (hebras y granos)
      pn  = cuántas van regadas en la pizza, pt = su tamaño ahí (1000 = ancho de la pizza) */
 window.Piezas = (() => {
   const S = 150, COLS = 8, raiz = new URL('..', document.currentScript.src).href;
@@ -14,19 +15,24 @@ window.Piezas = (() => {
   const CAT = {
     /* lechuga y papa ripio vienen en las especialidades, no se venden sueltas */
     'Lechuga': { h: 'v', f: 9, n: 62, t: 126 }, 'Papa ripio': { h: 'v', f: 11, n: 15, t: 112 },
-    'Queso extra': { h: 'v', f: 10, n: 17, t: 112 },
+    'Queso extra': { fino: 1, h: 'v', f: 10, n: 17, t: 112 },
     'Jamón': { h: 'c', f: 0, n: 11, t: 82 }, 'Tocineta': { h: 'c', f: 1, n: 10, t: 100 }, 'Pepperoni': { h: 'c', f: 2, n: 10, t: 78 },
     'Pollo desmechado': { h: 'c', f: 3, n: 26, t: 104 }, 'Carne desmechada': { h: 'c', f: 4, n: 28, t: 108 }, 'Carne molida': { h: 'c', f: 5, n: 24, t: 70 },
     'Chorizo': { h: 'c', f: 6, n: 14, t: 84 }, 'Camarones': { h: 'c', f: 7, n: 9, t: 92 },
-    'Champiñones': { h: 'v', f: 0, n: 11, t: 88, pn: 34, pt: 104 }, 'Piña': { h: 'v', f: 1, n: 11, t: 78, pn: 36, pt: 84 }, 'Maíz': { h: 'v', f: 2, n: 46, t: 34, pn: 190, pt: 32 },
+    'Champiñones': { h: 'v', f: 0, n: 11, t: 88, pn: 34, pt: 104 }, 'Piña': { h: 'v', f: 1, n: 11, t: 78, pn: 36, pt: 84 }, 'Maíz': { fino: 1, h: 'v', f: 2, n: 46, t: 34, pn: 190, pt: 32 },
     'Cebolla': { h: 'v', f: 3, n: 15, t: 84, pn: 48, pt: 94 }, 'Pimentón': { h: 'v', f: 4, n: 14, t: 82, pn: 46, pt: 92 }, 'Tomate': { h: 'v', f: 5, n: 10, t: 84, pn: 26, pt: 112 },
     'Jalapeño': { h: 'v', f: 6, n: 11, t: 62, pn: 38, pt: 68 }, 'Durazno': { h: 'v', f: 7, n: 9, t: 92, pn: 27, pt: 112 }, 'Cereza': { h: 'v', f: 8, n: 9, t: 56, pn: 26, pt: 62 },
   };
   const hoja = {};
-  /* el queso rallado sale grisoso en la foto: se le da un velo crema a esa fila */
+  /* el queso rallado sale grisoso y con un halo en la foto: se limpia el halo y se aclara a crema */
   function aclara(im) {
-    const b = document.createElement('canvas'), c = b.getContext('2d'), y = CAT['Queso extra'].f * S; b.width = im.width; b.height = im.height;
-    c.drawImage(im, 0, 0); c.globalCompositeOperation = 'source-atop'; c.fillStyle = 'rgb(255 243 208 / 0.5)'; c.fillRect(0, y, b.width, S); return b;
+    const b = document.createElement('canvas'), c = b.getContext('2d'), y = CAT['Queso extra'].f * S; b.width = im.width; b.height = im.height; c.drawImage(im, 0, 0);
+    try {
+      const D = c.getImageData(0, y, b.width, S), d = D.data;
+      for (let i = 0; i < d.length; i += 4) { const l = (d[i] + d[i + 1] + d[i + 2]) / 765, v = Math.min(1, 0.5 + l * 0.62); d[i + 3] *= Math.max(0, Math.min(1, (l - 0.42) / 0.2)) * Math.max(0, Math.min(1, (d[i + 3] - 110) / 90)); d[i] = 255 * v; d[i + 1] = 247 * v; d[i + 2] = 222 * v; }
+      c.putImageData(D, 0, y);
+    } catch (e) { /* sin permiso para leer la foto, queda como viene */ }
+    return b;
   }
   const cargar = h => hoja[h] ||= new Promise(r => { const i = new Image(); if (h === 'v') i.crossOrigin = 'anonymous'; i.onload = () => r(h === 'v' ? aclara(i) : i); i.onerror = () => r(null); i.src = HOJAS[h].src; });
   /* azar con semilla: el mismo topping cae siempre igual */
