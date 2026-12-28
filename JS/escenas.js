@@ -44,7 +44,8 @@
       .from($('.afiche__pie', a), { opacity: 0, y: 30, duration: 0.36, ease: 'power3.out' }, t + 0.62);
   });
   /* el primer disco cae en el plato mientras la sección llega */
-  gsap.from($('.giro', af[0]).parentNode, { yPercent: 70, rotation: -140, ease: 'none', scrollTrigger: { trigger: vit, start: 'top 85%', end: () => 'top ' + $('.carpa').offsetHeight, scrub: true } });
+  gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: vit, start: 'top 85%', end: () => 'top ' + $('.carpa').offsetHeight, scrub: true } })
+    .from($('.afiche__plato', af[0]), { yPercent: 70 }, 0).from($('.giro img', af[0]), { rotation: -140 }, 0);
   let actual = 0, meta = 0, corriendo = null;
   /* solo se pintan los afiches que están a la vista en este instante */
   function pintar() { const t = tl.time(), a = Math.floor(t + 0.001), b = Math.ceil(t - 0.001); af.forEach((x, i) => { x.style.visibility = i === a || i === b ? 'visible' : 'hidden'; }); }
