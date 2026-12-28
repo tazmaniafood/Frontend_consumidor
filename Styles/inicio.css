@@ -1,7 +1,9 @@
 /* =====================================================================
    Pa'l Filo · Inicio
    Tres colores: noche, crema y mango. El color fuerte lo pone la comida.
-   Orden: portada → menú (crema) → pizzas (noche) → combos (crema).
+   Orden: portada (noche) → menú (crema) → pizzas y combos (noche).
+   Bordes rectos: el crema es el horizonte por donde sale la pizza. Los degradados van
+   en el resplandor de la portada, en lo que se toca y en las tarjetas.
    Una sola pieza protagonista: la pizza que sale como el sol en la portada.
    El letrero de picó va solo en el título de la portada; los demás títulos
    van en Lilita plana.
@@ -15,7 +17,10 @@
   /* ---------- Portada: la pizza sale por el horizonte ---------- */
   .portada {
     --alto: calc(100svh - var(--carpa-alto));
-    display: grid; grid-template: auto minmax(260px, 1fr) / minmax(0, 1fr); min-height: max(620px, var(--alto)); overflow: hidden; text-align: center;
+    display: grid; grid-template: auto minmax(260px, 1fr) / minmax(0, 1fr); min-height: max(620px, var(--alto)); overflow: hidden; text-align: center; position: relative;
+    /* el resplandor del sol antes de salir */
+    background-color: var(--noche);
+    background-image: radial-gradient(min(1100px, 130vw) 80% at 50% 100%, #B84A1C 0%, #7A1F4A 45%, rgb(91 13 168 / 0.45) 68%, rgb(91 13 168 / 0) 100%);
   }
   .portada__texto { display: grid; justify-items: center; gap: var(--e-4); padding-top: clamp(4rem, 9svh, 6rem); }
   .portada__titulo { font-size: clamp(3.1rem, min(6.6vw, 13svh), 6.4rem); }
@@ -26,20 +31,10 @@
   .portada__sol img { width: 100%; animation: amanece 1.6s cubic-bezier(0.2, 0.7, 0.2, 1) 0.5s backwards; }
   @keyframes amanece { from { translate: 0 45%; rotate: -25deg; } }
 
-  /* ---------- Franja crema con el faldón de la carpa arriba y abajo ---------- */
-  .franja {
-    position: relative; isolation: isolate; color: var(--noche); padding-block: var(--aire);
-    --texto-2: color-mix(in srgb, var(--noche) 78%, var(--crema)); }
-  .franja::before {
-    content: ""; position: absolute; inset: -53px 0; z-index: -1; pointer-events: none; background: var(--crema);
-    --m: var(--falda-forma-arriba) 0 0 / 56px 54px repeat-x, linear-gradient(#000, #000) 0 53px / 100% calc(100% - 106px) no-repeat, var(--falda-forma) 0 100% / 56px 54px repeat-x;
-    -webkit-mask: var(--m); mask: var(--m);
-  }
+  /* ---------- Fondos de sección ---------- */
+  .franja { background: linear-gradient(180deg, var(--crema) 40%, #FFE2B0); color: var(--noche); padding-block: var(--aire); --texto-2: color-mix(in srgb, var(--noche) 78%, var(--crema)); }
   .franja :focus-visible { outline-color: var(--noche); }
-  .franja .btn { box-shadow: 3px 4px 0 var(--noche); }
-  .franja .btn:hover { box-shadow: 4px 6px 0 var(--noche); }
-  .franja .btn:active { box-shadow: 0 0 0 var(--noche); }
-  .tramo { padding-block: calc(var(--aire) + 54px); }
+  .tramo { padding-top: var(--aire); }
 
   /* ---------- Menú: lo que se vende ---------- */
   .menu-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: var(--e-6); border-top: 2px solid var(--noche); }
@@ -48,9 +43,9 @@
   .cat-menu { height: 100%; display: grid; align-content: start; gap: var(--e-4); padding: var(--e-5) var(--e-5) var(--e-6); text-decoration: none; transition: background 0.15s; }
   .cat-menu img { width: 128px; height: 128px; margin-left: -10px; object-fit: contain; filter: brightness(0); }
   /* el plato insignia es el único que lleva color */
-  .menu-grid > li:first-child { background: var(--mango); }
+  .menu-grid > li:first-child { background: var(--mango-deg); }
   .menu-grid > li:first-child .cat-menu__desc { color: var(--noche); }
-  .cat-menu:hover { background: var(--mango); }
+  .cat-menu:hover { background: var(--mango-deg); }
   .cat-menu__tx { display: grid; gap: 0.35rem; }
   .cat-menu b { font-size: clamp(1.25rem, 1rem + 0.8vw, 1.6rem); }
   .cat-menu__desc { color: var(--texto-2); font-weight: 600; line-height: 1.4; }
@@ -79,12 +74,12 @@
   .pza__desc { color: var(--texto-2); max-width: 36ch; }
 
   /* ---------- Combos ---------- */
-  .combos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--e-6); }
-  .cbo { display: grid; grid-template-rows: auto auto auto 1fr auto; align-content: start; }
+  .combos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--e-5); }
+  .cbo { display: grid; grid-template-rows: auto auto auto 1fr auto; align-content: start; padding: var(--e-5); border-radius: var(--r-4); background: var(--noche-deg); }
   .cbo__foto { position: relative; margin-bottom: var(--e-4); }
   .cbo__pizza { width: 82%; }
   .cbo__bebida { position: absolute; right: 2%; bottom: -2%; width: auto; height: 62%; }
-  .cbo h3 { font-size: var(--t-3); }
+  .cbo h3 { font-size: clamp(1.35rem, 1rem + 0.9vw, 1.75rem); }
   .cbo__para { font-weight: 800; color: var(--texto-2); }
   .cbo__trae { margin-block: var(--e-3) var(--e-5); font-size: 1.05rem; font-weight: 600; }
   .cbo__btn { justify-content: space-between; width: 100%; font-size: 1.1rem; padding: 1rem 1.2rem 0.9rem; font-variant-numeric: tabular-nums; }
@@ -100,7 +95,7 @@
     .pza img { width: 100%; }
   }
   @media (max-width: 719px) {
-    .portada { --alto: calc(100svh - 118px); min-height: max(560px, var(--alto)); }
+    .portada { --alto: calc(100svh - 104px); min-height: max(560px, var(--alto)); }
     .portada__texto { padding-top: var(--e-7); }
     .portada__titulo { font-size: clamp(2.7rem, 14.4vw, 4.4rem); }
     .portada__titulo br { display: inline; }

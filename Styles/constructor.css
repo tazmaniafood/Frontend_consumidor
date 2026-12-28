@@ -429,7 +429,7 @@
   /* Sin hueco al final en celular */
   @media (max-width: 899px) {
     .armador { padding-bottom: var(--e-4); }
-    body:has(.add) .pie { margin-top: calc(var(--e-6) + 54px); }
+    body:has(.add) .pie { margin-top: var(--e-7); }
   }
 }
 

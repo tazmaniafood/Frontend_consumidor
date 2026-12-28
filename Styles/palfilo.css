@@ -49,17 +49,12 @@
     --sombra: 4px 5px 0 var(--uva);
     --sombra-chica: 3px 3px 0 var(--uva);
     --ancho: 1200px;
-    --carpa-alto: 67px;
+    --carpa-alto: 76px;
     --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
     --rebote: cubic-bezier(0.34, 1.56, 0.64, 1);
-    /* Faldón de la carpa: copia literal de la guía (tokens.css) */
-    --falda-borde: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='54' viewBox='0 0 56 54'%3E%3Cpath d='M0 45 C 10 46, 24 35, 28 26 C 32 35, 46 46, 56 45' fill='none' stroke='%23FFF1DC' stroke-opacity='.28' stroke-width='1.5'/%3E%3C/svg%3E");
-    --falda-borde-arriba: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='54' viewBox='0 0 56 54'%3E%3Cg transform='translate(0 54) scale(1 -1)'%3E%3Cpath d='M0 45 C 10 46, 24 35, 28 26 C 32 35, 46 46, 56 45' fill='none' stroke='%23FFF1DC' stroke-opacity='.28' stroke-width='1.5'/%3E%3C/g%3E%3C/svg%3E");
-    --falda-forma: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='54' viewBox='0 0 56 54'%3E%3Cpath d='M0 0 H56 V45 C 46 46, 32 35, 28 26 C 24 35, 10 46, 0 45 Z' fill='%23000'/%3E%3C/svg%3E");
-    --falda-forma-arriba: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='54' viewBox='0 0 56 54'%3E%3Cg transform='translate(0 54) scale(1 -1)'%3E%3Cpath d='M0 0 H56 V45 C 46 46, 32 35, 28 26 C 24 35, 10 46, 0 45 Z' fill='%23000'/%3E%3C/g%3E%3C/svg%3E");
-    /* En la carpa el faldón va más corto: mismo dibujo, sin la franja lisa de arriba */
-    --falda-forma-corta: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='34' viewBox='0 20 56 34'%3E%3Cpath d='M0 0 H56 V45 C 46 46, 32 35, 28 26 C 24 35, 10 46, 0 45 Z' fill='%23000'/%3E%3C/svg%3E");
-    --falda-borde-corta: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='34' viewBox='0 20 56 34'%3E%3Cpath d='M0 45 C 10 46, 24 35, 28 26 C 32 35, 46 46, 56 45' fill='none' stroke='%23FFF1DC' stroke-opacity='.28' stroke-width='1.5'/%3E%3C/svg%3E");
+    /* Degradados: el mango de lo que se toca y el amanecer que une noche y crema */
+    --mango-deg: linear-gradient(180deg, #FFCB47, #FF9D1E);
+    --noche-deg: linear-gradient(180deg, color-mix(in srgb, var(--uva) 38%, var(--noche)), color-mix(in srgb, var(--uva) 8%, var(--noche)));
     --velo: linear-gradient(rgb(13 9 25 / 0.55), rgb(13 9 25 / 0.55));
     --baldosa: url("../IMG/Marca/azulejos-costenos.svg") 0 0 / 320px 160px, var(--noche);
   }
@@ -67,7 +62,7 @@
 
 @layer reset {
   *, *::before, *::after { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; font-synthesis: none; scroll-padding-top: calc(var(--carpa-alto) + 16px); }
+  html { -webkit-text-size-adjust: 100%; font-synthesis: none; scroll-padding-top: var(--carpa-alto); }
   body, h1, h2, h3, h4, p, figure, ul, ol, fieldset { margin: 0; }
   ul[role="list"], ol[role="list"] { padding: 0; list-style: none; }
   img, svg { display: block; max-width: 100%; height: auto; }
@@ -117,31 +112,17 @@
   .plana { font-family: var(--f-letrero); font-weight: 400; text-transform: uppercase; letter-spacing: 0.02em; line-height: 1.05; }
 
   /* ---------- Carpa (barra de arriba) ---------- */
-  /* La carpa es UNA sola pieza de baldosa (::before) que cubre el menú y baja
-     hasta las ondas, recortada con --falda-forma; encima, el hilo crema (::after). */
+  /* Borde recto. La baldosa va en un solo tono y se apaga hacia abajo hasta la noche */
   .carpa {
-    position: sticky; top: 0; z-index: 40; isolation: isolate;
+    position: sticky; top: 0; z-index: 40; isolation: isolate; background: var(--noche);
     padding-top: env(safe-area-inset-top, 0px);
   }
-  .carpa::before, .carpa::after, .pie::before, .pie::after { content: ""; position: absolute; left: 0; right: 0; z-index: -1; pointer-events: none; }
-  .carpa::before {
-    top: 0; height: calc(100% + 34px);
-    background: linear-gradient(rgb(13 9 25 / 0.55), rgb(13 9 25 / 0.15) 70%, transparent), var(--velo), var(--baldosa);
-    -webkit-mask: linear-gradient(#000, #000) 0 0 / 100% calc(100% - 34px) no-repeat, var(--falda-forma-corta) 0 100% / 56px 34px repeat-x;
-    mask: linear-gradient(#000, #000) 0 0 / 100% calc(100% - 34px) no-repeat, var(--falda-forma-corta) 0 100% / 56px 34px repeat-x;
-  }
-  .carpa::after { top: 100%; height: 34px; background: var(--falda-borde-corta) 0 0 / 56px 34px repeat-x; }
-  /* los botones quedan al centro entre el borde de arriba y la línea del faldón */
-  .carpa__fila { display: flex; align-items: center; gap: var(--e-3); min-height: calc(var(--carpa-alto) - 15px); padding-top: 15px; padding-inline: max(var(--e-4), env(safe-area-inset-left)); }
-  /* el sello sobresale de la carpa y cuelga sobre el festón */
-  .sello {
-    position: relative; z-index: 2; align-self: flex-start; margin: -9px 0 -48px; overflow: hidden;
-    flex: none; display: block; width: 96px; height: 96px; border-radius: 50%;
-    background: var(--noche); border: 3px solid var(--crema); box-shadow: 5px 6px 0 var(--uva);
-    view-transition-name: sello; transition: transform 0.2s var(--ease);
-  }
-  .sello:hover { transform: rotate(-8deg) scale(1.05); }
-  .sello img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; padding: 0; }
+  .carpa::before, .pie::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; z-index: -1; pointer-events: none; background: var(--velo), var(--baldosa); filter: grayscale(1); }
+  .carpa::before { top: 0; -webkit-mask: linear-gradient(#000 30%, rgb(0 0 0 / 0.2)); mask: linear-gradient(#000 30%, rgb(0 0 0 / 0.2)); }
+  .carpa__fila { display: flex; align-items: center; gap: var(--e-3); min-height: var(--carpa-alto); padding-inline: max(var(--e-4), env(safe-area-inset-left)); }
+  .sello { flex: none; display: block; width: 60px; height: 60px; border-radius: 50%; overflow: hidden; background: var(--noche); border: 2px solid var(--crema); view-transition-name: sello; transition: rotate 0.2s var(--ease); }
+  .sello:hover { rotate: -8deg; }
+  .sello img { width: 100%; height: 100%; object-fit: cover; }
   .menu { flex: 1; min-width: 0; display: flex; align-items: center; gap: var(--e-2); overflow-x: auto; scrollbar-width: none; padding: 6px 4px 9px; }
   .menu::-webkit-scrollbar { display: none; }
   .menu a {
@@ -153,52 +134,30 @@
   }
   .menu a:hover { background: var(--crema); transform: translateY(-2px); }
   .menu a[aria-current="page"] { background: var(--mango); }
-  /* Carrito: un sello redondo como el del logo, colgado al otro lado de la carpa.
-     Adentro, el carrito de fritos; el total cuelga abajo como una placa.
-     Al agregar algo, el carrito rueda, giran las ruedas y salta el +1. */
+  /* Carrito: la bolsa del pedido, con el zigzag de la cajita de salchicosteña y la misma línea de los íconos del menú. Vacía es
+     discreta; con algo adentro se enciende en mango y muestra cuántos y cuánto. */
   .carrito-btn {
-    position: relative; z-index: 2; flex: none; align-self: flex-start; margin: -9px 0 -48px auto; cursor: pointer;
-    width: 96px; height: 96px; padding: 0; border-radius: 50%; display: grid; place-items: center;
-    background: radial-gradient(rgb(255 241 220 / 0.22) 2px, transparent 2.5px) 0 0 / 12px 12px, var(--mango);
-    border: 3px solid var(--crema); box-shadow: 0 0 0 2px var(--noche), 5px 6px 0 2px var(--uva);
-    transition: transform 0.2s var(--rebote);
+    position: relative; flex: none; display: inline-flex; align-items: center; gap: 0.5rem; height: 48px; padding: 0 0.8rem; margin-left: auto; cursor: pointer;
+    border-radius: var(--r-2); border: 1.5px solid var(--linea-fuerte); background: var(--noche); color: var(--crema); transition: border-color 0.15s;
   }
-  .carrito-btn:hover { transform: rotate(8deg) scale(1.05); }
-  .carrito-btn:active { transform: scale(0.94); }
-  .carrito-btn__ico { display: grid; place-items: center; }
-  .carrito-btn__ico svg { width: 66px; height: 66px; overflow: visible; }
-  .carrito-btn__ico .rueda { transform-box: fill-box; transform-origin: center; }
-  .carrito-btn__ico .toldo { transform-box: fill-box; transform-origin: 50% 0; }
-  .carrito-btn__n {
-    position: absolute; top: -4px; left: -6px; display: grid; place-items: center; min-width: 30px; height: 30px; padding: 0 7px;
-    border-radius: var(--r-pill); background: var(--tomate); color: var(--crema); border: 2px solid var(--crema); font: 400 1rem/1 var(--f-letrero); rotate: -10deg;
-  }
-  .carrito-btn__tot {
-    position: absolute; left: 50%; bottom: -14px; translate: -50% 0; rotate: -4deg; white-space: nowrap;
-    padding: 0.28rem 0.6rem 0.22rem; border-radius: var(--r-1); background: var(--noche); color: var(--mango);
-    border: 2px solid var(--crema); font: 400 0.9rem/1 var(--f-letrero);
-  }
-  .carrito-btn:not(.lleno) .carrito-btn__tot, .carrito-btn:not(.lleno) .carrito-btn__n { display: none; }
-  .carrito-btn__mas { position: absolute; right: 2px; top: -8px; font: 400 1.2rem/1 var(--f-letrero); color: var(--mango); -webkit-text-stroke: 0.07em var(--noche); paint-order: stroke fill; opacity: 0; pointer-events: none; }
-  .carrito-btn.lleno .toldo { animation: toldo 3s ease-in-out infinite; }
-  .carrito-btn.brinca .carro { animation: rueda-carro 0.7s var(--ease); }
-  .carrito-btn.brinca .rueda { animation: gira-rueda 0.7s var(--ease); }
-  .carrito-btn.brinca .carrito-btn__mas { animation: mas-uno 0.8s var(--ease); }
-  .carrito-btn.brinca .carrito-btn__n { animation: globo 0.55s var(--rebote); }
-  @keyframes toldo { 0%, 84%, 100% { rotate: 0deg; } 90% { rotate: -6deg; } 95% { rotate: 4deg; } }
-  @keyframes rueda-carro { 35% { translate: 8px 0; } 70% { translate: -3px 0; } }
-  @keyframes gira-rueda { to { rotate: 360deg; } }
-  @keyframes mas-uno { 0% { opacity: 0; translate: 0 6px; } 25% { opacity: 1; } 100% { opacity: 0; translate: 0 -26px; } }
-  @keyframes globo { 40% { scale: 1.45; } }
+  .carrito-btn:hover { border-color: var(--mango); }
+  .carrito-btn.lleno { background: var(--mango-deg); border-color: transparent; color: var(--noche); }
+  .carrito-btn__ico svg { width: 32px; height: 32px; overflow: visible; }
+  .carrito-btn__n { display: grid; place-items: center; min-width: 24px; height: 24px; padding: 0 6px; border-radius: var(--r-pill); background: var(--noche); color: var(--crema); font: 400 0.9rem/1 var(--f-letrero); }
+  .carrito-btn__tot { font: 400 1.05rem/1 var(--f-letrero); font-variant-numeric: tabular-nums; }
+  .carrito-btn:not(.lleno) .carrito-btn__tot, .carrito-btn:not(.lleno) .carrito-btn__n, .carrito-btn__mas { display: none; }
+  .carrito-btn .bolsa { transform-box: fill-box; transform-origin: 50% 0; }
+  .carrito-btn.brinca .bolsa { animation: bolsa 0.6s var(--ease); }
+  .carrito-btn.brinca .carrito-btn__n { animation: globo 0.45s var(--rebote); }
+  @keyframes bolsa { 25% { rotate: 14deg; } 55% { rotate: -10deg; } 80% { rotate: 5deg; } }
+  @keyframes globo { 40% { scale: 1.3; } }
   .rebota { animation: brinca 0.5s var(--rebote); }
   @media (max-width: 720px) {
     .carpa__fila { flex-wrap: wrap; row-gap: 0; padding-top: 8px; }
-    .sello { width: 66px; height: 66px; margin: 4px 0; align-self: center; }
-    .carrito-btn { width: 66px; height: 66px; margin: 4px 0 4px auto; align-self: center; }
-    .carrito-btn__ico svg { width: 46px; height: 46px; }
-    .carrito-btn__tot { font-size: 0.78rem; bottom: -12px; }
+    .sello { width: 50px; height: 50px; }
+    .carrito-btn { height: 44px; padding-inline: 0.65rem; }
+    .carrito-btn__tot { font-size: 0.95rem; }
     .menu { order: 3; flex-basis: 100%; margin-inline: calc(-1 * var(--e-4)); padding-inline: var(--e-4); }
-    .carrito-btn { margin-left: auto; }
   }
 
   /* ---------- Botones ---------- */
@@ -210,7 +169,7 @@
   }
   .btn:hover { translate: 0 -2px; box-shadow: 5px 7px 0 var(--uva); }
   .btn:active { translate: 3px 4px; box-shadow: 0 0 0 var(--uva); }
-  .btn--primario { background: var(--mango); }
+  .btn--primario { background: var(--mango-deg); }
   .btn--secundario { background: var(--crema); }
   .btn--whatsapp { background: var(--lima); }
   .btn--chico { font-size: 0.85rem; padding: 0.6rem 0.9rem 0.52rem; }
@@ -283,14 +242,9 @@
   .cenefa { display: block; height: 10px; width: 120px; background: radial-gradient(circle at 5px 5px, var(--n, var(--mango)) 3px, transparent 3.5px) 0 0 / 14px 10px repeat-x; }
 
   /* ---------- Pie ---------- */
-  .pie { position: relative; margin-top: calc(var(--e-8) + 54px); padding: var(--e-6) 0 calc(var(--e-6) + env(safe-area-inset-bottom, 0px)); isolation: isolate; text-align: center; }
-  /* El mismo faldón, con las puntas hacia arriba */
-  .pie::before {
-    top: -54px; bottom: 0; background: var(--velo), var(--baldosa);
-    -webkit-mask: var(--falda-forma-arriba) 0 0 / 56px 54px repeat-x, linear-gradient(#000, #000) 0 54px / 100% calc(100% - 54px) no-repeat;
-    mask: var(--falda-forma-arriba) 0 0 / 56px 54px repeat-x, linear-gradient(#000, #000) 0 54px / 100% calc(100% - 54px) no-repeat;
-  }
-  .pie::after { top: -54px; height: 54px; background: var(--falda-borde-arriba) 0 0 / 56px 54px repeat-x; }
+  .pie { position: relative; margin-top: var(--e-8); padding: var(--e-6) 0 calc(var(--e-6) + env(safe-area-inset-bottom, 0px)); isolation: isolate; text-align: center; }
+  /* la baldosa va apareciendo desde la noche */
+  .pie::before { top: 0; -webkit-mask: linear-gradient(transparent, #000); mask: linear-gradient(transparent, #000); }
   .pie__logo { width: min(280px, 70vw); margin: 0 auto var(--e-3); }
   .pie__lema { font: 400 var(--t-2)/1.1 var(--f-letrero); text-transform: uppercase; color: var(--crema); }
   .pie__redes { display: flex; justify-content: center; gap: var(--e-3); margin: var(--e-5) 0; padding: 0; list-style: none; }
@@ -335,9 +289,6 @@
   .apilado > * + * { margin-top: var(--e-4); }
 }
 
-/* El sello cuelga sobre el contenido: en pantallas medianas se le deja espacio */
-@media (min-width: 721px) and (max-width: 1320px) { main#contenido::before { content: ""; display: block; height: 30px; } }
-
 /* ---------- Dos idiomas: el navegador decide (ver el script del <head>) ---------- */
 html[lang="en"] .es, html[lang="es"] .en { display: none !important; }
 
@@ -370,7 +321,7 @@ html[lang="en"] .es, html[lang="es"] .en { display: none !important; }
 /* ---------- Aviso de abierto / cerrado en la carpa, junto al carrito ----------
    Un letrero de neón (el brillo es del tubo, nunca de la letra). Con el mouse, el foco o un
    toque se abre en el mismo recuadro y muestra el horario: los días, las horas y hoy marcado. */
-.cartelito { position: relative; z-index: 3; flex: none; align-self: center; height: 42px; margin-left: auto; display: flex; justify-content: flex-end; align-items: flex-start; }
+.cartelito { position: relative; z-index: 3; flex: none; align-self: center; height: 36px; margin-left: auto; display: flex; justify-content: flex-end; align-items: flex-start; }
 .carpa .cartelito + .carrito-btn { margin-left: var(--e-3); }
 .cartelito__caja {
   --tubo: var(--cian);
@@ -405,12 +356,12 @@ html[data-abierto="no"] .cartelito__caja { --tubo: var(--tomate); }
 @media (max-width: 1100px) and (min-width: 721px) { .cartelito__largo { display: none; } .cartelito__corto { display: inline; } }
 @media (prefers-reduced-motion: reduce) { .cartelito__luz { animation: none; } }
 
-/* ---------- Telón entre páginas: la carpa baja con su faldón, cubre todo y vuelve a subir ---------- */
+/* ---------- Telón entre páginas: la noche baja con la baldosa, cubre todo y vuelve a subir ---------- */
 html.telon body::after, html.telon-baja body::after {
-  content: ""; position: fixed; left: 0; right: 0; top: 0; height: calc(100vh + 54px); z-index: 9999; pointer-events: none;
-  background: url("../IMG/Marca/logo-principal.png") center calc(50% - 27px) / min(360px, 72vw) auto no-repeat, var(--velo), var(--baldosa);
-  -webkit-mask: linear-gradient(#000, #000) 0 0 / 100% calc(100% - 54px) no-repeat, var(--falda-forma) 0 100% / 56px 54px repeat-x;
-  mask: linear-gradient(#000, #000) 0 0 / 100% calc(100% - 54px) no-repeat, var(--falda-forma) 0 100% / 56px 54px repeat-x;
+  content: ""; position: fixed; left: 0; right: 0; top: 0; height: calc(100vh + 160px); z-index: 9999; pointer-events: none;
+  background: url("../IMG/Marca/logo-principal.png") center calc(50% - 80px) / min(360px, 72vw) auto no-repeat, var(--velo), var(--baldosa);
+  -webkit-mask: linear-gradient(#000 calc(100% - 160px), transparent);
+  mask: linear-gradient(#000 calc(100% - 160px), transparent);
   translate: 0 0; will-change: translate;
 }
 html.telon-baja body::after { animation: telon-baja 0.9s cubic-bezier(0.65, 0, 0.35, 1) both; }
@@ -458,15 +409,12 @@ html, body { overflow-x: clip; }
 /* ---------- v82 · Menos color en la carpa y el pie (todas las páginas) ----------
    La baldosa pasa a un solo tono, el menú va en texto y el aviso de horario pierde el neón.
    El mango queda para lo que se toca: el botón de pedir, el carrito y la página actual. */
-.carpa::before, .pie::before { filter: grayscale(1) sepia(0.5) hue-rotate(215deg) brightness(0.75); }
 .menu { gap: clamp(0.25rem, 1vw, 1rem); }
 .menu a { background: none; border: 0; box-shadow: none; color: var(--crema); padding: 0.62rem 0.55rem 0.55rem; }
 .menu a:hover { background: none; color: var(--mango); transform: none; }
-.menu a[aria-current="page"] { background: var(--mango); color: var(--noche); }
+.menu a[aria-current="page"] { background: var(--mango-deg); color: var(--noche); }
 .cartelito__caja { --tubo: var(--mango); border: 1.5px solid var(--linea-fuerte); box-shadow: none; }
 .cartelito__luz { box-shadow: none; }
-.sello, .sello:hover { box-shadow: none; }
-.carrito-btn { background: var(--mango); box-shadow: 0 0 0 2px var(--noche); }
 .pie__meta { color: var(--texto-2); }
 /* en celular la carpa tiene dos filas: los enlaces a secciones dejan ver el título */
-@media (max-width: 720px) { html { scroll-padding-top: 140px; } }
+@media (max-width: 720px) { html { scroll-padding-top: 104px; } }
