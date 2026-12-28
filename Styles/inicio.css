@@ -11,7 +11,7 @@
   --foto-pared: url("https://d2ol7oe51mr4n9.cloudfront.net/user_3O5JYrC8dETzxDj2P7PF1ITkvZV/9476ea39-2304-4df5-b143-d0d1df1bc2be.webp");
   --foto-platos: url("https://d2ol7oe51mr4n9.cloudfront.net/user_3O5JYrC8dETzxDj2P7PF1ITkvZV/03f66f5a-68fd-4ca6-aa15-daec7e2a90e7.webp"); /* salchicosteña | pizza | mazorcada, recortadas */
   --foto-calle: url("https://d2ol7oe51mr4n9.cloudfront.net/user_3O5JYrC8dETzxDj2P7PF1ITkvZV/7893746d-21d3-4cc7-ab5e-66b04b6ced8a.webp");
-  --foto-salsa: url("https://d2ol7oe51mr4n9.cloudfront.net/user_3O5JYrC8dETzxDj2P7PF1ITkvZV/fa1be866-d5b1-4f4e-9c95-a35933703778.webp");
+  --foto-salsa: url("https://d2ol7oe51mr4n9.cloudfront.net/user_3O5JYrC8dETzxDj2P7PF1ITkvZV/005ba8ec-bf1c-4458-9a88-cffa5e887091.webp");
   --foto-mesa: url("https://d2ol7oe51mr4n9.cloudfront.net/user_3O5JYrC8dETzxDj2P7PF1ITkvZV/31ca7898-cfca-4f7b-9a7e-3ee6a74ec08a.webp");
 }
 @layer components {
@@ -133,7 +133,7 @@
   .tesela:hover::before, .tesela--pizza:hover img { transform: scale(1.05); }
   .tesela--calle { --f: var(--foto-calle); grid-area: span 2 / span 2; }
   .tesela .tesela__grande { max-width: 27ch; font-size: clamp(1.35rem, 1rem + 1.2vw, 2.1rem); line-height: 1.25; }
-  .tesela--salsa { --f: var(--foto-salsa); --fp: 46% 50%; grid-row: span 2; }
+  .tesela--salsa { --f: var(--foto-salsa); --fp: 50% 40%; grid-row: span 2; }
   .tesela--dice { background: var(--crema); color: var(--noche); align-content: center; } .tesela--dice::after, .tesela--ven::after { display: none; }
   .tesela--dice h3 { font-size: clamp(2rem, 1.2rem + 2.2vw, 3.6rem); overflow-wrap: anywhere; }
   .tesela--dice .btn-texto { justify-self: start; color: var(--noche); font-size: 1rem; } .tesela--dice .btn-texto:hover { color: var(--uva); }
