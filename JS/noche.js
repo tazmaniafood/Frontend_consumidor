@@ -31,7 +31,7 @@
     q-=d*b*c*.012;
     vec3 k=texture2D(foto,q).rgb;
     float l=max(k.r,max(k.g,k.b)), calido=smoothstep(.62,.98,l)*smoothstep(.02,.2,k.r-k.b), viol=smoothstep(.45,.95,k.b)*smoothstep(.05,.3,k.b-k.g);
-    k*=1.+calido*.22*sin(t*2.+h(floor(q*vec2(46.,20.)))*40.);
+    k*=1.+calido*.22*sin(t*2.+n(q*vec2(24.,11.))*20.);
     k+=k*viol*b*vec3(.55,.35,.7);
     /* humo: sube desde los platos, ancho y suave */
     vec2 m=(q-plato.xy)/plato.zw; float up=-m.y, f=n(vec2(m.x*3.2+n(vec2(m.y*2.,t*.25))*1.4,m.y*2.6+t*.55))*n(vec2(m.x*6.-t*.12,m.y*4.2+t*.9));
