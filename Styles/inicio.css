@@ -227,6 +227,7 @@
     .en-vitrina .barra-pulgar.on, .en-filo .barra-pulgar.on, .en-mesa .barra-pulgar.on, .en-menu .barra-pulgar.on { translate: 0 110%; visibility: hidden; }
   }
   @media (max-width: 720px) { .inicio { --barra: 104px; } }
+  @media (max-width: 400px) { .ficha .tiquete__precio { font-size: 1.95rem; } .ficha .tiquete__ir { padding-inline: 1.1rem; font-size: 1.2rem; } .recos__flecha { width: 46px; height: 46px; } }
   @media (max-width: 899px) and (max-height: 720px) {
     .portada__mesa { bottom: 31.5svh; width: min(86vw, 42svh); }
     .afiche { --alto-serv: 33svh; } .afiche__tx p { font-size: 1.02rem; } .ficha p { font-size: 1rem; }

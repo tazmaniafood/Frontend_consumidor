@@ -470,3 +470,5 @@ html { overscroll-behavior-y: contain; }
 @media (hover: hover) and (pointer: fine) { .carpa .cartelito .cartelito__caja:is(:hover, :focus-visible) .cartelito__detalle { opacity: 1; visibility: visible; transform: none; } }
 .horario__dias { padding-top: 0; border-top: 0; } .horario__dia.hoy { box-shadow: none; }
 @media (max-width: 720px) { .carpa { --hueco: 10px; --cap: 44px; } .carpa .cartelito .cartelito__caja, .carpa .cartelito .cartelito__caja:is(:hover, :focus-visible, [aria-expanded="true"]) { padding: 0 0.8rem 0 0.9rem; } .carpa .cartelito + .carrito-btn { padding-inline: 0.7rem; } }
+/* hoy, si hoy no se abre: solo el aro, para que no parezca abierto */
+.horario__dia.hoy:not(.abre) { background: none; color: var(--mango); border-color: var(--mango); }
