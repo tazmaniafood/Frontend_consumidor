@@ -457,10 +457,10 @@ html { overscroll-behavior-y: contain; }
 /* ---------- v150 · Horario y carrito en una sola pieza ----------
    Una cápsula partida en dos: a la izquierda si estamos abiertos, a la derecha la bolsa.
    El detalle del horario baja en su propio panel, igual en todas las pantallas. */
-.carpa { --cap: 48px; --cap-r: 14px; --cap-borde: 1.5px solid var(--linea-fuerte); }
+.carpa { --hueco: var(--e-3); --cap: 48px; --cap-r: 14px; --cap-borde: 1.5px solid var(--linea-fuerte); }
 .carpa .cartelito { height: var(--cap); width: auto; margin: 0 0 0 auto; align-items: stretch; }
 .carpa .cartelito .cartelito__caja, .carpa .cartelito .cartelito__caja:is(:hover, :focus-visible, [aria-expanded="true"]) { position: relative; top: auto; right: auto; min-width: 0; height: 100%; display: flex; align-items: center; padding: 0 1rem 0 1.05rem; border: var(--cap-borde); border-right: 0; border-radius: var(--cap-r) 0 0 var(--cap-r); background: rgb(13 9 25 / 0.78); box-shadow: none; }
-.carpa .cartelito + .carrito-btn { height: var(--cap); margin: 0; padding-inline: 0.85rem; border: var(--cap-borde); border-radius: 0 var(--cap-r) var(--cap-r) 0; }
+.carpa .cartelito + .carrito-btn { height: var(--cap); margin: 0 0 0 calc(-1 * var(--hueco)); padding-inline: 0.85rem; border: var(--cap-borde); border-radius: 0 var(--cap-r) var(--cap-r) 0; }
 .carpa .cartelito + .carrito-btn:not(.lleno) { background: rgb(13 9 25 / 0.78); }
 .carpa .cartelito__caja:hover, .carpa .cartelito + .carrito-btn:not(.lleno):hover { color: var(--mango); }
 .cartelito__estado { gap: 0.6rem; font-size: 1rem; letter-spacing: 0.02em; text-transform: none; }
@@ -469,4 +469,4 @@ html { overscroll-behavior-y: contain; }
 .carpa .cartelito .cartelito__caja[aria-expanded="true"] .cartelito__detalle { opacity: 1; visibility: visible; transform: none; pointer-events: auto; }
 @media (hover: hover) and (pointer: fine) { .carpa .cartelito .cartelito__caja:is(:hover, :focus-visible) .cartelito__detalle { opacity: 1; visibility: visible; transform: none; } }
 .horario__dias { padding-top: 0; border-top: 0; } .horario__dia.hoy { box-shadow: none; }
-@media (max-width: 720px) { .carpa { --cap: 44px; } .carpa .cartelito .cartelito__caja, .carpa .cartelito .cartelito__caja:is(:hover, :focus-visible, [aria-expanded="true"]) { padding: 0 0.8rem 0 0.9rem; } .carpa .cartelito + .carrito-btn { padding-inline: 0.7rem; } }
+@media (max-width: 720px) { .carpa { --hueco: 10px; --cap: 44px; } .carpa .cartelito .cartelito__caja, .carpa .cartelito .cartelito__caja:is(:hover, :focus-visible, [aria-expanded="true"]) { padding: 0 0.8rem 0 0.9rem; } .carpa .cartelito + .carrito-btn { padding-inline: 0.7rem; } }

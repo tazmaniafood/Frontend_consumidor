@@ -46,20 +46,20 @@
   .portada__mesa::before { content: ""; position: absolute; inset: 52% 1% -9%; background: radial-gradient(closest-side, rgb(5 3 10 / 0.9), transparent); }
   /* texto y botón van juntos, centrados debajo de la comida */
   .portada__pie { position: absolute; left: var(--lado); right: var(--lado); bottom: clamp(1.1rem, 3svh, 2.2rem); display: flex; justify-content: center; align-items: center; gap: clamp(1.4rem, 2.6vw, 2.6rem); }
-  .portada__bajada { max-width: 25ch; font-weight: 800; font-size: clamp(1.15rem, 0.85rem + 0.75vw, 1.6rem); line-height: 1.25; text-align: right; text-wrap: balance; }
+  .portada__bajada { max-width: 33ch; font-weight: 800; font-size: clamp(1.15rem, 0.85rem + 0.75vw, 1.6rem); line-height: 1.25; text-align: right; text-wrap: balance; }
   .portada__btn.btn { flex: none; min-height: 68px; padding: 0.3rem 2.4rem 0.1rem; border: 0; border-radius: 16px; font-size: clamp(1.45rem, 1.1rem + 0.7vw, 1.9rem); }
   .noche .btn { box-shadow: none; } .noche .btn:hover { box-shadow: none; translate: 0 -2px; } .noche .btn--primario:hover { filter: brightness(1.08); }
 
   /* ---------- Tiquete: precio y botón en una sola pieza ----------
      Como el tiquete del pedido: a la izquierda cuánto vale, a la derecha lo que se toca,
      con las muescas de donde se arranca. Lo usan los favoritos y los combos. */
-  .tiquete { --m: 9px; display: inline-flex; align-items: stretch; padding: 0; border: 0; background: none; cursor: pointer; text-decoration: none; font-family: var(--f-letrero); color: var(--noche); transition: transform 0.2s var(--ease); }
+  .tiquete { --m: 9px; display: inline-flex; align-items: stretch; padding: 0; border: 0; background: none; cursor: pointer; text-decoration: none; font-family: var(--f-letrero); color: var(--noche); }
   .tiquete > * { display: grid; align-items: center; -webkit-mask: radial-gradient(circle var(--m) at var(--x) 0, #0000 97%, #000) 0 0 / 100% 51% no-repeat, radial-gradient(circle var(--m) at var(--x) 100%, #0000 97%, #000) 0 100% / 100% 51% no-repeat; mask: radial-gradient(circle var(--m) at var(--x) 0, #0000 97%, #000) 0 0 / 100% 51% no-repeat, radial-gradient(circle var(--m) at var(--x) 100%, #0000 97%, #000) 0 100% / 100% 51% no-repeat; }
   .tiquete__precio { --x: 100%; grid-auto-flow: column; align-items: start !important; gap: 0.08em; padding: 0.42em 0.62em 0.3em 0.55em; border-radius: 12px 0 0 12px; background: var(--crema); font-weight: 400; font-size: clamp(2.3rem, 1.5rem + 1.7vw, 3.4rem); line-height: 1; font-variant-numeric: tabular-nums; }
   .tiquete__precio small { margin-top: 0.12em; font-size: 0.5em; }
   .tiquete__ir { --x: 0%; position: relative; padding: 0.2rem 1.7rem 0; border-radius: 0 12px 12px 0; background: var(--mango-deg); font-size: clamp(1.35rem, 1.1rem + 0.5vw, 1.7rem); text-transform: uppercase; letter-spacing: 0.02em; }
   .tiquete__ir::before { content: ""; position: absolute; left: -1px; top: 14px; bottom: 14px; border-left: 2.5px dashed rgb(13 9 25 / 0.45); }
-  .tiquete:hover { transform: translateY(-3px); } .tiquete:hover .tiquete__ir { filter: brightness(1.08); } .tiquete:active { transform: scale(0.97); }
+  .tiquete__ir { transition: filter 0.2s; } .tiquete:hover .tiquete__ir { filter: brightness(1.1); } .tiquete:active { opacity: 0.85; }
   .tiquete:focus-visible { outline: 3px solid var(--mango); outline-offset: 4px; border-radius: 14px; }
 
   /* ---------- Vitrina: los cuatro favoritos ----------
@@ -74,7 +74,7 @@
   .afiche__plato::before { content: ""; position: absolute; inset: 52% 6% 6%; background: radial-gradient(closest-side, rgb(3 1 6 / 0.92), transparent); }
   .afiche__plato img { position: relative; width: 100%; height: 100%; }
   .afiche__tx { position: relative; z-index: 3; grid-area: 1 / 1; display: grid; justify-items: start; gap: clamp(1.1rem, 3svh, 1.9rem); }
-  .afiche__nombre { font-size: min(62vw / var(--letras), 8.4vw, 18svh); line-height: 0.96; white-space: nowrap; }
+  .afiche__nombre { font-size: min(62vw / var(--letras), 10.5vw, 22svh); line-height: 0.96; white-space: nowrap; }
   .afiche__tx p { max-width: 27ch; font-weight: 700; font-size: clamp(1.2rem, 1rem + 0.7vw, 1.65rem); line-height: 1.35; text-wrap: balance; }
   .con-escenas .vitrina { height: calc(var(--alto) * 3); }
   .con-escenas .vitrina__marco { position: sticky; top: var(--barra); height: var(--alto); contain: strict; }
@@ -111,20 +111,20 @@
      --w es el ancho de la pizza. Todo está a la vista: qué trae, cuánto vale y el botón. */
   .mesa { position: relative; display: grid; align-content: center; gap: clamp(1rem, 4svh, 2.6rem); min-height: max(680px, 100svh); padding: calc(var(--barra) + 1rem) var(--lado) 2.5rem; overflow: hidden; background: var(--noche); }
   .mesa .titulo { text-align: center; }
-  .mesa__fila { --alto-serv: clamp(270px, 41svh, 420px); position: relative; display: grid; grid-template-columns: 1fr 1.2fr 1.5fr; gap: clamp(1rem, 2.4vw, 3rem); margin: 0; padding: 0; list-style: none; }
+  .mesa__fila { --alto-serv: clamp(270px, 43svh, 470px); position: relative; display: grid; grid-template-columns: 1fr 1.2fr 1.5fr; gap: clamp(1rem, 2.4vw, 3rem); margin: 0; padding: 0; list-style: none; }
   /* la madera corre de lado a lado por debajo de los tres */
   .mesa__fila::before { content: ""; position: absolute; left: calc(-1 * var(--lado)); right: calc(-1 * var(--lado)); top: calc(var(--alto-serv) * 0.4); height: calc(var(--alto-serv) * 0.86); background: radial-gradient(50% 90% at 55% 40%, transparent, rgb(13 9 25 / 0.6)), var(--foto-mesa) 50% 42% / cover; -webkit-mask: linear-gradient(transparent, #000 30%, #000 62%, transparent); mask: linear-gradient(transparent, #000 30%, #000 62%, transparent); }
-  .puesto { --w: 17.5vw; position: relative; display: grid; grid-template-rows: var(--alto-serv) auto; gap: 1.4rem; }
-  .puesto:nth-child(2) { --w: 21.5vw; } .puesto:nth-child(3) { --w: 26.5vw; }
+  .puesto { --w: 20vw; position: relative; display: grid; grid-template-rows: var(--alto-serv) auto; gap: 1.4rem; }
+  .puesto:nth-child(2) { --w: 23.5vw; } .puesto:nth-child(3) { --w: 30vw; }
   .puesto__servido { display: flex; justify-content: center; align-items: flex-end; padding-bottom: calc(var(--alto-serv) * 0.06); transition: transform 0.45s cubic-bezier(0.2, 0.9, 0.25, 1); }
   .puesto:hover .puesto__servido { transform: translateY(-8px); }
   /* la pizza está vista desde arriba: se acuesta sobre la mesa y se le pone su bandeja */
-  .puesto__pizza { position: relative; flex: none; width: var(--w); height: calc(var(--w) * 0.62); perspective: 1400px; }
+  .puesto__pizza { position: relative; flex: none; width: min(var(--w), var(--alto-serv) * 1.45); aspect-ratio: 1 / 0.62; perspective: 1400px; }
   .puesto__pizza::before, .puesto__pizza::after { content: ""; position: absolute; z-index: -1; left: -4%; right: -4%; top: 2%; bottom: -7%; border-radius: 50%; background: #0a0710; box-shadow: inset 0 -3px 5px rgb(255 241 220 / 0.18), 0 18px 26px 4px rgb(3 1 6 / 0.85); }
   .puesto__pizza::after { top: 0; bottom: -3%; background: linear-gradient(#17111f, #0c0813); box-shadow: inset 0 2px 3px rgb(255 241 220 / 0.14); }
   .puesto__pizza img { position: absolute; left: 0; top: 50%; width: 100%; height: auto; aspect-ratio: 1; translate: 0 -50%; rotate: x 51deg; }
   .puesto__beb { position: relative; z-index: 1; flex: none; display: flex; align-items: flex-end; height: calc(var(--alto-serv) * 0.56); margin-left: calc(var(--w) * -0.16); margin-bottom: -2%; }
-  .puesto__beb .beb { height: 100%; margin-right: calc(var(--alto-serv) * -0.055); filter: drop-shadow(0 12px 9px rgb(3 1 6 / 0.8)) brightness(0.96); }
+  .puesto__beb .beb { height: 100%; margin-right: calc(var(--alto-serv) * -0.03); filter: drop-shadow(0 12px 9px rgb(3 1 6 / 0.8)) brightness(0.96); }
   .puesto__beb .beb--botella { height: 165%; margin-left: calc(var(--alto-serv) * -0.12); }
   .puesto__tx { position: relative; display: grid; justify-items: center; align-content: start; gap: 0.7rem; text-align: center; }
   .puesto h3 { font-size: clamp(1.7rem, 1.1rem + 1.7vw, 3rem); } .puesto p { max-width: 25ch; min-height: 2.7em; font-weight: 700; font-size: clamp(1.05rem, 0.95rem + 0.3vw, 1.25rem); line-height: 1.35; text-wrap: balance; }
@@ -179,7 +179,7 @@
     .portada__titulo { font-size: min(14.7vw, 13svh); top: calc(var(--barra) + 1.2svh); }
     .portada__mesa { bottom: 31svh; width: min(98vw, 50svh); } .portada::after { height: 56svh; }
     .portada__pie { left: var(--e-4); right: var(--e-4); bottom: clamp(1.4rem, 4svh, 2.6rem); flex-direction: column; gap: 1.2rem; }
-    .portada__bajada { max-width: 24ch; text-align: center; font-size: clamp(1.15rem, 5vw, 1.7rem); }
+    .portada__bajada { max-width: 27ch; text-align: center; font-size: clamp(1.15rem, 5vw, 1.7rem); }
     .portada__btn.btn { width: min(100%, 420px); min-height: 66px; font-size: 1.6rem; }
 
     .vitrina { --s: min(100vw, 54svh); }
