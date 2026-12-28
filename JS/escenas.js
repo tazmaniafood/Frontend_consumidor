@@ -28,8 +28,8 @@
   /* cada título de sección sube desde su propia línea, una sola vez */
   $$('.titulo').forEach(t => gsap.from(t, { clipPath: 'inset(0 0 100% 0)', y: 60, duration: 0.85, ease: 'power4.out', clearProps: 'clipPath,transform', scrollTrigger: { trigger: t, start: 'top 88%', once: true } }));
 
-  /* ---------- 2. Vitrina: cada empujón sirve otro plato ----------
-     El scroll solo decide CUÁL plato toca; el cambio corre a su propio ritmo, completo y
+  /* ---------- 2. Vitrina: cada empujón sirve otro combo ----------
+     El scroll solo decide CUÁL combo toca; el cambio corre a su propio ritmo, completo y
      siempre de a uno. Solo se mueven transform y opacity, que es lo que un celular hace fluido. */
   const PASO = 0.95; /* segundos que dura cada cambio */
   const vit = $('.vitrina'), marco = $('.vitrina__marco'), af = $$('.afiche', vit), N = af.length;
@@ -37,19 +37,20 @@
   af.forEach((a, i) => {
     a.style.zIndex = i + 2;
     if (!i) return;
-    const antes = af[i - 1], t = i - 1, pl = $('.afiche__plato', a);
-    /* el plato servido se va empujado por la mesa, con un poquito de giro */
-    tl.to($('.afiche__tx', antes).children, { opacity: 0, y: -22, duration: 0.22, ease: 'power2.in', stagger: 0.02 }, t)
-      .to($('.afiche__plato', antes), { x: () => innerWidth * 0.75, rotation: 9, duration: 0.46, ease: 'power2.in' }, t)
-      /* y ponen el nuevo desde arriba: cae, asienta y rebota apenas */
-      .from(pl, { y: () => -innerHeight * 1.05, rotation: -7, duration: 0.46, ease: 'power2.in' }, t + 0.26)
-      .to(pl, { scaleY: 0.955, scaleX: 1.02, transformOrigin: '50% 82%', duration: 0.07, ease: 'power2.out' }, t + 0.72)
-      .to(pl, { scaleY: 1, scaleX: 1, duration: 0.2, ease: 'back.out(3)' }, t + 0.79)
-      .from($('.afiche__tx', a).children, { opacity: 0, y: 40, duration: 0.34, ease: 'power3.out', stagger: 0.05 }, t + 0.5);
+    const antes = af[i - 1], t = i - 1;
+    /* lo servido se va empujado por la mesa */
+    tl.to($('.afiche__tx', antes).children, { opacity: 0, y: -22, duration: 0.2, ease: 'power2.in', stagger: 0.02 }, t)
+      .to($('.servido', antes), { x: () => innerWidth * 0.75, duration: 0.42, ease: 'power2.in' }, t)
+      /* llega la pizza girando, y las bebidas caen al lado una por una */
+      .from($('.servido__pizza', a), { y: () => -innerHeight, duration: 0.42, ease: 'power2.in' }, t + 0.22)
+      .from($('.giro img', a), { rotation: -230, duration: 0.7, ease: 'power3.out' }, t + 0.24)
+      .to($('.servido__pizza', a), { y: 7, duration: 0.05, ease: 'power2.out' }, t + 0.64).to($('.servido__pizza', a), { y: 0, duration: 0.16, ease: 'back.out(3)' }, t + 0.69)
+      .from($$('.beb', a), { y: () => -innerHeight, duration: 0.3, ease: 'power2.in', stagger: 0.09 }, t + 0.46)
+      .from($('.afiche__tx', a).children, { opacity: 0, y: 40, duration: 0.32, ease: 'power3.out', stagger: 0.05 }, t + 0.5);
   });
-  /* el primer plato llega a la mesa mientras aparece la sección */
+  /* el primero llega a la mesa mientras aparece la sección */
   gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: vit, start: 'top 85%', end: () => 'top ' + $('.carpa').offsetHeight, scrub: true } })
-    .from($('.afiche__plato', af[0]), { yPercent: 45, scale: 0.86 }, 0);
+    .from($('.servido', af[0]), { yPercent: 40, scale: 0.86 }, 0).from($('.giro img', af[0]), { rotation: -140 }, 0);
   let actual = 0, meta = 0, corriendo = null;
   /* solo se pintan los afiches que están a la vista en este instante */
   function pintar() { const t = tl.time(), a = Math.floor(t + 0.001), b = Math.ceil(t - 0.001); af.forEach((x, i) => { x.style.visibility = i === a || i === b ? 'visible' : 'hidden'; }); }
@@ -63,8 +64,8 @@
     trigger: vit, start: () => 'top ' + $('.carpa').offsetHeight, end: () => '+=' + (vit.offsetHeight - marco.offsetHeight),
   });
 
-  /* UN GESTO = UN PLATO. Mientras la vitrina está fija, la rueda, el dedo y el teclado no
-     mueven la página: piden el plato siguiente o el anterior. En el primero y en el último,
+  /* UN GESTO = UN COMBO. Mientras la vitrina está fija, la rueda, el dedo y el teclado no
+     mueven la página: piden el combo siguiente o el anterior. En el primero y en el último,
      el gesto hacia afuera sigue de largo con el scroll normal. */
   let ultGesto = 0;
   function gesto() { return performance.now() - ultGesto < 1500; }
@@ -105,9 +106,9 @@
     e.preventDefault(); if (!corriendo && !e.repeat) pedir(d);
   });
 
-  /* Si la página llega con impulso (un deslizón largo), frena en el primer plato, o en el
+  /* Si la página llega con impulso (un deslizón largo), frena en el primer combo, o en el
      último si viene de abajo. Los enlaces a otra sección pasan de largo, y si la mueven
-     con la barra de scroll, los platos siguen a la barra. */
+     con la barra de scroll, los combos siguen a la barra. */
   let yAntes = scrollY, enlace = 0;
   addEventListener('click', e => { if (e.target.closest('a[href^="#"]')) enlace = performance.now(); }, true);
   const quedarse = k => { if (meta !== k) saltarA(k); scrollTo({ top: sitio(k), behavior: 'instant' }); yAntes = scrollY; };
@@ -121,13 +122,15 @@
     else { const k = Math.round((y - st.start) / (st.end - st.start) * (N - 1)); if (k !== meta) { meta = k; avanzar(); } }
   }, { passive: true });
   af.forEach((x, i) => { x.inert = i !== 0; }); pintar();
+  /* el filómetro manda directo a un combo */
+  window.PaloFilo = { sirve: k => { enlace = performance.now(); saltarA(k); scrollTo({ top: sitio(k), behavior: 'instant' }); yAntes = scrollY; } };
   /* las fotos se descargan y decodifican antes de que toquen */
-  new IntersectionObserver(([e], o) => { if (!e.isIntersecting) return; o.disconnect(); $$('.afiche__plato img', vit).forEach(im => { im.loading = 'eager'; im.decode?.().catch(() => {}); }); }, { rootMargin: '150% 0px' }).observe(vit);
+  new IntersectionObserver(([e], o) => { if (!e.isIntersecting) return; o.disconnect(); $$('.giro img', vit).forEach(im => { im.loading = 'eager'; im.decode?.().catch(() => {}); }); }, { rootMargin: '150% 0px' }).observe(vit);
   /* mientras se ven los afiches, cada uno trae su botón: la barra del pulgar se esconde */
   ScrollTrigger.create({ trigger: vit, start: 'top 60%', end: 'bottom 70%', toggleClass: { targets: html, className: 'en-vitrina' } });
   ScrollTrigger.create({ trigger: '.filometro', start: 'top 55%', end: 'bottom 60%', toggleClass: { targets: html, className: 'en-filo' } });
   /* ---------- 3. Menú y combos se mueven en inicio.js (responden al toque, no al scroll) ---------- */
-  [['.mostrador', 'en-menu'], ['.mesa', 'en-mesa']].forEach(([q, c]) => ScrollTrigger.create({ trigger: q, start: 'top 60%', end: 'bottom 60%', toggleClass: { targets: html, className: c } }));
+  [['.mostrador', 'en-menu'], ['.recos', 'en-mesa']].forEach(([q, c]) => ScrollTrigger.create({ trigger: q, start: 'top 60%', end: 'bottom 60%', toggleClass: { targets: html, className: c } }));
 
   /* los platos llegan girando al mostrador, uno tras otro */
   gsap.from('.plato__foto', { y: 90, rotation: -50, opacity: 0, duration: 0.9, ease: 'power4.out', stagger: 0.09, scrollTrigger: { trigger: '.mostrador__lista', start: 'top 82%', once: true } });
