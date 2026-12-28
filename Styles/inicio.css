@@ -69,16 +69,16 @@
   .vitrina__marco { position: relative; overflow: hidden; background: radial-gradient(46vw 62vh at 73% 44%, rgb(255 168 78 / 0.3), transparent 72%), var(--noche); }
   .vitrina__marco::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 56%; background: linear-gradient(to right, var(--noche) 8%, rgb(13 9 25 / 0.3) 62%, rgb(13 9 25 / 0.15)), linear-gradient(to top, var(--noche), transparent 40%), var(--foto-mesa) 50% 30% / cover; -webkit-mask: linear-gradient(transparent, #000 34%); mask: linear-gradient(transparent, #000 34%); }
   .vitrina__pregunta { position: absolute; z-index: 20; left: var(--lado); top: clamp(1.4rem, 5svh, 3.2rem); font-size: clamp(1.7rem, 1.1rem + 1.7vw, 3rem); }
-  .afiche { --alto-serv: min(var(--alto) * 0.62, 40vw); position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); align-items: center; height: max(560px, var(--alto)); padding: 3rem var(--lado) 0; overflow: hidden; }
+  .afiche { --alto-serv: min(var(--alto) * 0.62, 40vw); position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); align-items: center; height: max(560px, var(--alto)); padding: 0 var(--lado); overflow: hidden; }
   .afiche:nth-of-type(1) { --w: min(30vw, var(--alto) * 0.58); } .afiche:nth-of-type(2) { --w: min(34vw, var(--alto) * 0.68); } .afiche:nth-of-type(3) { --w: min(41vw, var(--alto) * 0.82); }
-  .afiche__tx { position: relative; z-index: 3; grid-area: 1 / 1; display: grid; justify-items: start; gap: clamp(1.1rem, 3svh, 1.9rem); }
+  .afiche__tx { position: relative; z-index: 3; grid-area: 1 / 1; padding-top: 5svh; display: grid; justify-items: start; gap: clamp(1.1rem, 3svh, 1.9rem); }
   .afiche__nombre { font-size: min(62vw / var(--letras), 8vw, 17svh); line-height: 0.96; white-space: nowrap; }
   .afiche__tx p { max-width: 24ch; font-weight: 700; font-size: clamp(1.2rem, 1rem + 0.7vw, 1.65rem); line-height: 1.35; text-wrap: balance; }
   .servido { position: relative; grid-area: 1 / 2; display: flex; justify-content: center; align-items: flex-end; height: var(--alto-serv); padding-bottom: 2%; }
   /* la pizza está vista desde arriba: se acuesta sobre la mesa, se le pone su bandeja y gira despacio */
   .servido__pizza { position: relative; flex: none; width: var(--w); aspect-ratio: 1 / 0.62; perspective: 1500px; }
-  .servido__pizza::before, .servido__pizza::after { content: ""; position: absolute; z-index: -1; left: -4%; right: -4%; top: 2%; bottom: -7%; border-radius: 50%; background: #0a0710; box-shadow: inset 0 -3px 5px rgb(255 241 220 / 0.18), 0 24px 34px 6px rgb(3 1 6 / 0.85); }
-  .servido__pizza::after { top: 0; bottom: -3%; background: linear-gradient(#17111f, #0c0813); box-shadow: inset 0 2px 3px rgb(255 241 220 / 0.14); }
+  .servido__pizza::before, .servido__pizza::after { content: ""; position: absolute; z-index: -1; left: -3%; right: -3%; top: 4%; bottom: -7%; border-radius: 50%; background: #0a0710; box-shadow: inset 0 -3px 5px rgb(255 241 220 / 0.18), 0 24px 34px 6px rgb(3 1 6 / 0.85); }
+  .servido__pizza::after { top: 1.5%; bottom: -3%; background: linear-gradient(#17111f, #0c0813); box-shadow: inset 0 2px 3px rgb(255 241 220 / 0.14); }
   .servido__plano { position: absolute; left: 0; top: 50%; width: 100%; aspect-ratio: 1; transform: translateY(-50%) rotateX(51deg); }
   .giro { display: block; animation: disco 70s linear infinite paused; } .en-vitrina .giro { animation-play-state: running; } /* 70s = una vuelta */
   @keyframes disco { to { transform: rotate(1turn); } }
@@ -93,10 +93,10 @@
   /* ---------- Recomendados: una ronda de platos ----------
      Uno al frente y los demás esperando a los lados. Avanza sola hasta que la persona la toca
      (JS/inicio.js). --d es el tamaño del plato del frente. */
-  .recos { position: relative; isolation: isolate; display: grid; align-content: center; justify-items: center; gap: clamp(0.6rem, 2svh, 1.4rem); min-height: max(700px, 100svh); padding: calc(var(--barra) + 1rem) var(--lado) 2.5rem; overflow: hidden; background: radial-gradient(44vw 40vh at 50% 44%, rgb(255 168 78 / 0.3), transparent 72%), var(--noche); }
+  .recos { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; justify-items: center; gap: clamp(0.6rem, 2svh, 1.4rem); min-height: max(700px, 100svh); padding: calc(var(--barra) + 1rem) var(--lado) 2.5rem; overflow: hidden; background: radial-gradient(44vw 40vh at 50% 44%, rgb(255 168 78 / 0.3), transparent 72%), var(--noche); }
   .recos::before { content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: 34%; height: 46%; background: radial-gradient(60% 80% at 50% 40%, transparent, rgb(13 9 25 / 0.75)), var(--foto-mesa) 50% 30% / cover; -webkit-mask: linear-gradient(transparent, #000 34%, #000 56%, transparent); mask: linear-gradient(transparent, #000 34%, #000 56%, transparent); }
-  .recos .titulo { text-align: center; }
-  .recos__rueda { --d: min(46vw, 54svh); position: relative; width: 100%; height: calc(var(--d) * 0.86); touch-action: pan-y; }
+  .recos .titulo { text-align: center; font-size: clamp(2.4rem, 1.2rem + 3.4vw, 5rem); }
+  .recos__rueda { --d: min(44vw, 49svh); position: relative; width: 100%; height: calc(var(--d) * 0.86); touch-action: pan-y; }
   .reco { --x: 0; --y: 0; --e: 1; position: absolute; left: 50%; top: 50%; width: var(--d); height: var(--d); margin: calc(var(--d) / -2) 0 0 calc(var(--d) / -2); padding: 0; border: 0; background: none; cursor: pointer; transform: translate(calc(var(--d) * var(--x)), calc(var(--d) * var(--y))) scale(var(--e)); transition: transform 0.75s cubic-bezier(0.3, 1.15, 0.4, 1), opacity 0.45s; }
   .reco::before { content: ""; position: absolute; inset: 54% 5% 6%; background: radial-gradient(closest-side, rgb(3 1 6 / 0.92), transparent); }
   .reco img { position: relative; width: 100%; height: 100%; transition: filter 0.45s; }
@@ -191,17 +191,17 @@
     .portada__btn.btn { width: min(100%, 420px); min-height: 66px; font-size: 1.6rem; }
 
     .vitrina__marco { background: radial-gradient(80vw 40svh at 50% 44%, rgb(255 168 78 / 0.28), transparent 72%), var(--noche); }
-    .vitrina__marco::before { height: 60%; bottom: 14%; background: linear-gradient(to top, var(--noche), transparent 55%), var(--foto-mesa) 50% 30% / cover; }
+    .vitrina__marco::before { height: 52%; bottom: 14%; background: linear-gradient(to top, var(--noche), transparent 55%), var(--foto-mesa) 50% 100% / auto 190%; }
     .vitrina__pregunta { left: 0; right: 0; top: 2.2svh; text-align: center; font-size: min(6.6vw, 2.6rem); }
     .afiche { --alto-serv: 38svh; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto auto; justify-items: center; padding: 8svh var(--e-4) max(1.4rem, 3.4svh); }
     .afiche:nth-of-type(1) { --w: min(52vw, 34svh); } .afiche:nth-of-type(2) { --w: min(56vw, 38svh); } .afiche:nth-of-type(3) { --w: min(68vw, 44svh); }
     .afiche__tx { display: contents; text-align: center; }
-    .afiche__nombre { grid-area: 1 / 1; font-size: min(130vw / var(--letras), 14.5vw, 8.5svh); text-align: center; } .afiche__nombre br { display: none; }
+    .afiche__nombre { grid-area: 1 / 1; font-size: min(130vw / var(--letras), 14.5vw, 8.5svh); text-align: center; } .afiche__nombre br { display: none; } .afiche:nth-of-type(3) .afiche__nombre { font-size: min(10vw, 8.5svh); }
     .servido { grid-area: 2 / 1; align-self: center; } .servido__beb { height: 20svh; }
     .afiche__tx p { grid-area: 3 / 1; max-width: 28ch; font-size: 1.12rem; text-align: center; } .afiche__tx .tiquete { grid-area: 4 / 1; margin-top: 1rem; }
     .tiquete__precio { font-size: 2.4rem; } .tiquete__ir { font-size: 1.4rem; }
 
-    .recos { min-height: max(620px, 100svh - 30px); padding: calc(var(--barra) + 0.6rem) var(--e-4) 1.8rem; gap: 0.5rem; } .recos .titulo { font-size: min(9vw, 4rem); }
+    .recos { min-height: max(620px, 100svh - 30px); padding: calc(var(--barra) + 0.6rem) var(--e-4) 1.8rem; gap: 0.5rem; } .recos .titulo { font-size: min(9.4vw, 3.6rem); }
     .recos__rueda { --d: min(84vw, 44svh); } .reco[data-pos="1"] { --x: 0.72; } .reco[data-pos="-1"] { --x: -0.72; } .reco[data-pos="1"], .reco[data-pos="-1"] { --e: 0.5; --y: -0.1; }
     .ficha h3 { font-size: min(8.6vw, 3.4rem); white-space: nowrap; letter-spacing: 0; } .ficha p { max-width: 30ch; font-size: 1.1rem; min-height: 4em; }
     .recos__flecha { width: 50px; height: 50px; }

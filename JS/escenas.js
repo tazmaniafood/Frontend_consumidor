@@ -40,7 +40,7 @@
     const antes = af[i - 1], t = i - 1;
     /* lo servido se va empujado por la mesa */
     tl.to($('.afiche__tx', antes).children, { opacity: 0, y: -22, duration: 0.2, ease: 'power2.in', stagger: 0.02 }, t)
-      .to($('.servido', antes), { x: () => innerWidth * 0.75, duration: 0.42, ease: 'power2.in' }, t)
+      .to($('.servido', antes), { x: () => innerWidth * 1.1, duration: 0.42, ease: 'power2.in' }, t)
       /* llega la pizza girando, y las bebidas caen al lado una por una */
       .from($('.servido__pizza', a), { y: () => -innerHeight, duration: 0.42, ease: 'power2.in' }, t + 0.22)
       .from($('.giro img', a), { rotation: -230, duration: 0.7, ease: 'power3.out' }, t + 0.24)
