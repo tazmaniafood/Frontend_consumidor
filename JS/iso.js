@@ -10,7 +10,7 @@
    .isla[data-comida] = la silueta de la comida en la foto (0 a 1000): puntos "x,y x,y ...". */
 window.Iso = (() => {
   const isla = document.querySelector('.isla'); if (!isla) return null;
-  const PERILLAS = { caida: 520, /* ms que tarda en caer una pieza */ lluvia: 420, /* ms en que se reparte la lluvia */ alto: 620, /* desde qué altura cae */ rueda: 0.6, /* qué tanto cae hacia la cima antes de rodar (0 a 1) */ pieza: 1.2, intentos: 60, /* puestos que prueba cada pieza: más = más parejo */ cantidad: 0.8, /* cuántas piezas por ingrediente */ /* tamaño general de las piezas */ turno: 260 /* ms entre un ingrediente y el siguiente */ };
+  const PERILLAS = { caida: 520, /* ms que tarda en caer una pieza */ lluvia: 420, /* ms en que se reparte la lluvia */ alto: 620, /* desde qué altura cae */ rueda: 0.6, /* qué tanto cae hacia la cima antes de rodar (0 a 1) */ pieza: 1.2, /* tamaño general de las piezas */ intentos: 160, /* puestos que prueba cada pieza: más = más parejo */ cantidad: 0.8, /* cuántas piezas por ingrediente */ turno: 260 /* ms entre un ingrediente y el siguiente */ };
   const cv = isla.querySelector('canvas'), c = cv.getContext('2d'), quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const COMIDA = isla.dataset.comida.trim().split(/\s+/).map(p => p.split(',').map(Number)), xs = COMIDA.map(p => p[0]), ys = COMIDA.map(p => p[1]);
   const X0 = Math.min(...xs), X1 = Math.max(...xs), Y0 = Math.min(...ys), Y1 = Math.max(...ys), CIMA = [(X0 + X1) / 2, Y0 + (Y1 - Y0) * 0.3];
