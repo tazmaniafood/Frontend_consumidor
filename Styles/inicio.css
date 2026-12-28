@@ -11,7 +11,8 @@
   --foto-pared: url("https://d2ol7oe51mr4n9.cloudfront.net/user_3O5JYrC8dETzxDj2P7PF1ITkvZV/9476ea39-2304-4df5-b143-d0d1df1bc2be.webp");
   --foto-platos: url("https://d2ol7oe51mr4n9.cloudfront.net/user_3O5JYrC8dETzxDj2P7PF1ITkvZV/03f66f5a-68fd-4ca6-aa15-daec7e2a90e7.webp"); /* salchicosteña | pizza | mazorcada, recortadas */
   --foto-calle: url("https://d2ol7oe51mr4n9.cloudfront.net/user_3O5JYrC8dETzxDj2P7PF1ITkvZV/7893746d-21d3-4cc7-ab5e-66b04b6ced8a.webp");
-  --foto-salsa: url("https://d2ol7oe51mr4n9.cloudfront.net/user_3O5JYrC8dETzxDj2P7PF1ITkvZV/005ba8ec-bf1c-4458-9a88-cffa5e887091.webp");
+  --foto-salchi: url("https://d2ol7oe51mr4n9.cloudfront.net/user_3O5JYrC8dETzxDj2P7PF1ITkvZV/22a77fd9-668d-4e34-b054-987047c9d22e.webp");
+  --foto-mazorca: url("https://d2ol7oe51mr4n9.cloudfront.net/user_3O5JYrC8dETzxDj2P7PF1ITkvZV/8e0a5c9b-5e14-4704-a5f8-c606a5a33664.webp");
   --foto-mesa: url("https://d2ol7oe51mr4n9.cloudfront.net/user_3O5JYrC8dETzxDj2P7PF1ITkvZV/31ca7898-cfca-4f7b-9a7e-3ee6a74ec08a.webp");
 }
 @layer components {
@@ -86,8 +87,8 @@
   .plato__foto { position: relative; display: block; width: 100%; aspect-ratio: 1; }
   .plato__foto::before { content: ""; position: absolute; inset: -16%; border-radius: 50%; background: radial-gradient(closest-side, rgb(255 178 84 / 0.6), rgb(255 140 50 / 0.16) 62%, transparent); opacity: 0.45; transition: opacity 0.35s; }
   .plato__foto > img, .servida { position: relative; display: block; width: 100%; aspect-ratio: 1; border-radius: 50%; filter: drop-shadow(0 22px 18px rgb(5 3 10 / 0.8)); transition: transform 0.6s cubic-bezier(0.2, 0.9, 0.25, 1); }
-  .servida { border-radius: 0; background: var(--foto-platos) 0 55% / 333.3% auto no-repeat; }
-  .servida--mazorca { background-position: 100% 55%; }
+  .servida { border-radius: 0; background: var(--foto-salchi) 50% 50% / 112% auto no-repeat; }
+  .servida--mazorca { background-image: var(--foto-mazorca); }
   .trio { position: absolute; inset: 4% 0 0; display: flex; justify-content: center; align-items: flex-end; }
   .trio .beb { flex: none; width: 41%; margin-inline: -3.5%; filter: drop-shadow(0 16px 12px rgb(5 3 10 / 0.8)); transition: transform 0.5s cubic-bezier(0.2, 0.9, 0.25, 1); }
   .trio .beb:nth-child(2) { z-index: 1; transform: translateY(5%); }
@@ -133,7 +134,7 @@
   .tesela:hover::before, .tesela--pizza:hover img { transform: scale(1.05); }
   .tesela--calle { --f: var(--foto-calle); grid-area: span 2 / span 2; }
   .tesela .tesela__grande { max-width: 27ch; font-size: clamp(1.35rem, 1rem + 1.2vw, 2.1rem); line-height: 1.25; }
-  .tesela--salsa { --f: var(--foto-salsa); --fp: 50% 40%; grid-row: span 2; }
+  .tesela--salsa { --f: var(--foto-salchi); grid-row: span 2; background: radial-gradient(90% 50% at 50% 34%, #43264a, var(--noche)); } .tesela--salsa::before { background-position: 50% 12%; background-size: 128% auto; background-repeat: no-repeat; }
   .tesela--dice { background: var(--crema); color: var(--noche); align-content: center; } .tesela--dice::after, .tesela--ven::after { display: none; }
   .tesela--dice h3 { font-size: clamp(2rem, 1.2rem + 2.2vw, 3.6rem); overflow-wrap: anywhere; }
   .tesela--dice .btn-texto { justify-self: start; color: var(--noche); font-size: 1rem; } .tesela--dice .btn-texto:hover { color: var(--uva); }

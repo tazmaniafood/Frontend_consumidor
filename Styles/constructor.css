@@ -556,7 +556,7 @@
   .escena::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; display: none; }
   /* sin mesa ni fondo: una luz cálida detrás y la sombra del envase */
   .escena.stage { background: radial-gradient(46% 42% at 50% 56%, rgb(255 170 80 / 0.17), transparent); }
-  .isla::before { content: ""; position: absolute; left: 6%; right: 6%; top: 86%; height: 11%; background: radial-gradient(closest-side, rgb(0 0 0 / 0.85), transparent); }
+  .isla::before { content: ""; position: absolute; left: 8%; right: 2%; top: 50%; height: 42%; background: radial-gradient(closest-side, rgb(0 0 0 / 0.85), transparent); }
   .isla { position: absolute; inset: -2%; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform 0.25s ease-out; }
   .isla img, .isla canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
   .armador--iso .vista__resumen { padding-inline: var(--e-4); min-height: 1.4em; }

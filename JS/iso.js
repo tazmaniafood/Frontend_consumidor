@@ -1,28 +1,27 @@
 /* Plato isométrico (salchicosteña y mazorcada).
-   La foto es la base, recortada: una montaña de papas con salchicha, o de maíz, en su envase negro.
+   La foto es el plato servido de la casa, recortado, en porcelana negra y sin salsa.
    Encima, un canvas donde los ingredientes caen en la cima y ruedan por la montaña hasta su
-   puesto: primero los de la especialidad, uno detrás de otro, y luego los extras que la gente
-   escoge. Las salsas se sirven aparte, así que no se dibujan. JS/plato.js le dice qué hay con
+   puesto: lo que una especialidad trae de más (data-lleva) y los extras que la gente escoge. Las salsas se sirven aparte, así que no se dibujan. JS/plato.js le dice qué hay con
    Iso.poner({ ex, lleva }).
 
    .isla[data-comida] = la montaña en la foto (0 a 1000): centro x y centro y de la base, radio a
    lo ancho, radio a lo alto, y cuánto sube la cima desde ese centro. */
 window.Iso = (() => {
   const isla = document.querySelector('.isla'); if (!isla) return null;
-  const PERILLAS = { caida: 520, /* ms que tarda en caer una pieza */ lluvia: 420, /* ms en que se reparte la lluvia */ alto: 620, /* desde qué altura cae */ rueda: 0.8, /* qué tanto cae hacia la cima antes de rodar (0 a 1) */ riega: 0.8, /* hasta dónde bajan los ingredientes (1 = borde) */ pieza: 0.9, cantidad: 0.75, /* cuántas piezas por ingrediente */ /* tamaño general de las piezas */ turno: 260 /* ms entre un ingrediente y el siguiente */ };
+  const PERILLAS = { caida: 520, /* ms que tarda en caer una pieza */ lluvia: 420, /* ms en que se reparte la lluvia */ alto: 620, /* desde qué altura cae */ rueda: 0.6, /* qué tanto cae hacia la cima antes de rodar (0 a 1) */ riega: 0.8, /* hasta dónde bajan los ingredientes (1 = borde) */ pieza: 0.9, cantidad: 0.85, /* cuántas piezas por ingrediente */ /* tamaño general de las piezas */ turno: 260 /* ms entre un ingrediente y el siguiente */ };
   const cv = isla.querySelector('canvas'), c = cv.getContext('2d'), quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const [CX, CY, RX, RY, ALTO] = isla.dataset.comida.split(/[ ,]+/).map(Number);
   let piezas = [], hojas = {}, sombras = {}, corre = false, esc = 1;
 
   const medir = () => { const r = Math.min(devicePixelRatio || 1, 2), w = cv.clientWidth; if (!w) return; cv.width = cv.height = Math.round(w * r); esc = cv.width / 1000; dibujar(performance.now()); };
   /* un punto de la base (-1 a 1) subido a la superficie de la montaña */
-  const punto = (a, b) => [CX + RX * a, CY + RY * b - ALTO * (1 - Math.hypot(a, b))];
+  const punto = (a, b) => [CX + RX * a, CY + RY * b - ALTO * (1 - a * a - b * b)];
   function lluvia(n, k, u0, t0) {
     const p = Piezas.CAT[n], N = Math.max(4, Math.round(p.n * PERILLAS.cantidad)), r = Piezas.azar(p.f * 131 + (p.h === 'v' ? 7000 : 0) + u0 * 7919 + 5), out = [], vira = r() * 6.283;
     for (let i = 0, puestas = 0; puestas < N && i < N * 5; i++) {
       /* espiral de girasol cargada hacia la cima; una de cada siete se resbala más abajo */
       const u = (puestas + 0.5) / N, d = PERILLAS.riega * Math.pow(u, 0.62) * (r() < 0.14 ? 1.22 : 1) + (r() - 0.5) * 0.12, an = i * 2.39996 + vira + (r() - 0.5) * 0.5, a = d * Math.cos(an), b = d * Math.sin(an);
-      if (b < -Math.abs(d) * RY / ALTO) continue; /* ladera de atrás: no se ve */
+      if (b < -RY / (2 * ALTO)) continue; /* ladera de atrás: no se ve */
       const [x, y] = punto(a, b); puestas++;
       out.push({ n, x, y, z: b, f: p.f, h: p.h, k: Math.floor(r() * Piezas.COLS), t: p.t * PERILLAS.pieza * (0.86 + r() * 0.28), g: r() * 6.283, giro: (r() - 0.5) * 6, t0: t0 + r() * PERILLAS.lluvia, sale: 0, orden: k });
     }
@@ -56,8 +55,8 @@ window.Iso = (() => {
       if (p.sale) { const s = (t - p.sale) / 320; a = 1 - s; dy -= 130 * s * s; e = 1 + s * 0.15; vivo = true; }
       /* sombra: la silueta de la pieza; se junta con ella a medida que baja */
       const cerca = q < 1 ? Math.max(0, 1 - PERILLAS.alto * (1 - q * q) / 260) : 1;
-      if (cerca > 0) { c.save(); c.globalAlpha = 0.5 * cerca * a; c.translate(p.x + dx + 4, p.y + (q < 1 ? cimaY : dy) + 8); c.scale(e, e * 0.95); c.rotate(g); const m = Piezas.S / 2; c.drawImage(sombras[p.h], p.k * m, p.f * m, m, m, -p.t * 0.54, -p.t * 0.54, p.t * 1.08, p.t * 1.08); c.restore(); }
-      c.save(); c.globalAlpha = a; c.translate(p.x + dx, p.y + dy); c.scale(e, e * 0.95); Piezas.pinta(c, im, p.f, p.k, 0, 0, p.t, g); c.restore();
+      if (cerca > 0) { c.save(); c.globalAlpha = 0.5 * cerca * a; c.translate(p.x + dx + 4, p.y + (q < 1 ? cimaY : dy) + 8); c.scale(e, e * 0.82); c.rotate(g); const m = Piezas.S / 2; c.drawImage(sombras[p.h], p.k * m, p.f * m, m, m, -p.t * 0.54, -p.t * 0.54, p.t * 1.08, p.t * 1.08); c.restore(); }
+      c.save(); c.globalAlpha = a; c.translate(p.x + dx, p.y + dy); c.scale(e, e * 0.82); Piezas.pinta(c, im, p.f, p.k, 0, 0, p.t, g); c.restore();
     }
     return vivo;
   }
