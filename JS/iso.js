@@ -26,16 +26,17 @@ window.Iso = (() => {
     for (let i = 0; i < p.n; i++) {
       /* Halton: reparte parejo sin que se vea la cuadrícula */
       const h = (j, b) => { let f = 1, s = 0; while (j > 0) { f /= b; s += f * (j % b); j = Math.floor(j / b); } return s; };
-      const j = Math.floor(base) + i, u = 0.13 + 0.74 * h(j, 2), v = 0.13 + 0.74 * h(j, 3), [x, y] = punto(u, v);
+      const j = Math.floor(base) + i, u = 0.07 + 0.86 * h(j, 2), v = 0.07 + 0.86 * h(j, 3), [x, y] = punto(u, v);
       out.push({ id: n + '#' + u0, n, x, y, z: u + v, f: p.f, h: p.h, k: Math.floor(r() * Piezas.COLS), t: p.t * (0.86 + r() * 0.28) * (0.92 + 0.08 * (u + v)), g: r() * 6.283, giro: (r() - 0.5) * 5, t0: ahora + r() * PERILLAS.lluvia, sale: 0, orden: k });
     }
     return out;
   }
   function chorro(n, u0, ahora) {
-    const r = Piezas.azar(n.length * 53 + n.charCodeAt(n.length - 1) * 17 + u0 * 311), pts = [], vueltas = 6, fase = r() * 0.12, inv = r() > 0.5;
-    for (let i = 0; i <= vueltas * 22; i++) {
-      const q = i / (vueltas * 22), zz = Math.abs(((q * vueltas + fase) % 1) * 2 - 1), a = 0.12 + 0.76 * q + Math.sin(i * 0.7) * 0.006, b = 0.14 + 0.72 * zz + Math.sin(i * 0.31 + fase * 40) * 0.02;
-      pts.push(inv ? punto(b, a) : punto(a, b));
+    /* zigzag de mano: curvas sueltas, más gruesas donde el chorro frena */
+    const r = Piezas.azar(n.length * 53 + n.charCodeAt(n.length - 1) * 17 + u0 * 311), pts = [], vueltas = 4 + Math.floor(r() * 2), fase = r() * 6.283, inv = r() > 0.45, N = vueltas * 46, o1 = r() * 9, o2 = r() * 9;
+    for (let i = 0; i <= N; i++) {
+      const q = i / N, w = q * vueltas * 6.283 + fase, a = 0.1 + 0.8 * q + 0.035 * Math.sin(w * 0.5 + o1) + 0.012 * Math.sin(i * 0.33 + o2), b = 0.5 + (0.37 + 0.06 * Math.sin(w * 0.37 + o2)) * Math.sin(w) + 0.012 * Math.sin(i * 0.41 + o1);
+      const [x, y] = inv ? punto(b, a) : punto(a, b); pts.push([x, y, 0.72 + 0.5 * Math.abs(Math.sin(w)) ** 3 + 0.16 * Math.sin(i * 0.52 + o1)]);
     }
     return { id: n + '#' + u0, col: SALSAS[n] || SALSAS['Salsa rosada'], pts, t0: ahora, sale: 0 };
   }
@@ -67,15 +68,15 @@ window.Iso = (() => {
       if (p.sale) { const s = (t - p.sale) / 320; a = 1 - s; dy -= 130 * s * s; e = 1 + s * 0.15; vivo = true; }
       /* sombra: se junta a medida que la pieza baja */
       const cerca = Math.max(0, 1 + dy / 260);
-      if (cerca > 0) { c.save(); c.globalAlpha = 0.42 * cerca * a; c.translate(p.x + 5, p.y + 9); c.scale(1, 0.55); c.fillStyle = '#1a0d05'; c.beginPath(); c.arc(0, 0, p.t * 0.36, 0, 6.3); c.fill(); c.restore(); }
+      if (cerca > 0) { c.save(); c.globalAlpha = 0.3 * cerca * a; c.translate(p.x + 5, p.y + 9); c.scale(1, 0.55); c.fillStyle = '#1a0d05'; c.beginPath(); c.arc(0, 0, p.t * 0.33, 0, 6.3); c.fill(); c.restore(); }
       c.save(); c.globalAlpha = a; c.translate(p.x, p.y + dy); c.scale(e, e * 0.78); Piezas.pinta(c, im, p.f, p.k, 0, 0, p.t, g); c.restore();
     }
     c.lineCap = c.lineJoin = 'round';
     for (const s of salsas) {
       const q = Math.min(1, (t - s.t0) / PERILLAS.salsa), n = Math.max(2, Math.floor(q * s.pts.length)), a = s.sale ? 1 - (t - s.sale) / 320 : 1; if (q < 1 || s.sale) vivo = true;
-      const linea = (w, col, dx, dy) => { c.strokeStyle = col; c.lineWidth = w; c.beginPath(); for (let i = 0; i < n; i++) c[i ? 'lineTo' : 'moveTo'](s.pts[i][0] + dx, s.pts[i][1] + dy); c.stroke(); };
-      c.globalAlpha = a * 0.35; linea(17, '#1a0d05', 3, 8); c.globalAlpha = a; linea(16, s.col[1], 0, 2); linea(12.5, s.col[0], 0, 0); c.globalAlpha = a * 0.5; linea(3, '#fff6e0', -2, -3.5);
-      if (q < 1) { const [x, y] = s.pts[n - 1]; c.globalAlpha = 0.95; c.strokeStyle = s.col[0]; c.lineWidth = 11; c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + 5, y - 200, x + 12, -40); c.stroke(); }
+      const linea = (w, col, dx, dy) => { c.strokeStyle = col; for (let i = 1; i < n; i++) { const A = s.pts[i - 1], B = s.pts[i]; c.lineWidth = w * B[2]; c.beginPath(); c.moveTo(A[0] + dx, A[1] + dy); c.lineTo(B[0] + dx, B[1] + dy); c.stroke(); } };
+      c.globalAlpha = a * 0.05; linea(15, '#1a0d05', 3, 7); c.globalAlpha = a; linea(12.5, s.col[1], 0, 1.6); linea(10, s.col[0], 0, 0); c.globalAlpha = a * 0.16; linea(2.6, '#fff6e0', -1.5, -2.8);
+      if (q < 1) { const [x, y] = s.pts[n - 1]; c.globalAlpha = 0.95; c.strokeStyle = s.col[0]; c.lineWidth = 8; c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + 5, y - 200, x + 12, -40); c.stroke(); }
       c.globalAlpha = 1;
     }
     return vivo;
