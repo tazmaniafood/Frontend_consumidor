@@ -23,7 +23,12 @@ window.Piezas = (() => {
     'Jalapeño': { h: 'v', f: 6, n: 11, t: 62, pn: 38, pt: 68 }, 'Durazno': { h: 'v', f: 7, n: 9, t: 92, pn: 27, pt: 112 }, 'Cereza': { h: 'v', f: 8, n: 9, t: 56, pn: 26, pt: 62 },
   };
   const hoja = {};
-  const cargar = h => hoja[h] ||= new Promise(r => { const i = new Image(); if (h === 'v') i.crossOrigin = 'anonymous'; i.onload = () => r(i); i.onerror = () => r(null); i.src = HOJAS[h].src; });
+  /* el queso rallado sale grisoso en la foto: se le da un velo crema a esa fila */
+  function aclara(im) {
+    const b = document.createElement('canvas'), c = b.getContext('2d'), y = CAT['Queso extra'].f * S; b.width = im.width; b.height = im.height;
+    c.drawImage(im, 0, 0); c.globalCompositeOperation = 'source-atop'; c.fillStyle = 'rgb(255 243 208 / 0.5)'; c.fillRect(0, y, b.width, S); return b;
+  }
+  const cargar = h => hoja[h] ||= new Promise(r => { const i = new Image(); if (h === 'v') i.crossOrigin = 'anonymous'; i.onload = () => r(h === 'v' ? aclara(i) : i); i.onerror = () => r(null); i.src = HOJAS[h].src; });
   /* azar con semilla: el mismo topping cae siempre igual */
   const azar = s => () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
   const pinta = (c, im, f, k, x, y, t, g) => { c.save(); c.translate(x, y); c.rotate(g); c.drawImage(im, k * S, f * S, S, S, -t / 2, -t / 2, t, t); c.restore(); };

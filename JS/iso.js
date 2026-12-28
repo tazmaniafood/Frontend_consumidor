@@ -4,26 +4,33 @@
    puesto: lo que una especialidad trae de más (data-lleva) y los extras que la gente escoge. Las salsas se sirven aparte, así que no se dibujan. JS/plato.js le dice qué hay con
    Iso.poner({ ex, lleva }).
 
-   .isla[data-comida] = la montaña en la foto (0 a 1000): centro x y centro y de la base, radio a
-   lo ancho, radio a lo alto, y cuánto sube la cima desde ese centro. */
+   Reparto: cada pieza prueba varios puestos y se queda con el más lejano de todas las que ya hay,
+   así ningún topping tapa a otro ni queda una zona vacía.
+
+   .isla[data-comida] = la silueta de la comida en la foto (0 a 1000): puntos "x,y x,y ...". */
 window.Iso = (() => {
   const isla = document.querySelector('.isla'); if (!isla) return null;
-  const PERILLAS = { caida: 520, /* ms que tarda en caer una pieza */ lluvia: 420, /* ms en que se reparte la lluvia */ alto: 620, /* desde qué altura cae */ rueda: 0.6, /* qué tanto cae hacia la cima antes de rodar (0 a 1) */ riega: 0.8, /* hasta dónde bajan los ingredientes (1 = borde) */ pieza: 1.3, cantidad: 0.72, /* cuántas piezas por ingrediente */ /* tamaño general de las piezas */ turno: 260 /* ms entre un ingrediente y el siguiente */ };
+  const PERILLAS = { caida: 520, /* ms que tarda en caer una pieza */ lluvia: 420, /* ms en que se reparte la lluvia */ alto: 620, /* desde qué altura cae */ rueda: 0.6, /* qué tanto cae hacia la cima antes de rodar (0 a 1) */ pieza: 1.2, intentos: 60, /* puestos que prueba cada pieza: más = más parejo */ cantidad: 0.8, /* cuántas piezas por ingrediente */ /* tamaño general de las piezas */ turno: 260 /* ms entre un ingrediente y el siguiente */ };
   const cv = isla.querySelector('canvas'), c = cv.getContext('2d'), quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const [CX, CY, RX, RY, ALTO] = isla.dataset.comida.split(/[ ,]+/).map(Number);
+  const COMIDA = isla.dataset.comida.trim().split(/\s+/).map(p => p.split(',').map(Number)), xs = COMIDA.map(p => p[0]), ys = COMIDA.map(p => p[1]);
+  const X0 = Math.min(...xs), X1 = Math.max(...xs), Y0 = Math.min(...ys), Y1 = Math.max(...ys), CIMA = [(X0 + X1) / 2, Y0 + (Y1 - Y0) * 0.3];
+  const dentro = (x, y) => { let d = false; for (let i = 0, j = COMIDA.length - 1; i < COMIDA.length; j = i++) { const [a, b] = COMIDA[i], [e, f] = COMIDA[j]; if (b > y !== f > y && x < (e - a) * (y - b) / (f - b) + a) d = !d; } return d; };
   let piezas = [], hojas = {}, sombras = {}, corre = false, esc = 1;
 
   const medir = () => { const r = Math.min(devicePixelRatio || 1, 2), w = cv.clientWidth; if (!w) return; cv.width = cv.height = Math.round(w * r); esc = cv.width / 1000; dibujar(performance.now()); };
-  /* un punto de la base (-1 a 1) subido a la superficie de la montaña */
-  const punto = (a, b) => [CX + RX * a, CY + RY * b - ALTO * (1 - a * a - b * b)];
   function lluvia(n, k, u0, t0) {
-    const p = Piezas.CAT[n], N = Math.max(4, Math.round(p.n * PERILLAS.cantidad)), r = Piezas.azar(p.f * 131 + (p.h === 'v' ? 7000 : 0) + u0 * 7919 + 5), out = [], vira = r() * 6.283;
-    for (let i = 0, puestas = 0; puestas < N && i < N * 5; i++) {
-      /* espiral de girasol cargada hacia la cima; una de cada siete se resbala más abajo */
-      const u = (puestas + 0.5) / N, d = PERILLAS.riega * Math.pow(u, 0.62) * (r() < 0.14 ? 1.22 : 1) + (r() - 0.5) * 0.12, an = i * 2.39996 + vira + (r() - 0.5) * 0.5, a = d * Math.cos(an), b = d * Math.sin(an);
-      if (b < -RY / (2 * ALTO)) continue; /* ladera de atrás: no se ve */
-      const [x, y] = punto(a, b); puestas++;
-      out.push({ n, x, y, z: b, f: p.f, h: p.h, k: Math.floor(r() * Piezas.COLS), t: p.t * PERILLAS.pieza * (0.86 + r() * 0.28), g: r() * 6.283, giro: (r() - 0.5) * 6, t0: t0 + r() * PERILLAS.lluvia, sale: 0, orden: k });
+    const p = Piezas.CAT[n], N = Math.max(4, Math.round(p.n * PERILLAS.cantidad)), r = Piezas.azar(p.f * 131 + (p.h === 'v' ? 7000 : 0) + u0 * 7919 + 5), out = [], ya = piezas.filter(q => !q.sale);
+    for (let i = 0; i < N; i++) {
+      let mejor = null, lejos = -1e9;
+      for (let c = 0; c < PERILLAS.intentos; c++) {
+        const x = X0 + r() * (X1 - X0), y = Y0 + r() * (Y1 - Y0); if (!dentro(x, y)) continue;
+        /* distancia de borde a borde a la vecina más cercana; las del mismo topping se separan más */
+        let d = 1e9; for (const q of ya) d = Math.min(d, Math.hypot(q.x - x, (q.y - y) * 1.2) - (q.t + p.t) * 0.36); for (const q of out) d = Math.min(d, Math.hypot(q.x - x, (q.y - y) * 1.2) * 0.62 - p.t * 0.3);
+        if (d > lejos) { lejos = d; mejor = [x, y]; }
+      }
+      if (!mejor) continue;
+      const [x, y] = mejor;
+      out.push({ n, x, y, z: y, f: p.f, h: p.h, k: Math.floor(r() * Piezas.COLS), t: p.t * PERILLAS.pieza * (0.9 + r() * 0.2) * (0.9 + 0.2 * (y - Y0) / (Y1 - Y0)), g: r() * 6.283, giro: (r() - 0.5) * 6, t0: t0 + r() * PERILLAS.lluvia, sale: 0, orden: k });
     }
     return out;
   }
@@ -48,7 +55,7 @@ window.Iso = (() => {
     for (const p of piezas) {
       const im = hojas[p.h]; if (!im) continue;
       let q = (t - p.t0) / PERILLAS.caida; if (q < 0) { vivo = true; continue; }
-      let dy = 0, dx = 0, g = p.g, a = Math.min(1, q * 4), e = 1; const cimaX = (CX - p.x) * PERILLAS.rueda, cimaY = (CY - ALTO - p.y) * PERILLAS.rueda;
+      let dy = 0, dx = 0, g = p.g, a = Math.min(1, q * 4), e = 1; const cimaX = (CIMA[0] - p.x) * PERILLAS.rueda, cimaY = (CIMA[1] - p.y) * PERILLAS.rueda;
       /* primero cae sobre la cima y después rueda ladera abajo hasta su puesto */
       if (q < 1) { dx = cimaX; dy = cimaY - PERILLAS.alto * (1 - q * q); g += p.giro; vivo = true; }
       else if (q < 1.9) { const s = (1 - (q - 1) / 0.9) ** 3; dx = cimaX * s; dy = cimaY * s; g += p.giro * s; vivo = true; }

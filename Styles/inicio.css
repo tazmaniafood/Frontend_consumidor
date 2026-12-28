@@ -40,7 +40,7 @@
   .portada__foto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(13 9 25 / 0.62), rgb(13 9 25 / 0.34) 40%, rgb(13 9 25 / 0.5)); }
   .portada__titulo { position: absolute; z-index: -2; left: 0; right: 0; top: calc(var(--barra) + 1.5svh); text-align: center; font-size: min(14vw, 25svh); line-height: 0.9; white-space: nowrap; }
   .portada__titulo [data-letras] { display: block; }
-  .portada__mesa { position: absolute; z-index: -1; left: 50%; translate: -50% 0; bottom: 18svh; width: min(84vw, 152svh); }
+  .portada__mesa { position: absolute; z-index: -1; left: 50%; translate: -50% 0; bottom: 17svh; width: min(74vw, 132svh); }
   .portada__mesa img { position: relative; display: block; width: 100%; height: auto; }
   /* la mesa: madera a lo ancho de la pantalla, que se pierde en lo oscuro hacia abajo */
   .portada::after { content: ""; position: absolute; z-index: -2; left: 0; right: 0; bottom: 0; height: 46svh; background: linear-gradient(rgb(13 9 25 / 0.15), var(--noche) 84%), var(--foto-mesa) 50% 0 / cover; -webkit-mask: linear-gradient(transparent, #000 42%); mask: linear-gradient(transparent, #000 42%); }
@@ -171,7 +171,7 @@
     .portada__foto img { object-position: 52% 40%; }
     .portada__foto::after { background: linear-gradient(rgb(13 9 25 / 0.78), rgb(13 9 25 / 0.25) 34%, transparent 60%); }
     .portada__titulo { font-size: min(14.7vw, 13svh); top: calc(var(--barra) + 1.2svh); }
-    .portada__mesa { bottom: 31svh; width: min(108vw, 58svh); } .portada::after { height: 56svh; }
+    .portada__mesa { bottom: 31svh; width: min(98vw, 50svh); } .portada::after { height: 56svh; }
     .portada__pie { left: var(--e-4); right: var(--e-4); bottom: 1.5rem; grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 0.9rem; }
     .portada__bajada { font-size: clamp(1.1rem, 4.5vw, 1.6rem); max-width: 31ch; }
     .portada__cuando { justify-self: center; text-align: center; max-width: 36ch; }
