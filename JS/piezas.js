@@ -13,7 +13,7 @@ window.Piezas = (() => {
   const HOJAS = { c: { src: raiz + 'IMG/Toppings/piezas-carnes.webp?v=1', filas: 8 }, v: { src: 'https://d2ol7oe51mr4n9.cloudfront.net/user_3O5JYrC8dETzxDj2P7PF1ITkvZV/7d004d24-2cf9-44ff-bb16-08fd5e85ae15.webp', filas: 12 } };
   const CAT = {
     /* lechuga y papa ripio vienen en las especialidades, no se venden sueltas */
-    'Lechuga': { h: 'v', f: 9, n: 46, t: 128 }, 'Papa ripio': { h: 'v', f: 11, n: 15, t: 112 },
+    'Lechuga': { h: 'v', f: 9, n: 62, t: 126 }, 'Papa ripio': { h: 'v', f: 11, n: 15, t: 112 },
     'Queso extra': { h: 'v', f: 10, n: 17, t: 112 },
     'Jamón': { h: 'c', f: 0, n: 11, t: 82 }, 'Tocineta': { h: 'c', f: 1, n: 10, t: 100 }, 'Pepperoni': { h: 'c', f: 2, n: 10, t: 78 },
     'Pollo desmechado': { h: 'c', f: 3, n: 26, t: 104 }, 'Carne desmechada': { h: 'c', f: 4, n: 28, t: 108 }, 'Carne molida': { h: 'c', f: 5, n: 24, t: 70 },
