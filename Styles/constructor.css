@@ -5,7 +5,7 @@
    extra con cantidad, total y barra de agregar.
    ===================================================================== */
 @layer components {
-  .armador { padding-block: var(--e-5) calc(var(--e-8) + 40px); }
+  .armador { padding-block: calc(var(--e-5) + 24px) calc(var(--e-8) + 40px); }
   .volver { display: inline-flex; margin-bottom: var(--e-4); }
   .armador__grid { display: grid; gap: var(--e-5); align-items: start; }
   @media (min-width: 900px) {
@@ -429,7 +429,7 @@
   /* Sin hueco al final en celular */
   @media (max-width: 899px) {
     .armador { padding-bottom: var(--e-4); }
-    body:has(.add) .pie { margin-top: var(--e-7); }
+    body:has(.add) .pie { margin-top: calc(var(--e-6) + 54px); }
   }
 }
 

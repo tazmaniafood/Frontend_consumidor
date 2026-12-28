@@ -1,6 +1,7 @@
 /* Pa'l Filo · Bebidas: cada bebida en su tarjeta, con segmento de tamaño,
    precio, contador y botón principal. */
 @layer components {
+  .bebidas__cab { padding-top: 24px; }
   .bebidas { padding-block: var(--e-5) var(--e-7); }
   .bebidas__cab { display: grid; gap: var(--e-3); margin-bottom: var(--e-5); }
   .bebidas__cab h1 { font-size: var(--t-4); }

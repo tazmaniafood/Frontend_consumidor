@@ -52,6 +52,14 @@
     --carpa-alto: 76px;
     --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
     --rebote: cubic-bezier(0.34, 1.56, 0.64, 1);
+    /* Faldón de la carpa: copia literal de la guía (tokens.css) */
+    --falda-borde: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='54' viewBox='0 0 56 54'%3E%3Cpath d='M0 45 C 10 46, 24 35, 28 26 C 32 35, 46 46, 56 45' fill='none' stroke='%23FFF1DC' stroke-opacity='.28' stroke-width='1.5'/%3E%3C/svg%3E");
+    --falda-borde-arriba: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='54' viewBox='0 0 56 54'%3E%3Cg transform='translate(0 54) scale(1 -1)'%3E%3Cpath d='M0 45 C 10 46, 24 35, 28 26 C 32 35, 46 46, 56 45' fill='none' stroke='%23FFF1DC' stroke-opacity='.28' stroke-width='1.5'/%3E%3C/g%3E%3C/svg%3E");
+    --falda-forma: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='54' viewBox='0 0 56 54'%3E%3Cpath d='M0 0 H56 V45 C 46 46, 32 35, 28 26 C 24 35, 10 46, 0 45 Z' fill='%23000'/%3E%3C/svg%3E");
+    --falda-forma-arriba: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='54' viewBox='0 0 56 54'%3E%3Cg transform='translate(0 54) scale(1 -1)'%3E%3Cpath d='M0 0 H56 V45 C 46 46, 32 35, 28 26 C 24 35, 10 46, 0 45 Z' fill='%23000'/%3E%3C/g%3E%3C/svg%3E");
+    /* En la carpa el faldón va más corto: mismo dibujo, sin la franja lisa de arriba */
+    --falda-forma-corta: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='34' viewBox='0 20 56 34'%3E%3Cpath d='M0 0 H56 V45 C 46 46, 32 35, 28 26 C 24 35, 10 46, 0 45 Z' fill='%23000'/%3E%3C/svg%3E");
+    --falda-borde-corta: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='34' viewBox='0 20 56 34'%3E%3Cpath d='M0 45 C 10 46, 24 35, 28 26 C 32 35, 46 46, 56 45' fill='none' stroke='%23FFF1DC' stroke-opacity='.28' stroke-width='1.5'/%3E%3C/svg%3E");
     /* Degradados: el mango de lo que se toca y el amanecer que une noche y crema */
     --mango-deg: linear-gradient(180deg, #FFCB47, #FF9D1E);
     --noche-deg: linear-gradient(180deg, color-mix(in srgb, var(--uva) 38%, var(--noche)), color-mix(in srgb, var(--uva) 8%, var(--noche)));
@@ -112,13 +120,16 @@
   .plana { font-family: var(--f-letrero); font-weight: 400; text-transform: uppercase; letter-spacing: 0.02em; line-height: 1.05; }
 
   /* ---------- Carpa (barra de arriba) ---------- */
-  /* Borde recto. La baldosa va en un solo tono y se apaga hacia abajo hasta la noche */
-  .carpa {
-    position: sticky; top: 0; z-index: 40; isolation: isolate; background: var(--noche);
-    padding-top: env(safe-area-inset-top, 0px);
+  /* La sombrilla: baldosa en un solo tono recortada en ondas (::before) y su hilo crema (::after) */
+  .carpa { position: sticky; top: 0; z-index: 40; isolation: isolate; padding-top: env(safe-area-inset-top, 0px); }
+  .carpa::before, .carpa::after, .pie::before, .pie::after { content: ""; position: absolute; left: 0; right: 0; z-index: -1; pointer-events: none; }
+  .carpa::before, .pie::before { background: var(--velo), var(--baldosa); filter: grayscale(1) sepia(0.5) hue-rotate(215deg) brightness(0.8); }
+  .carpa::before {
+    top: 0; height: calc(100% + 34px);
+    -webkit-mask: linear-gradient(#000, #000) 0 0 / 100% calc(100% - 34px) no-repeat, var(--falda-forma-corta) 0 100% / 56px 34px repeat-x;
+    mask: linear-gradient(#000, #000) 0 0 / 100% calc(100% - 34px) no-repeat, var(--falda-forma-corta) 0 100% / 56px 34px repeat-x;
   }
-  .carpa::before, .pie::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; z-index: -1; pointer-events: none; background: var(--velo), var(--baldosa); filter: grayscale(1); }
-  .carpa::before { top: 0; -webkit-mask: linear-gradient(#000 30%, rgb(0 0 0 / 0.2)); mask: linear-gradient(#000 30%, rgb(0 0 0 / 0.2)); }
+  .carpa::after { top: 100%; height: 34px; background: var(--falda-borde-corta) 0 0 / 56px 34px repeat-x; }
   .carpa__fila { display: flex; align-items: center; gap: var(--e-3); min-height: var(--carpa-alto); padding-inline: max(var(--e-4), env(safe-area-inset-left)); }
   .sello { flex: none; display: block; width: 60px; height: 60px; border-radius: 50%; overflow: hidden; background: var(--noche); border: 2px solid var(--crema); view-transition-name: sello; transition: rotate 0.2s var(--ease); }
   .sello:hover { rotate: -8deg; }
@@ -242,9 +253,14 @@
   .cenefa { display: block; height: 10px; width: 120px; background: radial-gradient(circle at 5px 5px, var(--n, var(--mango)) 3px, transparent 3.5px) 0 0 / 14px 10px repeat-x; }
 
   /* ---------- Pie ---------- */
-  .pie { position: relative; margin-top: var(--e-8); padding: var(--e-6) 0 calc(var(--e-6) + env(safe-area-inset-bottom, 0px)); isolation: isolate; text-align: center; }
-  /* la baldosa va apareciendo desde la noche */
-  .pie::before { top: 0; -webkit-mask: linear-gradient(transparent, #000); mask: linear-gradient(transparent, #000); }
+  .pie { position: relative; margin-top: calc(var(--e-8) + 54px); padding: var(--e-6) 0 calc(var(--e-6) + env(safe-area-inset-bottom, 0px)); isolation: isolate; text-align: center; }
+  /* El mismo faldón, con las puntas hacia arriba */
+  .pie::before {
+    top: -54px; bottom: 0;
+    -webkit-mask: var(--falda-forma-arriba) 0 0 / 56px 54px repeat-x, linear-gradient(#000, #000) 0 54px / 100% calc(100% - 54px) no-repeat;
+    mask: var(--falda-forma-arriba) 0 0 / 56px 54px repeat-x, linear-gradient(#000, #000) 0 54px / 100% calc(100% - 54px) no-repeat;
+  }
+  .pie::after { top: -54px; height: 54px; background: var(--falda-borde-arriba) 0 0 / 56px 54px repeat-x; }
   .pie__logo { width: min(280px, 70vw); margin: 0 auto var(--e-3); }
   .pie__lema { font: 400 var(--t-2)/1.1 var(--f-letrero); text-transform: uppercase; color: var(--crema); }
   .pie__redes { display: flex; justify-content: center; gap: var(--e-3); margin: var(--e-5) 0; padding: 0; list-style: none; }
