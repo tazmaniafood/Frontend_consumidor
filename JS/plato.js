@@ -1,4 +1,4 @@
-/* Constructor genérico (burguer, perro, salchipapas, mazorcada): especialidad + toppings extra + salsa extra.
+/* Constructor genérico (salchipapas, mazorcada): especialidad + toppings extra + salsa extra.
    Todo vive en el HTML como data-*: precio (data-p), nombre en el carrito (data-name)
    y foto (data-img). Si la foto no existe todavía se muestra el plato con el emoji. */
 (()=>{

@@ -1,4 +1,4 @@
-/* Compartido por pizza, burguer, perro, salchipapas y mazorcada.
+/* Compartido por pizza, salchipapas y mazorcada.
    1) Toppings por categoría: primero se elige Proteínas o Vegetales, luego los toppings,
       y "‹ Volver" regresa a las categorías. Cada categoría muestra cuántos van elegidos.
    (Se quitó la ventanita de ingredientes que salía sobre cada especialidad.) */

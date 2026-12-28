@@ -454,3 +454,19 @@ html, body { overflow-x: clip; }
   .horario__dias { padding-top: 0; justify-content: center; }
   .horario__zona { max-width: 26ch; }
 }
+
+/* ---------- v82 · Menos color en la carpa y el pie (todas las páginas) ----------
+   La baldosa pasa a un solo tono, el menú va en texto y el aviso de horario pierde el neón.
+   El mango queda para lo que se toca: el botón de pedir, el carrito y la página actual. */
+.carpa::before, .pie::before { filter: grayscale(1) sepia(0.5) hue-rotate(215deg) brightness(0.75); }
+.menu { gap: clamp(0.25rem, 1vw, 1rem); }
+.menu a { background: none; border: 0; box-shadow: none; color: var(--crema); padding: 0.62rem 0.55rem 0.55rem; }
+.menu a:hover { background: none; color: var(--mango); transform: none; }
+.menu a[aria-current="page"] { background: var(--mango); color: var(--noche); }
+.cartelito__caja { --tubo: var(--mango); border: 1.5px solid var(--linea-fuerte); box-shadow: none; }
+.cartelito__luz { box-shadow: none; }
+.sello, .sello:hover { box-shadow: none; }
+.carrito-btn { background: var(--mango); box-shadow: 0 0 0 2px var(--noche); }
+.pie__meta { color: var(--texto-2); }
+/* en celular la carpa tiene dos filas: los enlaces a secciones dejan ver el título */
+@media (max-width: 720px) { html { scroll-padding-top: 140px; } }
