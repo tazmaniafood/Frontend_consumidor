@@ -8,7 +8,7 @@
    lo ancho, radio a lo alto, y cuánto sube la cima desde ese centro. */
 window.Iso = (() => {
   const isla = document.querySelector('.isla'); if (!isla) return null;
-  const PERILLAS = { caida: 520, /* ms que tarda en caer una pieza */ lluvia: 420, /* ms en que se reparte la lluvia */ alto: 620, /* desde qué altura cae */ rueda: 0.6, /* qué tanto cae hacia la cima antes de rodar (0 a 1) */ riega: 0.8, /* hasta dónde bajan los ingredientes (1 = borde) */ pieza: 0.9, cantidad: 0.85, /* cuántas piezas por ingrediente */ /* tamaño general de las piezas */ turno: 260 /* ms entre un ingrediente y el siguiente */ };
+  const PERILLAS = { caida: 520, /* ms que tarda en caer una pieza */ lluvia: 420, /* ms en que se reparte la lluvia */ alto: 620, /* desde qué altura cae */ rueda: 0.6, /* qué tanto cae hacia la cima antes de rodar (0 a 1) */ riega: 0.8, /* hasta dónde bajan los ingredientes (1 = borde) */ pieza: 1.3, cantidad: 0.72, /* cuántas piezas por ingrediente */ /* tamaño general de las piezas */ turno: 260 /* ms entre un ingrediente y el siguiente */ };
   const cv = isla.querySelector('canvas'), c = cv.getContext('2d'), quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const [CX, CY, RX, RY, ALTO] = isla.dataset.comida.split(/[ ,]+/).map(Number);
   let piezas = [], hojas = {}, sombras = {}, corre = false, esc = 1;
