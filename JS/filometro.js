@@ -19,6 +19,9 @@
   const logo = carga('IMG/Marca/logo-principal.png');
   /* la misma esquina de la portada es el fondo del afiche; si no carga, queda el color */
   const esquina = new Image(); esquina.crossOrigin = 'anonymous'; esquina.src = 'https://d2ol7oe51mr4n9.cloudfront.net/user_3O5JYrC8dETzxDj2P7PF1ITkvZV/983da843-8231-4c74-b588-4576bf36b782.webp';
+  /* sombra ya pintada: dibujarla es mucho más liviano que pedirle un desenfoque al celular en cada cuadro */
+  const sombra = document.createElement('canvas'); sombra.width = sombra.height = 300;
+  { const m = sombra.getContext('2d'), z = m.createRadialGradient(150, 150, 105, 150, 150, 150); z.addColorStop(0, 'rgb(5 3 10 / 0.75)'); z.addColorStop(1, 'rgb(5 3 10 / 0)'); m.fillStyle = z; m.fillRect(0, 0, 300, 300); }
   let fondo = null; /* se pinta una sola vez */
   const pintarFondo = () => {
     if (!esquina.naturalWidth) return;
@@ -45,8 +48,8 @@
     for (let i = k.n - 1; i >= 0; i--) {
       const im = PZ[(gira + i) % PZ.length]; if (!im.naturalWidth) continue;
       const lado = i ? (i % 2 ? 1 : -1) * 90 : 0, y = 1240 - i * paso * 0.7 + (k.n === 1 ? -60 : 0), s = i ? 1 : golpe;
-      c.save(); c.translate(W / 2 + lado, y); c.rotate((i % 2 ? -1 : 1) * t * 0.00015 + i); c.scale(s, s);
-      c.shadowColor = 'rgb(13 9 25 / 0.55)'; c.shadowBlur = 50; c.shadowOffsetY = 30; c.drawImage(im, -d / 2, -d / 2, d, d); c.restore();
+      c.save(); c.translate(W / 2 + lado, y); c.drawImage(sombra, -d * 0.6, -d * 0.6 + 34, d * 1.2, d * 1.2); c.rotate((i % 2 ? -1 : 1) * t * 0.00015 + i); c.scale(s, s);
+      c.drawImage(im, -d / 2, -d / 2, d, d); c.restore();
     }
     const [a, b] = en ? k.en : k.es, pa = cabe(a, 900, 250), pb = cabe(b, 900, 290);
     letrero(a, W / 2, 210 + pa * 0.75, pa, '#FFF1DC' === k.f[0] ? '#FF2440' : '#FFB700'); letrero(b, W / 2, 225 + pa * 0.75 + pb * 0.9, pb, '#FFB700');
