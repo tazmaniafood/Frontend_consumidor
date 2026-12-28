@@ -41,6 +41,12 @@ window.Piezas = (() => {
     c.filter = 'none'; c.globalCompositeOperation = 'source-in'; c.fillStyle = '#1c0c04'; c.fillRect(0, 0, b.width, b.height); return b;
   }
 
+  /* El canto de una hoja: las mismas piezas, oscurecidas, para dibujarlas debajo y dar grosor */
+  function canto(im) {
+    const b = document.createElement('canvas'), c = b.getContext('2d'); b.width = im.width; b.height = im.height;
+    c.drawImage(im, 0, 0); c.globalCompositeOperation = 'source-atop'; c.fillStyle = 'rgb(58 22 8 / 0.5)'; c.fillRect(0, 0, b.width, b.height); return b;
+  }
+
   /* Capa para la pizza: el topping regado en un círculo, sin amontonarse */
   const hechas = {};
   function capa(n) {
@@ -70,5 +76,5 @@ window.Piezas = (() => {
   /* los botones de vegetales cambian su dibujo por la foto de la pieza */
   document.querySelectorAll('.op[data-g="ex"][data-cat="veg"]').forEach(o => { const n = o.querySelector('b').textContent; if (CAT[n]) o.querySelector('em').replaceChildren(icono(n, 1)); });
   document.querySelectorAll('.cat').forEach(c => c.querySelector('.cat-em')?.replaceChildren(icono(c.dataset.cat === 'pro' ? 'Chorizo' : 'Tomate', 1)));
-  return { CAT, COLS, S, cargar, azar, pinta, sombra, capa, icono };
+  return { CAT, COLS, S, cargar, azar, pinta, sombra, canto, capa, icono };
 })();
