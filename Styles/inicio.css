@@ -83,11 +83,11 @@
   .recos .titulo { padding-inline: var(--lado); margin-bottom: clamp(1.1rem, 2.6svh, 2rem); }
   .cuadra { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .casa { position: relative; display: grid; grid-template-rows: auto 1fr; background: linear-gradient(var(--sup-2), var(--noche)); }
-  .casa__foto { position: relative; height: clamp(330px, 100svh - var(--barra) - 21.5rem, 33.3vw); overflow: hidden; } /* para que foto, precio y botón quepan juntos en la pantalla */
-  .casa__foto img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 92%; transition: transform 0.9s var(--ease); }
+  .casa__foto { position: relative; height: clamp(330px, 100svh - var(--barra) - 21.5rem, 33.3vw); overflow: hidden; container-type: inline-size; } /* para que foto, precio y botón quepan juntos en la pantalla */
+  .casa__foto img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; transition: transform 0.9s var(--ease); }
   /* ::before tiñe la pared de noche morada sin tocar el plato; ::after la oscurece para que se lea el nombre */
   .casa__foto::before, .casa__foto::after { content: ""; position: absolute; inset: 0; }
-  .casa__foto::before { z-index: 1; background: #3d1a78; mix-blend-mode: color; opacity: 0.88; -webkit-mask: linear-gradient(#000 24%, transparent 44%); mask: linear-gradient(#000 24%, transparent 44%); }
+  .casa__foto::before { z-index: 1; background: #3d1a78; mix-blend-mode: color; opacity: 0.88; -webkit-mask: linear-gradient(to top, transparent 80cqw, #000 93cqw); mask: linear-gradient(to top, transparent 80cqw, #000 93cqw); }
   .casa__foto::after { z-index: 1; background: linear-gradient(rgb(13 9 25 / 0.78), rgb(13 9 25 / 0.35) 26%, transparent 46%), linear-gradient(to top, color-mix(in srgb, var(--uva) 24%, var(--noche)), transparent 16%); }
   .casa:hover .casa__foto img { transform: scale(1.05); }
   .casa h3 { position: absolute; z-index: 2; left: 0; right: 0; top: 0; padding: clamp(1.2rem, 1.8vw, 2.2rem) clamp(1rem, 1.6vw, 2rem) 0; font-size: min(3.05vw, 4.4rem); line-height: 1; white-space: nowrap; }
@@ -166,7 +166,7 @@
     .recos { padding-top: 2.6rem; } .recos .titulo { padding-inline: var(--e-4); text-align: center; font-size: min(9.4vw, 3.6rem); }
     .cuadra { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .casa__foto { height: auto; aspect-ratio: 3 / 4; }
-    .casa h3 { font-size: min(6.6vw, 4.6rem); }
+    .casa h3 { font-size: min(5.9vw, 4.6rem); }
 
     /* el mostrador es una lista: plato a la izquierda, lo que trae a la derecha */
     .mostrador { padding: calc(var(--barra) + 1.2rem) var(--e-4) 2rem; gap: 1.3rem; background: linear-gradient(var(--noche), rgb(13 9 25 / 0.5) 18%, rgb(13 9 25 / 0.55) 84%, var(--noche)), var(--foto-mesa) 50% 70% / auto 150%, var(--noche); }
