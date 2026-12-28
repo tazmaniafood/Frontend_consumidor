@@ -1,7 +1,7 @@
 /* Compartido por pizza, salchipapas y mazorcada.
    1) Toppings por categoría: primero se elige Proteínas o Vegetales, luego los toppings,
       y "‹ Volver" regresa a las categorías. Cada categoría muestra cuántos van elegidos.
-   (Se quitó la ventanita de ingredientes que salía sobre cada especialidad.) */
+   2) Botón "Ingredientes" de cada especialidad. */
 (()=>{
 const $$=(s,r=document)=>[...r.querySelectorAll(s)];
 
@@ -30,6 +30,11 @@ if(tp){
   document.addEventListener('click',e=>{setTimeout(count);if(e.target.id==='addBtn')setTimeout(()=>show(null))});
   show(null);count();
 }
+
+/* ---------- 2) "Ingredientes": despliega lo que lleva la especialidad sin escogerla ---------- */
+const abrirVer=v=>{const o=v.getAttribute('aria-expanded')!=='true',op=v.closest('.op');v.setAttribute('aria-expanded',o);op.querySelector('.lleva').hidden=!o;op.classList.toggle('abierta',o);v.textContent=o?'Ocultar':'Ingredientes'};
+['click','keydown'].forEach(ev=>document.addEventListener(ev,e=>{const v=e.target.closest?.('.ver');if(!v||(ev==='keydown'&&e.key!=='Enter'&&e.key!==' '))return;e.preventDefault();e.stopPropagation();abrirVer(v)},true));
+document.addEventListener('keyup',e=>{if(e.key===' '&&e.target.closest?.('.ver'))e.preventDefault()},true);
 
 /* ---------- 3) Cualquier cambio de topping o salsa sube la página hasta el plato ----------
    Se espera un instante por si la persona sigue tocando; la caída y el chorro arrancan cuando

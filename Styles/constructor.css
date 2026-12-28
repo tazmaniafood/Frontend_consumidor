@@ -628,3 +628,26 @@
 }
 /* el chorro de salsa: un lienzo con aire por encima del plato (JS/chorro.js) */
 @layer components { #pz > canvas.chorro { position: absolute; z-index: 6; left: 0; top: -45%; width: 100%; height: 145%; pointer-events: none; } }
+
+/* ===== Títulos grandes y especialidades con botón "Ingredientes" ===== */
+@layer components {
+  .armador .step > h3 { font-size: clamp(1.75rem, 1.3rem + 1.5vw, 2.6rem); line-height: 1; margin-bottom: var(--e-5); } .armador .step > h3 > i { font-size: 0.72em; }
+  .armador .salsas__grupo { font-size: clamp(1.1rem, 1rem + 0.4vw, 1.35rem); }
+  .armador .opts-base .op:not(.cartel) { grid-template-columns: 84px minmax(0, 1fr) auto; grid-template-rows: auto auto auto; grid-template-areas: "em tx pr" "em ver ver" "lleva lleva lleva"; align-content: center; row-gap: 0.3rem; padding: 0.9rem 1rem; }
+  .armador .opts-base .op:not(.cartel) em { width: 84px; height: 84px; margin: 0; } .armador .opts-base .op:not(.cartel) .tx { align-self: end; }
+  .armador .opts-base .op:not(.cartel) .tx b { font-size: 1.25rem; line-height: 1.1; }
+  .ver { grid-area: ver; justify-self: start; align-self: start; display: inline-flex; align-items: center; gap: 0.45rem; min-height: 40px; color: var(--mango); font-weight: 800; font-size: 1rem; cursor: pointer; }
+  .ver::after { content: ""; width: 8px; height: 8px; border: solid currentColor; border-width: 0 3px 3px 0; rotate: 45deg; translate: 0 -2px; transition: rotate 0.25s var(--ease); } .ver[aria-expanded="true"]::after { rotate: 225deg; translate: 0 2px; }
+  .ver:hover { text-decoration: underline; text-underline-offset: 4px; } .ver:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 4px; }
+  .op.on .ver { color: var(--noche); }
+  .lleva { grid-area: lleva; display: flex; flex-wrap: wrap; gap: 0.35rem; padding-top: 0.5rem; } .lleva[hidden] { display: none; }
+  .lleva i { padding: 0.32rem 0.65rem; border-radius: 6px; background: var(--sup-3); color: var(--crema); font: 700 0.95rem/1.2 var(--f-texto); } .op.on .lleva i { background: rgb(13 9 25 / 0.14); color: var(--noche); }
+  .armador .opts-base .op--pronto { cursor: default; border-style: dashed; border-color: var(--linea-fuerte); } .armador .opts-base .op--pronto:hover { transform: none; border-color: var(--linea-fuerte); }
+  .op--pronto em img { filter: grayscale(1) brightness(0.55); } .op--pronto .tx b { color: var(--texto-2); } .op--pronto .nota { grid-area: ver; color: var(--texto-2); font-weight: 700; font-size: 1rem; }
+  @media (max-width: 899px) {
+    .armador .opts-base { grid-auto-columns: min(66%, 250px); }
+    .armador .opts-base .op:not(.cartel) { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto auto 1fr; grid-template-areas: "em" "tx" "pr" "ver" "lleva"; justify-items: center; align-content: start; padding: 1.1rem 0.8rem 0.7rem; }
+    .armador .opts-base .op:not(.cartel) em { width: 116px; height: 116px; margin-bottom: 0.4rem; } .armador .opts-base .op:not(.cartel) .pr { margin-top: 0.2rem; }
+    .armador .ver { justify-self: center; min-height: 44px; } .armador .lleva { justify-content: center; align-content: start; padding-bottom: 0.4rem; }
+  }
+}

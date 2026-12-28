@@ -5,7 +5,7 @@
 (()=>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],fmt=n=>'$'+n.toFixed(2);
 const G={base:[],ex:[],sa:[]};
-$$('.op').forEach(el=>{const d=el.dataset;G[d.g].push({el,n:el.querySelector('b').textContent,full:d.name||el.querySelector('b').textContent,p:+d.p||0,img:d.img||'',lleva:(d.lleva||'').split(',').filter(Boolean)})});
+$$('.op[data-g]').forEach(el=>{const d=el.dataset;G[d.g].push({el,n:el.querySelector('b').textContent,full:d.name||el.querySelector('b').textContent,p:+d.p||0,img:d.img||'',lleva:(d.lleva||'').split(',').filter(Boolean)})});
 const fresh=()=>({base:0,ex:[],sa:[],q:1});
 let s=fresh(),shown='';
 const price=()=>G.base[s.base].p+s.ex.reduce((t,i)=>t+G.ex[i].p,0)+s.sa.reduce((t,i)=>t+G.sa[i].p,0);

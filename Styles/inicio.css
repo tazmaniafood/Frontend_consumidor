@@ -1,7 +1,7 @@
 /* =====================================================================
    Pa'l Filo · Inicio: la esquina de noche
    portada (la comida servida en una calle de la Costa) → mostrador (los cuatro platos)
-   → recomendados (la cuadra) → vitrina (combos con el scroll) → conócenos.
+   → Top 5 → vitrina (combos con el scroll) → conócenos → invitación al catering.
    Regla: todo es fotografía. No se mezclan dibujos ni íconos con la comida.
    La página es una sola noche: fondo oscuro de foto, luz de bombillo y UN color,
    el mango, para lo que se toca. El movimiento vive en JS/noche.js y JS/escenas.js.
@@ -62,7 +62,7 @@
 
   /* ---------- Vitrina: los combos ----------
      A la izquierda, un tablero fijo con las tres respuestas; la escogida se prende y muestra
-     lo que trae. Atrás, la mesa de cada combo (JS/carrusel.js marca, JS/escenas.js camina). */
+     lo que trae. Atrás, la mesa de cada combo (JS/videos.js marca, JS/escenas.js camina). */
   .vitrina, .vitrina__marco { background: var(--noche); }
   .vitrina__marco { position: relative; overflow: hidden; height: max(560px, var(--alto)); }
   .vitrina__marco::after { content: ""; position: absolute; z-index: 10; inset: 0; pointer-events: none; background: linear-gradient(var(--noche), transparent 18%), linear-gradient(to right, rgb(13 9 25 / 0.94), rgb(13 9 25 / 0.74) 30%, transparent 56%); }
@@ -74,6 +74,7 @@
   .tablero__pregunta { font: 800 clamp(1.25rem, 1rem + 0.8vw, 1.75rem)/1.2 var(--f-texto); color: var(--crema); }
   .tablero__lista { display: grid; justify-items: start; }
   .combo__nombre { padding: 0.09em 0; border: 0; background: none; color: color-mix(in srgb, var(--crema) 50%, var(--noche)); font-size: min(4.4vw, 10.5svh, 6rem); line-height: 1; text-align: left; white-space: nowrap; cursor: pointer; transition: color 0.3s; }
+  .combo__nombre small { margin-left: 0.6em; font: 700 max(1rem, 0.3em)/1 var(--f-texto); text-transform: none; letter-spacing: 0; color: var(--texto-2); } .tablero__pregunta small { font-weight: 700; font-size: 0.8em; color: var(--texto-2); }
   .combo__nombre:hover { color: var(--crema); } .combo.on .combo__nombre { color: var(--mango); }
   .combo__nombre:focus-visible { outline: 3px solid var(--crema); outline-offset: 4px; border-radius: 6px; }
   .combo__detalle { display: grid; grid-template-rows: 0fr; visibility: hidden; opacity: 0; transition: grid-template-rows 0.5s var(--ease), opacity 0.3s, visibility 0.5s; }
@@ -86,31 +87,30 @@
   .con-escenas .vitrina { height: calc(var(--alto) * 2.4); }
   .con-escenas .vitrina__marco { position: sticky; top: var(--barra); height: var(--alto); contain: strict; }
 
-  /* ---------- Recomendados: la cuadra ----------
-     Un carrusel sin fin: pasa solo, se arrastra o se mueve con las flechas (JS/carrusel.js).
-     Casas pegadas, todas en la misma noche morada: lo único vivo es la comida y lo que se toca. */
-  .recos { scroll-margin-top: var(--barra); padding-top: clamp(1.4rem, 4svh, 3rem); background: var(--noche); }
-  .recos .titulo { padding-inline: var(--lado); margin-bottom: clamp(1.1rem, 2.6svh, 2rem); }
-  .carril { position: relative; --casa: clamp(340px, 29vw, 560px); }
-  .cuadra { display: grid; grid-auto-flow: column; grid-auto-columns: var(--casa); width: max-content; will-change: transform; }
-  .carril__vista { overflow: hidden; cursor: grab; touch-action: pan-y pinch-zoom; }
-  .carril__vista.arrastra { cursor: grabbing; user-select: none; } .carril__vista.arrastra a { pointer-events: none; } .cuadra img { -webkit-user-drag: none; }
-  .carril__mandos { position: absolute; z-index: 5; right: var(--lado); bottom: calc(100% + clamp(1.1rem, 2.6svh, 2rem)); display: flex; gap: 0.6rem; }
-  .carril__mandos button { width: 56px; height: 56px; display: grid; place-items: center; border: 2px solid var(--linea-fuerte); border-radius: 6px; background: none; color: var(--crema); cursor: pointer; transition: border-color 0.2s, color 0.2s; }
-  .carril__mandos button::before { content: ""; width: 13px; height: 13px; border: solid currentColor; border-width: 4px 4px 0 0; rotate: 45deg; translate: -3px 0; } .carril__mandos button:first-child::before { rotate: -135deg; translate: 3px 0; }
-  .carril__mandos button:hover { border-color: var(--mango); color: var(--mango); } .carril__mandos button:focus-visible { outline: 3px solid var(--crema); outline-offset: 3px; }
-  .casa { position: relative; display: grid; grid-template-rows: auto 1fr; background: linear-gradient(var(--sup-2), var(--noche)); }
-  .casa__foto { position: relative; height: clamp(calc(var(--casa) * 1.1), 100svh - var(--barra) - 21.5rem, calc(var(--casa) * 1.333)); overflow: hidden; container-type: inline-size; } /* para que foto, precio y botón quepan juntos en la pantalla */
-  .casa__foto img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; transition: transform 0.9s var(--ease); }
-  /* ::before tiñe la pared de noche morada sin tocar el plato; ::after la oscurece para que se lea el nombre */
-  .casa__foto::before, .casa__foto::after { content: ""; position: absolute; inset: 0; }
-  .casa__foto::before { z-index: 1; background: #3d1a78; mix-blend-mode: color; opacity: 0.88; -webkit-mask: linear-gradient(to top, transparent 80cqw, #000 93cqw); mask: linear-gradient(to top, transparent 80cqw, #000 93cqw); }
-  .casa__foto::after { z-index: 1; background: linear-gradient(rgb(13 9 25 / 0.78), rgb(13 9 25 / 0.35) 26%, transparent 46%), linear-gradient(to top, color-mix(in srgb, var(--uva) 24%, var(--noche)), transparent 16%); }
-  .casa:hover .casa__foto img { transform: scale(1.05); }
-  .casa h3 { position: absolute; z-index: 2; left: 0; right: 0; top: 0; padding: clamp(1.2rem, 1.8vw, 2.2rem) clamp(1rem, 1.6vw, 2rem) 0; font-size: calc(var(--casa) * 0.12); line-height: 1; white-space: nowrap; }
-  .casa__zocalo { display: grid; align-content: space-between; gap: 1.3rem; padding: clamp(1.1rem, 1.6vw, 1.8rem) clamp(1rem, 1.6vw, 2rem) clamp(1.6rem, 2vw, 2.4rem); }
-  .casa__zocalo p { font-weight: 800; font-size: clamp(1.05rem, 0.95rem + 0.3vw, 1.25rem); line-height: 1.35; text-wrap: pretty; }
-  .casa .tablas { justify-self: start; }
+  /* ---------- Glosa: el título se queda en costeño y debajo va la explicación en inglés ---------- */
+  .glosa { font-weight: 700; font-size: clamp(1.15rem, 0.95rem + 0.6vw, 1.6rem); line-height: 1.35; color: var(--texto-2); } .glosa b { color: var(--mango); }
+  .titulo + .glosa { margin-top: calc(-1 * clamp(0.7rem, 2.6svh, 1.8rem)); }
+
+  /* ---------- Top 5 ----------
+     El uno es un afiche mango con el plato saliéndose; del dos al cinco, una tabla de
+     posiciones que se achica: entre más arriba, más grande. */
+  .top5 { scroll-margin-top: var(--barra); padding: clamp(3rem, 8svh, 5.5rem) var(--lado); display: grid; gap: clamp(1.4rem, 4svh, 2.6rem); background: var(--noche); }
+  .top5__cab { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.4rem 1.6rem; } .top5__cab p { font-weight: 800; font-size: clamp(1.15rem, 0.95rem + 0.6vw, 1.6rem); color: var(--texto-2); }
+  .top5__lista { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); grid-template-rows: 1.22fr 1.1fr 1fr 0.9fr; gap: 0 clamp(1.4rem, 3.4vw, 4rem); }
+  .top5__lista > li:first-child { grid-row: 1 / -1; } .top5__lista > li { display: grid; }
+  .puesto { --t: 1; position: relative; display: grid; grid-template-columns: 1.3em auto minmax(0, 1fr) auto; align-items: center; column-gap: clamp(0.9rem, 1.6vw, 1.8rem); padding: 0.7rem 0; border-bottom: 2px solid var(--linea); color: var(--crema); text-decoration: none; font-size: clamp(3rem, 5vw, 5.6rem); }
+  li:nth-child(3) .puesto { --t: 0.9; } li:nth-child(4) .puesto { --t: 0.8; } li:nth-child(5) .puesto { --t: 0.72; } li:last-child .puesto { border-bottom: 0; }
+  .puesto__n { font: 400 calc(1em * var(--t))/0.9 var(--f-letrero); color: var(--mango); text-align: center; }
+  .puesto__foto { width: calc(clamp(92px, 9.4vw, 170px) * var(--t)); aspect-ratio: 1; } .puesto__foto img { display: block; width: 100%; height: 100%; object-fit: contain; transition: transform 0.6s var(--ease); }
+  .puesto__tx { display: grid; gap: 0.25rem; } .puesto__nombre { font-size: calc(clamp(1.5rem, 2.3vw, 2.6rem) * (0.4 + 0.6 * var(--t))); transition: color 0.2s; } .puesto__que { font: 700 clamp(1rem, 0.9rem + 0.25vw, 1.2rem)/1.35 var(--f-texto); color: var(--texto-2); }
+  .puesto__precio { font-size: clamp(1.4rem, 1.7vw, 2rem); white-space: nowrap; } .puesto__precio small { font-size: 0.6em; }
+  .puesto:hover .puesto__nombre { color: var(--mango); } .puesto:hover .puesto__foto img { transform: scale(1.08); }
+  .puesto:focus-visible { outline: 3px solid var(--crema); outline-offset: 4px; border-radius: 6px; }
+  .puesto--uno { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: minmax(0, 1fr) auto; align-items: end; min-height: clamp(460px, 42vw, 700px); padding: clamp(1.2rem, 2vw, 2.2rem); border: 0; border-radius: 8px; background: var(--mango-deg); color: var(--noche); overflow: hidden; }
+  .puesto--uno .puesto__n { position: absolute; left: 0.04em; top: 0.02em; font-size: clamp(17rem, 34vw, 36rem); line-height: 0.8; color: #E88A00; }
+  .puesto--uno .puesto__foto { grid-column: 1 / -1; justify-self: end; align-self: center; position: relative; width: min(82%, 56svh); min-width: 260px; filter: drop-shadow(0 26px 22px rgb(80 30 0 / 0.5)); }
+  .puesto--uno .puesto__nombre { font-size: clamp(2.4rem, 4vw, 4.8rem); } .puesto--uno .puesto__que { color: color-mix(in srgb, var(--noche) 84%, transparent); font-weight: 800; font-size: clamp(1.1rem, 1.3vw, 1.4rem); } .puesto--uno .puesto__precio { font-size: clamp(2.4rem, 3.6vw, 4.2rem); }
+  .puesto--uno:hover .puesto__nombre { color: var(--noche); }
 
   /* ---------- Mostrador: los cuatro platos servidos ----------
      Una sola tabla de madera y cuatro platos vistos desde arriba. Al señalar uno, la luz
@@ -145,15 +145,23 @@
   .tesela h3 { font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2.4rem); } .tesela p { font-weight: 700; line-height: 1.4; text-wrap: pretty; }
   .tesela::before { content: ""; position: absolute; inset: 0; z-index: -2; background: var(--f, none) var(--fp, 50% 50%) / cover; transition: transform 1.2s var(--ease); }
   .tesela::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgb(13 9 25 / 0.94), rgb(13 9 25 / 0.72) 40%, transparent 78%); }
-  .tesela:hover::before, .reel:hover video { transform: scale(1.05); }
-  .tesela--calle { --f: var(--foto-calle); grid-area: span 2 / span 2; }
-  .tesela .tesela__grande { max-width: 27ch; font-size: clamp(1.35rem, 1rem + 1.2vw, 2.1rem); line-height: 1.25; }
-  /* reels: video vertical en silencio, solo corre mientras se ve (JS/carrusel.js) */
-  .reel { grid-row: span 2; } .reel video { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
-  .reel::after { background: linear-gradient(to top, rgb(13 9 25 / 0.92), rgb(13 9 25 / 0.5) 22%, transparent 46%); }
+  .tesela:hover::before, .reel:hover video, .video:hover video { transform: scale(1.05); }
+  .tesela--lema { grid-column: span 2; background: var(--crema); color: var(--noche); align-content: center; } .tesela--lema::after { display: none; }
+  .tesela--lema .plana { font-weight: 400; font-size: clamp(2rem, 3.35vw, 4.2rem); line-height: 1.02; text-wrap: balance; } .tesela--lema .en { font-size: clamp(1.05rem, 1.25vw, 1.35rem); }
+  .tesela--calle { --f: var(--foto-calle); grid-column: span 2; grid-row: 2; grid-column-start: 1; }
+  .tesela .tesela__grande { max-width: 40ch; font-size: clamp(1.15rem, 1.45vw, 1.65rem); line-height: 1.3; }
+  /* videos verticales en silencio: la comida adelante y la gente alrededor (JS/videos.js) */
+  .video, .reel { grid-row: span 2; } :is(.video, .reel) video { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+  .t-mesa, .t-acordeon { grid-row: 1 / span 2; } .t-bocado { grid-row: 3 / span 2; grid-column: 1; } .t-pico { grid-row: 3 / span 2; grid-column: 2; } .t-salsa { grid-row: 3 / span 2; grid-column: 3; } .tesela--dice { grid-row: 3; grid-column: 4; } .tesela--ven { grid-row: 4; grid-column: 4; }
+  :is(.video, .reel)::after { background: linear-gradient(to top, rgb(13 9 25 / 0.92), rgb(13 9 25 / 0.55) 24%, transparent 46%); }
   .reel h3 a { color: inherit; text-decoration: none; } .reel h3 a::after { content: ""; position: absolute; inset: 0; } .reel:hover h3 { color: var(--mango); }
   .reel:has(a:focus-visible) { outline: 3px solid var(--crema); outline-offset: 3px; }
   .conocenos__nota { color: var(--texto-2); font-size: 0.9rem; text-align: center; }
+
+  /* ---------- Invitación al catering ---------- */
+  .fiesta { position: relative; isolation: isolate; display: grid; align-items: center; min-height: max(520px, 78svh); padding: 3rem var(--lado); overflow: hidden; }
+  .fiesta > img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 60% 70%; } .fiesta::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(var(--noche), transparent 18%, transparent 78%, var(--noche)), linear-gradient(to right, rgb(13 9 25 / 0.92), rgb(13 9 25 / 0.6) 38%, transparent 66%); }
+  .fiesta__tx { display: grid; justify-items: start; gap: 1.4rem; } .fiesta__tx p { max-width: 26ch; font-weight: 800; font-size: clamp(1.25rem, 1rem + 0.9vw, 1.9rem); line-height: 1.35; }
   .tesela--dice { background: var(--crema); color: var(--noche); align-content: center; } .tesela--dice::after, .tesela--ven::after { display: none; }
   .tesela--dice h3 { font-size: clamp(2rem, 1.2rem + 2.2vw, 3.6rem); overflow-wrap: anywhere; }
   .tesela--dice .btn-texto { justify-self: start; color: var(--noche); font-size: 1rem; } .tesela--dice .btn-texto:hover { color: var(--uva); }
@@ -185,9 +193,11 @@
     .combo__detalle p { font-size: 1.2rem; } .combo__pide { justify-content: center; padding: 0.7rem 0 0; }
     .costo { font-size: 2.3rem; } .flecha { font-size: 1.4rem; }
 
-    .recos { padding-top: 2.6rem; } .recos .titulo { padding-inline: var(--e-4); text-align: center; font-size: min(9.4vw, 3.6rem); }
-    .carril { --casa: min(80vw, 460px); } .carril__mandos { position: static; justify-content: center; padding: 1.2rem 0 0.4rem; }
-    .casa__foto { height: auto; aspect-ratio: 3 / 4; }
+    .top5 { padding-inline: var(--e-4); } .top5__lista { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; } .top5__lista > li:first-child { grid-row: auto; margin-bottom: 0.8rem; }
+    .puesto { grid-template-columns: 0.8em auto minmax(0, 1fr) auto; column-gap: 0.8rem; font-size: 3.1rem; } .puesto__foto { width: calc(88px * var(--t)); } .puesto__nombre { font-size: 1.4rem; } .puesto__que { font-size: 0.98rem; } .puesto__precio { font-size: 1.25rem; } .puesto__precio small { display: block; }
+    .puesto--uno { min-height: 0; grid-template-columns: minmax(0, 1fr) auto; } .puesto--uno .puesto__foto { width: 86%; } .puesto--uno .puesto__nombre { font-size: min(9.5vw, 4rem); } .puesto--uno .puesto__precio { font-size: 2.4rem; } .puesto--uno .puesto__n { font-size: 78vw; }
+    .combo__nombre small { display: none; }
+    .fiesta { align-items: end; min-height: 86svh; padding: 3rem var(--e-4) 3.4rem; } .fiesta::after { background: linear-gradient(var(--noche), transparent 16%, transparent 34%, rgb(13 9 25 / 0.94) 78%, var(--noche)); }
 
     /* el mostrador es una lista: plato a la izquierda, lo que trae a la derecha */
     .mostrador { padding: calc(var(--barra) + 1.2rem) var(--e-4) 2rem; gap: 1.3rem; background: linear-gradient(var(--noche), rgb(13 9 25 / 0.5) 18%, rgb(13 9 25 / 0.55) 84%, var(--noche)), var(--foto-mesa) 50% 70% / auto 150%, var(--noche); }
@@ -199,9 +209,9 @@
 
     .conocenos { width: calc(100% - 2rem); } .conocenos .titulo { text-align: center; }
     .mosaico { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(max(200px, 44vw), auto); }
-    .reel h3 { font-size: min(5.6vw, 2.2rem); } .reel:not(.reel--cepa) p { display: none; }
-    .reel--cepa, .tesela--ven, .tesela--dice { grid-column: span 2; }
-    .tesela { padding: 1.1rem; } .tesela p { font-size: 1rem; } .tesela .tesela__grande { font-size: clamp(1.25rem, 5.3vw, 2rem); } .tesela--calle { --fp: 40% 50%; }
+    .tesela--lema, .tesela--calle, .tesela--dice, .tesela--ven { grid-column: 1 / -1; } .mosaico > * { grid-row: auto; } .video, .reel { grid-column: auto; grid-row: span 2; }
+    .t-bocado { grid-column: 1 / -1; grid-row: span 3; } :is(.video, .reel) h3 { font-size: min(5.2vw, 2.2rem); } .t-bocado h3 { font-size: min(8vw, 3rem); } .tesela--lema .plana { font-size: min(8.4vw, 3.6rem); }
+    .tesela { padding: 1.1rem; } .tesela p { font-size: 1rem; } .tesela .tesela__grande { font-size: clamp(1.15rem, 4.9vw, 1.9rem); } .tesela--calle { --fp: 40% 50%; }
     .en-vitrina .barra-pulgar.on, .en-mesa .barra-pulgar.on, .en-menu .barra-pulgar.on { translate: 0 110%; visibility: hidden; }
   }
   @media (max-width: 720px) { .inicio { --barra: 104px; } }

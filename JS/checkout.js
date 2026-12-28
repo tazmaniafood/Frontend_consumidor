@@ -127,7 +127,7 @@ window.Checkout = (() => {
   });
 
   let puesto = false;
-  return { open(c) {
+  return { WA, bonito, digitos, open(c) {
     cart = c; if (!cart.length) return;
     if (!puesto) { puesto = true; DATOS.forEach(k => { if (mem[k]) f[k].value = mem[k]; }); if (mem.cel) f.cel.value = bonito(mem.cel); ['entrega', 'pago'].forEach(k => { if (mem[k]) f[k].value = mem[k]; }); }
     abierto = false; vista(false);

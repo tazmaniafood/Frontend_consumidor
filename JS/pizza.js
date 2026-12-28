@@ -15,7 +15,7 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],fmt
 
 /* Lee las opciones del HTML: G.size, G.base, G.edge, G.ex */
 const G={};
-$$('.op').forEach(el=>{
+$$('.op[data-g]').forEach(el=>{
   const d=el.dataset;
   (G[d.g]=G[d.g]||[]).push({el,n:el.querySelector('b').textContent,e:(im=>im?'img:'+im.getAttribute('src'):el.querySelector('em .pieza')?'pz:'+el.querySelector('b').textContent:el.querySelector('em').textContent)(el.querySelector('em img')),pr:el.querySelector('.pr'),
     p:+d.p||0,pz:d.pz?d.pz.split(',').map(Number):null,img:d.img||'',tp:(d.tp||'').split(' ').filter(Boolean),custom:d.custom==='1',layer:d.layer||'',escala:d.escala||'',ok:false});

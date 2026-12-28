@@ -479,3 +479,16 @@ html { overscroll-behavior-y: contain; }
 @media (max-width: 720px) { .carpa { --hueco: 10px; --cap: 44px; } .carpa .cartelito .cartelito__caja, .carpa .cartelito .cartelito__caja:is(:hover, :focus-visible, [aria-expanded="true"]) { padding: 0 0.8rem 0 0.9rem; } .carpa .cartelito + .carrito-btn { padding-inline: 0.7rem; } }
 /* hoy, si hoy no se abre: solo el aro, para que no parezca abierto */
 .horario__dia.hoy:not(.abre) { background: none; color: var(--mango); border-color: var(--mango); }
+
+/* ---------- Botón de idioma: ES | EN, siempre a la vista ---------- */
+.idioma { display: flex; flex: none; align-self: center; height: var(--cap); margin-left: auto; padding: 4px; border: var(--cap-borde); border-radius: var(--cap-r); background: rgb(13 9 25 / 0.78); }
+.idioma button { min-width: 44px; padding: 0 0.5rem; border: 0; border-radius: 9px; background: none; color: var(--texto-2); font: 400 1rem/1 var(--f-letrero); letter-spacing: 0.03em; cursor: pointer; }
+.idioma button:hover { color: var(--crema); } .idioma button[aria-pressed="true"] { background: var(--crema); color: var(--noche); } .idioma button:focus-visible { outline: 2px solid var(--mango); outline-offset: 2px; }
+.carpa .idioma + .cartelito { margin-left: 0; }
+@media (max-width: 1240px) and (min-width: 721px) { .cartelito__largo { display: none; } .cartelito__corto { display: inline; } .menu a { font-size: 1rem; padding-inline: 0.4rem; } }
+@media (max-width: 720px) {
+  .idioma { padding: 3px; } .idioma button { min-width: 36px; padding: 0 0.35rem; font-size: 0.95rem; }
+  .carpa .idioma + .cartelito { margin-inline: 0; }
+  .menu a { padding-inline: 5px; font-size: clamp(0.76rem, 3.75vw, 1.02rem); } .menu a::after { left: 5px; right: 5px; }
+}
+@media (max-width: 460px) { .carrito-btn__tot { display: none; } }

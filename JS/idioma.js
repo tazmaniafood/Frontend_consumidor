@@ -1,0 +1,56 @@
+/* Español / inglés.
+   - El botón ES | EN de la carpa guarda la elección ('palfilo-idioma') y recarga la página.
+     Sin elección, manda el idioma del navegador (ver el script del <head>).
+   - Los textos fijos van en pareja en el HTML: <span class="es"> y <span class="en">.
+   - Lo que arman los otros scripts (toppings, resumen, carrito) se traduce aquí, solo a la
+     vista: los datos siguen en español, así el pedido llega a la cocina en español.
+   REGLA DE MARCA: los nombres costeños (salchicosteña, mazorcada, La Rebosá, filo, bocadillo…)
+   no se traducen nunca; si hace falta, llevan la explicación al lado. */
+(() => {
+  const en = document.documentElement.lang === 'en';
+  document.querySelectorAll('[data-idioma]').forEach(b => {
+    b.setAttribute('aria-pressed', b.dataset.idioma === (en ? 'en' : 'es'));
+    b.addEventListener('click', () => {
+      if (b.getAttribute('aria-pressed') === 'true') return;
+      try { localStorage.setItem('palfilo-idioma', b.dataset.idioma); } catch (e) {}
+      const u = new URL(location.href); u.searchParams.delete('lang');
+      try { if (!localStorage.getItem('palfilo-idioma')) throw 0; } catch (e) { u.searchParams.set('lang', b.dataset.idioma); }
+      if (u.href === location.href) location.reload(); else location.replace(u.href);
+    });
+  });
+  if (!en) return;
+
+  const D = {
+    /* armadores */
+    'Especialidad': 'Pick your especialidad', 'Toppings extra': 'Extra toppings', 'A la mano': 'Pick your toppings', 'Proteínas': 'Proteins', 'Vegetales': 'Veggies & fruit', 'Carnes, mariscos y queso': 'Meats, shrimp and queso', 'Verduras y frutas': 'Vegetables and fruit',
+    '‹ Volver': '‹ Back', 'Ingredientes': 'What’s in it', 'Ocultar': 'Hide', 'Muy pronto': 'Muy pronto (coming soon)', 'Agregar al carrito': 'Add to order', 'Agregar': 'Add', 'Limpiar todo': 'Clear all', 'Sin extras': 'No extras', '¡Nueva!': 'New!', 'Entera': 'Whole', '1 sabor': '1 flavor', 'Mitad y mitad': 'Half and half', '2 sabores': '2 flavors', 'Familiar': 'Family', 'Borde': 'Crust', 'Normal': 'Classic', 'Bocadillo': 'Bocadillo (guava)', 'Queso': 'Queso',
+    'Pizza personalizada': 'Your own pizza', 'A tu gusto': 'A tu gusto (your way)', 'Tu pizza lleva:': 'On your pizza:', 'Solo masa y queso': 'Just dough and queso', 'Solo masa y queso. Toca los ingredientes para ponérselos.': 'Just dough and queso. Tap the toppings to add them.', '¿Cuál?': 'Which?', 'Se agregan a tu pedido': 'Added to your order', 'Todos los ingredientes, listos para tu pizza': 'Every topping, ready for your pizza', 'Ingredientes para esta parte': 'Toppings for this part', 'Solo para esta parte': 'For this part only',
+    'Empieza con una pizza en blanco (masa y queso) y ponle todos los ingredientes que quieras.': 'Start with a blank pizza (dough and queso) and pile on whatever you like.',
+    /* ingredientes */
+    'Papas': 'Fries', 'Salchicha': 'Salchicha (sausage)', 'Pollo': 'Chicken', 'Carne': 'Beef', 'Carne de res': 'Beef', 'Carne y pollo picado': 'Chopped beef and chicken', 'Maíz': 'Corn', 'Lechuga': 'Lettuce', 'Salsa aparte': 'Sauce on the side', 'Camarones': 'Shrimp', 'Tocineta': 'Bacon', 'Tocino': 'Bacon', 'Piña': 'Pineapple', 'Queso rayado': 'Shredded queso', 'Queso extra': 'Extra queso', 'Jamón': 'Ham', 'Jamón (opcional cerezas)': 'Ham (cherries optional)', 'Cereza': 'Cherries', 'Durazno': 'Peach', 'Salsa de la casa': 'House salsa', 'Pollo desmechado': 'Shredded chicken', 'Carne desmechada': 'Shredded beef', 'Carne molida': 'Ground beef', 'Champiñones': 'Mushrooms', 'Cebolla': 'Onion', 'Pimentón': 'Bell pepper', 'Pimiento': 'Bell pepper', 'Pimentón rojo y verde': 'Red and green pepper', 'Tomate': 'Tomato', 'Papa ripio': 'Papa ripio (crispy potato sticks)',
+    'Salsa rosada': 'Salsa rosada (pink)', 'Salsa verde': 'Salsa verde (green)', 'Salsa de tocino': 'Salsa de tocino (bacon)', 'Salsa de tomate': 'Ketchup', 'Salsa BBQ': 'BBQ sauce', 'Salsa de chile': 'Chile salsa',
+    /* bebidas */
+    'Refresco de lima-limón': 'Lemon-lime soda', 'Refresco de cola': 'Cola', 'Refresco de cola original': 'The original cola', 'Botella': 'Bottle', 'Bebida': 'Drink', 'Bien frías, para acompañar tu pizza, tu salchicosteña o tu mazorcada.': 'Bebidas: ice-cold drinks for your pizza, your salchicosteña or your mazorcada.',
+  };
+  const min = {}; Object.keys(D).forEach(k => { min[k.toLowerCase()] = D[k]; });
+  const lista = s => s.split(', ').map(x => { const m = x.match(/^(.*?)( x\d+| ✕)?$/); return (D[m[1]] || min[m[1].toLowerCase()] || m[1]) + (m[2] || ''); }).join(', ');
+  const parte = (a, n) => (/mitad/i.test(a) ? 'Half ' : 'Quarter ') + n;
+  const REGLAS = [
+    [/^Agregar · (.+)$/, m => 'Add · ' + m[1]], [/^(Extra|Salsas|Con|Ingredientes): (.+)$/, m => ({ Extra: 'Extra: ', Salsas: 'Salsas: ', Con: 'With: ', Ingredientes: 'Toppings: ' })[m[1]] + lista(m[2])], [/^Borde de (.+)$/i, m => lista(m[1]) + ' crust'], [/^Elige el sabor de la parte (\d)$/, m => 'Pick the flavor for part ' + m[1]],
+    [/^(Mitad|Cuarto) (\d) lleva:$/, m => 'On ' + parte(m[1], m[2]).toLowerCase() + ':'], [/^(Mitad|Cuarto) (\d) a tu gusto$/, m => parte(m[1], m[2]) + ', your way'], [/^(mitad|cuarto) (\d)$/i, m => parte(m[1], m[2])], [/^Sabor de(?:l| la) (mitad|cuarto) (\d)$/, m => 'Flavor for ' + parte(m[1], m[2]).toLowerCase()], [/^Especialidad (\d)$/, m => 'No. ' + m[1]],
+    [/^(\d+) (.+) en lata$/, m => m[1] + ' cans of ' + m[2]], [/^(.+) en lata$/, m => 'Can of ' + m[1]], [/^(.+) Personal \(lata\)$/, m => m[1] + ' (can)'], [/^(Pizza .+) Familiar$/, m => m[1] + ' (family)'], [/^(.+) va en tu pedido$/, m => m[1] + ' is in your order'], [/^(.+) ✕$/, m => lista(m[1]) + ' ✕'],
+  ];
+  function tr(t) {
+    if (D[t]) return D[t];
+    if (t.includes(' · ') && !t.startsWith('Agregar')) return t.split(' · ').map(tr).join(' · ');
+    for (const [r, f] of REGLAS) { const m = t.match(r); if (m) return f(m); }
+    return t.includes(', ') ? lista(t) : t;
+  }
+  const fuera = 'script, style, .es, .en, [lang="es"], input, textarea';
+  function nodo(n) {
+    if (n.nodeType === 3) { const v = n.nodeValue, t = v.trim(); if (!t || n.parentElement?.closest(fuera)) return; const x = tr(t); if (x !== t) n.nodeValue = v.replace(t, () => x); return; }
+    if (n.nodeType !== 1 || n.matches(fuera)) return; n.childNodes.forEach(nodo);
+  }
+  const zonas = document.querySelectorAll('main.armador, main.bebidas, #items, #toast');
+  zonas.forEach(z => { nodo(z); new MutationObserver(ms => ms.forEach(m => m.type === 'characterData' ? nodo(m.target) : m.addedNodes.forEach(nodo))).observe(z, { childList: true, subtree: true, characterData: true }); });
+})();

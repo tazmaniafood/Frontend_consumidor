@@ -128,8 +128,8 @@
   /* mientras se ven los afiches, cada uno trae su botón: la barra del pulgar se esconde */
   ScrollTrigger.create({ trigger: vit, start: 'top 60%', end: 'bottom 70%', toggleClass: { targets: html, className: 'en-vitrina' } });
 
-  /* ---------- 3. Mostrador y la cuadra ---------- */
-  [['.mostrador', 'en-menu'], ['.recos', 'en-mesa']].forEach(([q, c]) => ScrollTrigger.create({ trigger: q, start: 'top 60%', end: 'bottom 60%', toggleClass: { targets: html, className: c } }));
+  /* ---------- 3. Mostrador y Top 5 ---------- */
+  [['.mostrador', 'en-menu'], ['.top5', 'en-mesa']].forEach(([q, c]) => ScrollTrigger.create({ trigger: q, start: 'top 60%', end: 'bottom 60%', toggleClass: { targets: html, className: c } }));
 
   /* los platos se sirven uno tras otro: suben, se asientan y detrás llega su nombre. Espera a
      que las fotos estén decodificadas, para que ninguna aparezca a mitad de camino. */
@@ -143,8 +143,8 @@
     gsap.to(txP, { y: 0, opacity: 1, duration: 0.9, ease: 'expo.out', stagger: 0.12, delay: 0.28, clearProps: 'transform,opacity' });
   }) });
 
-  /* el carrusel entra completo desde la derecha */
-  gsap.from('.carril__vista', { x: 140, opacity: 0, duration: 1.1, ease: 'expo.out', clearProps: 'transform,opacity', scrollTrigger: { trigger: '.carril', start: 'top 82%', once: true } });
+  /* Top 5: el número uno se planta y los demás entran en fila */
+  gsap.from('.puesto', { y: 70, opacity: 0, duration: 1.05, ease: 'expo.out', stagger: 0.09, clearProps: 'transform,opacity', scrollTrigger: { trigger: '.top5__lista', start: 'top 80%', once: true } });
 
   addEventListener('load', () => ScrollTrigger.refresh());
   document.fonts?.ready.then(() => ScrollTrigger.refresh());
