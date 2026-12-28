@@ -46,8 +46,8 @@
     /* Formas */
     --r-1: 8px; --r-2: 12px; --r-3: 16px; --r-4: 22px; --r-pill: 999px;
     --borde: 2px solid var(--noche);
-    --sombra: 4px 5px 0 var(--uva);
-    --sombra-chica: 3px 3px 0 var(--uva);
+    --sombra: 0 0 0 0 transparent; /* los botones son planos; antes llevaban un bloque uva detrás */
+    --sombra-chica: 0 0 0 0 transparent;
     --ancho: 1280px;
     --carpa-alto: 76px;
     --ease: cubic-bezier(0.2, 0.7, 0.2, 1);

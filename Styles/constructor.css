@@ -125,7 +125,7 @@
   .seg .op b { font-weight: 900; font-size: 0.9rem; }
   .seg .op .pr { font-weight: 800; font-size: 0.9rem; color: var(--texto-3); }
   .seg .op .pr:empty { display: none; }
-  .seg .op.on { background: var(--mango); color: var(--noche); box-shadow: 2px 3px 0 var(--uva); }
+  .seg .op.on { background: var(--mango); color: var(--noche); box-shadow: none; }
   .seg .op.on .pr { color: color-mix(in srgb, var(--noche) 75%, transparent); }
   .opts-size .op { grid-template-columns: auto auto; grid-template-areas: "em tx"; align-items: center; justify-content: center; gap: 0 0.45rem; }
   .opts-size .op em { display: block; grid-area: em; border-radius: 50%; background: url("../IMG/Pizzas/base-queso.webp") center / cover; border: 2px solid var(--noche); box-shadow: 0 0 0 1.5px var(--linea-fuerte); }
@@ -209,7 +209,7 @@
   .cat:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--uva); }
   .cat-pro { --n: var(--tomate); color: var(--crema); }
   .cat-veg { --n: var(--lima); }
-  .cat-em { flex: none; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--crema); border: var(--borde); font-size: 28px; line-height: 1; box-shadow: 2px 3px 0 var(--uva); transition: rotate 0.3s var(--rebote); }
+  .cat-em { flex: none; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--crema); border: var(--borde); font-size: 28px; line-height: 1; box-shadow: none; transition: rotate 0.3s var(--rebote); }
   .cat:hover .cat-em { rotate: -12deg; }
   .cat-tx { flex: 1; min-width: 0; display: grid; gap: 2px; }
   .cat-tx b { font: 400 var(--t-3)/1 var(--f-letrero); text-transform: uppercase; letter-spacing: 0.02em; }
@@ -239,7 +239,7 @@
   .tp.all .opts-ex { grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: var(--e-2); }
   .tp.all .opts-ex .op { background: var(--crema); color: var(--noche); border: var(--borde); box-shadow: 2px 3px 0 var(--noche); padding: var(--e-2) var(--e-1) var(--e-2); }
   .tp.all .opts-ex .op:hover { transform: translateY(-3px) rotate(-1.5deg); }
-  .tp.all .opts-ex .op.on { background: var(--mango); box-shadow: 2px 3px 0 var(--uva); }
+  .tp.all .opts-ex .op.on { background: var(--mango); box-shadow: none; }
   .tp.all .opts-ex .op em { width: 50px; height: 50px; background: color-mix(in srgb, var(--crema) 80%, var(--noche)); border: 2px solid var(--noche); }
   .tp.all .opts-ex .tx b { font-size: 0.9rem; }
   .tp.all .prud .pr { background: var(--noche); color: var(--crema); }
@@ -550,8 +550,6 @@
   .armador--iso .opts-base .op em { width: 76px; height: 76px; border-radius: var(--r-2); } .armador--iso .opts-base .op { grid-template-columns: 76px 1fr; }
   .armador--iso .opts-base .op em img { transform: scale(1.25); }
 
-  .armador--iso .vista { padding: 0 0 var(--e-4); gap: var(--e-3); overflow: hidden; background: var(--noche); border-radius: var(--r-3); }
-  .armador--iso .vista h1 { position: absolute; z-index: 3; top: var(--e-4); left: var(--e-4); right: var(--e-4); font-size: clamp(1.9rem, 2.7vw, 2.8rem); pointer-events: none; }
   .escena.stage { width: 100%; max-width: none; aspect-ratio: 1; overflow: hidden; perspective: 1400px; }
   .escena::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; display: none; }
   /* sin mesa ni fondo: una luz cálida detrás y la sombra del envase */
@@ -559,18 +557,6 @@
   .isla::before { content: ""; position: absolute; left: 10%; right: 4%; top: 56%; height: 42%; background: radial-gradient(closest-side, rgb(0 0 0 / 0.85), transparent); }
   .isla { position: absolute; inset: -2%; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform 0.25s ease-out; }
   .isla img, .isla canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .armador--iso .vista__resumen { padding-inline: var(--e-4); min-height: 1.4em; }
-  @media (min-width: 900px) { .armador--iso .armador__grid { grid-template-columns: minmax(400px, 1fr) minmax(0, 1.1fr); } }
-  /* celular: el plato se queda arriba para ver caer lo que vas poniendo */
-  @media (max-width: 899px) {
-    .armador--iso .vista { position: sticky; top: var(--carpa-alto); z-index: 20; padding-bottom: 0; box-shadow: 0 14px 22px rgb(5 3 10 / 0.6); }
-    .escena.stage { aspect-ratio: auto; height: min(40svh, 78vw); }
-    .isla { inset: auto; left: 50%; top: 56%; width: max(100%, 46svh); aspect-ratio: 1; translate: -50% -50%; }
-    .armador--iso .vista h1 { top: 0.6rem; font-size: 1.55rem; }
-    .armador--iso .vista__resumen { display: none; }
-    .armador--iso .vista__total { position: absolute; z-index: 3; right: 0.7rem; bottom: 0.7rem; } .armador--iso .total { font-size: 1.4rem; padding: 0.4rem 0.7rem 0.32rem; }
-  }
-  @media (max-width: 720px) { .armador--iso .vista { top: 110px; } }
 }
 
 /* ===== v121 · Armador ordenado (pizza, salchicosteña y mazorcada) =====
@@ -601,27 +587,38 @@
   .armador .opts.opts-ex .ud { width: 40px; height: 40px; font-size: 1.3rem; background: var(--sup-2); color: var(--crema); }
   .armador .opts.opts-ex .ud:last-child, .armador .opts.opts-ex .op.on .ud { background: var(--mango); color: var(--noche); }
   .armador .opts.opts-ex .udn { flex: none; min-width: 1.9rem; text-align: center; font-size: 1.1rem; }
-  .armador :is(.step, .catpanel) .desliza { display: none; }
 
   /* --- barra de agregar: sólida, para que no se lea lo que pasa por detrás --- */
   @media (min-width: 900px) { .armador .add { bottom: 0; padding: var(--e-5) 0 var(--e-4); border: 0; border-radius: 0; background: linear-gradient(transparent, var(--noche) 26%); } }
 
-  /* --- salchicosteña y mazorcada: título, plato entero y total, cada uno en su sitio --- */
-  .armador--iso .vista h1 { position: static; padding: var(--e-4) var(--e-4) 0; text-align: center; }
-  .escena.stage { --h: min(54svh, 34vw); height: var(--h); aspect-ratio: auto; background: radial-gradient(38% 60% at 50% 54%, rgb(255 170 80 / 0.16), transparent); }
-  /* la foto trae aire arriba y abajo: --s hace que la comida llene el alto sin salirse */
-  .isla { --s: min(calc(var(--h) * 1.14), 92%); inset: auto; left: 50%; top: 47.5%; width: var(--s); aspect-ratio: 1; translate: -50% -50%; }
-  .armador--iso .opts-base { grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); }
-  .armador--iso .opts-base .op em img { transform: scale(1.1); }
+  /* --- salchicosteña y mazorcada: el mismo panel de la pizza, con el plato entero adentro --- */
+  .escena.stage { width: 100%; max-width: none; height: auto; aspect-ratio: 1 / 0.86; overflow: visible; background: radial-gradient(50% 50% at 50% 52%, rgb(255 170 80 / 0.14), transparent); }
+  .isla { inset: auto; left: 50%; top: 47.5%; width: 104%; aspect-ratio: 1; translate: -50% -50%; }
+  .armador--iso .vista h1 { margin-bottom: calc(-1 * var(--e-2)); }
+  .armador--iso .opts-base .op em { border-radius: var(--r-2); } .armador--iso .opts-base .op em img { transform: scale(1.1); }
+  .armador--iso .opts-base:has(> .op:only-child) { grid-template-columns: minmax(0, 1fr); }
+
+  /* --- pizza a tu gusto: sin cuadros punteados ni letreros torcidos --- */
+  .armador .custombar { background: none; border: 0; padding: 0; box-shadow: none; color: var(--crema); }
+  .armador :is(.custombar, .cathead) .btn { background: none; color: var(--crema); border: 1.5px solid var(--linea-fuerte); white-space: nowrap; flex: none; }
+  .armador :is(.custombar, .cathead) .btn:hover { border-color: var(--mango); color: var(--mango); }
+  .armador .step.taller { background: var(--sup-1); border: 1.5px solid var(--linea); }
+  .armador .tp.all .picked { border: 1.5px solid var(--linea); background: var(--noche); }
+  .armador .tp.all .catpanel { margin-top: var(--e-5); padding: 0; background: none; border: 0; }
+  .armador .tp.all .cathead { position: static; margin-bottom: var(--e-3); }
+  .armador .tp.all .cathead b { padding: 0; background: none; border: 0; color: var(--crema); font-size: var(--t-2); rotate: none; }
+
+  /* --- flecha de las categorías --- */
+  .armador .cat .go { font-size: 0; } .armador .cat .go::before { content: ""; width: 9px; height: 9px; margin-right: 4px; border: solid var(--mango); border-width: 3px 3px 0 0; rotate: 45deg; }
 
   @media (max-width: 899px) {
     .armador { padding-top: var(--e-4); }
-    .armador--iso .vista { gap: 0; }
-    .armador--iso .vista h1 { padding: 0.7rem 0 0; font-size: 1.6rem; line-height: 1; }
-    .escena.stage { --h: min(29svh, 64vw); height: var(--h); }
-    .isla { --s: min(calc(var(--h) * 1.2), 100%); }
-    .armador--iso .vista__total { display: none; } /* el total ya va en el botón de agregar */
-    /* especialidades: filas a lo ancho, con el texto completo */
+    /* más aire útil: los nombres largos caben completos junto a los botones */
+    .armador .step { padding: var(--e-4) 0.75rem; } .armador .step > h3 { padding-left: 0.15rem; }
+    .armador .opts.opts-ex .op { grid-template-columns: 44px minmax(0, 1fr) auto; column-gap: 0.6rem; padding: 0.6rem 0.55rem; }
+    .armador .opts.opts-ex .op em { width: 44px; height: 44px; } .armador .opts.opts-ex .udn { min-width: 1.6rem; }
+    /* especialidades de salchicosteña y mazorcada: filas a lo ancho, con el texto completo */
+    .armador--iso .vista { padding: var(--e-4) var(--e-3); gap: var(--e-3); }
     .armador--iso .opts-base { display: grid; grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: minmax(0, 1fr); gap: 0.7rem; margin: 0; padding: 0; overflow: visible; -webkit-mask-image: none; mask-image: none; }
     .armador--iso .opts-base > .op { grid-template-columns: 84px minmax(0, 1fr); grid-template-rows: auto auto; grid-template-areas: "em tx" "em pr"; justify-items: start; align-items: center; text-align: left; gap: 0.45rem 0.9rem; height: auto; padding: 0.8rem; border-radius: var(--r-3); }
     .armador--iso .opts-base .op em { width: 84px; height: 84px; margin: 0; }
@@ -630,4 +627,4 @@
     .armador--iso .opts-base .op.on::after { top: -7px; right: -5px; }
   }
 }
-@layer components { .armador .pista-desliza { display: none; } @media (max-width: 899px) { .armador:not(.armador--iso) .opts-base + .pista-desliza { display: block; } } @media (max-width: 720px) { .armador--iso .vista { top: 105px; } } }
+@layer components { .armador--iso .pista-desliza { display: none !important; } }

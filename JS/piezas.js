@@ -79,8 +79,8 @@ window.Piezas = (() => {
     i.style.cssText = `background-image:url("${HOJAS[p.h].src}");background-size:${COLS * 100}% ${HOJAS[p.h].filas * 100}%;background-position:${k / (COLS - 1) * 100}% ${p.f / (HOJAS[p.h].filas - 1) * 100}%`;
     return i;
   }
-  /* los botones de vegetales cambian su dibujo por la foto de la pieza */
-  document.querySelectorAll('.op[data-g="ex"][data-cat="veg"]').forEach(o => { const n = o.querySelector('b').textContent; if (CAT[n]) o.querySelector('em').replaceChildren(icono(n, 1)); });
+  /* los botones de toppings cambian su dibujo por la foto de la pieza */
+  document.querySelectorAll('.op[data-g="ex"]').forEach(o => { const n = o.querySelector('b').textContent; if (CAT[n]) o.querySelector('em').replaceChildren(icono(n, 1)); });
   document.querySelectorAll('.cat').forEach(c => c.querySelector('.cat-em')?.replaceChildren(icono(c.dataset.cat === 'pro' ? 'Chorizo' : 'Tomate', 1)));
   return { CAT, COLS, S, cargar, azar, pinta, sombra, canto, capa, icono };
 })();
