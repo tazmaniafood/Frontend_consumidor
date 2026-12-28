@@ -78,17 +78,19 @@
   .con-escenas .afiche { position: absolute; inset: 0; height: auto; }
 
   /* ---------- Recomendados: la cuadra ----------
-     Cuatro casas pegadas, cada una con su pared y su zócalo pintado (--zoc). */
+     Cuatro casas pegadas, todas en la misma noche morada: lo único vivo es la comida y lo que se toca. */
   .recos { scroll-margin-top: var(--barra); padding-top: clamp(1.4rem, 4svh, 3rem); background: var(--noche); }
   .recos .titulo { padding-inline: var(--lado); margin-bottom: clamp(1.1rem, 2.6svh, 2rem); }
   .cuadra { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .casa { position: relative; display: grid; grid-template-rows: auto 1fr; background: var(--zoc); }
-  .casa--rebosa { --zoc: #6B1036; } .casa--4k { --zoc: #40206F; } .casa--mazorca { --zoc: #0B4B52; } .casa--clasica { --zoc: #7A3212; }
+  .casa { position: relative; display: grid; grid-template-rows: auto 1fr; background: linear-gradient(var(--sup-2), var(--noche)); }
   .casa__foto { position: relative; height: clamp(330px, 100svh - var(--barra) - 21.5rem, 33.3vw); overflow: hidden; } /* para que foto, precio y botón quepan juntos en la pantalla */
   .casa__foto img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 92%; transition: transform 0.9s var(--ease); }
-  .casa__foto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(13 9 25 / 0.55), transparent 36%); }
+  /* ::before tiñe la pared de noche morada sin tocar el plato; ::after la oscurece para que se lea el nombre */
+  .casa__foto::before, .casa__foto::after { content: ""; position: absolute; inset: 0; }
+  .casa__foto::before { z-index: 1; background: #3d1a78; mix-blend-mode: color; opacity: 0.88; -webkit-mask: linear-gradient(#000 24%, transparent 44%); mask: linear-gradient(#000 24%, transparent 44%); }
+  .casa__foto::after { z-index: 1; background: linear-gradient(rgb(13 9 25 / 0.78), rgb(13 9 25 / 0.35) 26%, transparent 46%), linear-gradient(to top, color-mix(in srgb, var(--uva) 24%, var(--noche)), transparent 16%); }
   .casa:hover .casa__foto img { transform: scale(1.05); }
-  .casa h3 { position: absolute; left: 0; right: 0; top: 0; padding: clamp(1.2rem, 1.8vw, 2.2rem) clamp(1rem, 1.6vw, 2rem) 0; font-size: min(3.05vw, 4.4rem); line-height: 1; white-space: nowrap; }
+  .casa h3 { position: absolute; z-index: 2; left: 0; right: 0; top: 0; padding: clamp(1.2rem, 1.8vw, 2.2rem) clamp(1rem, 1.6vw, 2rem) 0; font-size: min(3.05vw, 4.4rem); line-height: 1; white-space: nowrap; }
   .casa__zocalo { display: grid; align-content: space-between; gap: 1.3rem; padding: clamp(1.1rem, 1.6vw, 1.8rem) clamp(1rem, 1.6vw, 2rem) clamp(1.6rem, 2vw, 2.4rem); }
   .casa__zocalo p { font-weight: 800; font-size: clamp(1.05rem, 0.95rem + 0.3vw, 1.25rem); line-height: 1.35; text-wrap: pretty; }
   .casa .tablas { justify-self: start; }
