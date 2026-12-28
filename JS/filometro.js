@@ -17,12 +17,14 @@
   const carga = src => { const i = new Image(); i.src = src; return i; };
   const PZ = ['hawaiana', 'ay-dios-mio', 'la-4k', 'californiana', 'tropical', 'camarones'].map(n => carga('IMG/Pizzas/' + n + '.webp?v=82'));
   const logo = carga('IMG/Marca/logo-principal.png');
+  /* la misma esquina de la portada es el fondo del afiche; si no carga, queda el color */
+  const esquina = new Image(); esquina.crossOrigin = 'anonymous'; esquina.src = 'https://d2ol7oe51mr4n9.cloudfront.net/user_3O5JYrC8dETzxDj2P7PF1ITkvZV/983da843-8231-4c74-b588-4576bf36b782.webp';
   let nivel = 3, gira = 0, golpe = 1, visible = false, ultima = 0;
 
   function letrero(t, x, y, px, color) {
     c.font = `400 ${px}px "Lilita One"`; c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.lineJoin = 'round';
     t = t.toUpperCase();
-    for (let i = 12; i > 0; i--) { c.fillStyle = '#2A0560'; c.strokeStyle = '#2A0560'; c.lineWidth = px * 0.075; const d = px * 0.011 * i; c.strokeText(t, x + d, y + d); c.fillText(t, x + d, y + d); }
+    for (let i = 12; i > 0; i--) { c.fillStyle = '#0D0919'; c.strokeStyle = '#0D0919'; c.lineWidth = px * 0.075; const d = px * 0.011 * i; c.strokeText(t, x + d, y + d); c.fillText(t, x + d, y + d); }
     c.strokeStyle = '#FFF1DC'; c.lineWidth = px * 0.075; c.strokeText(t, x, y); c.fillStyle = color; c.fillText(t, x, y);
   }
   function cabe(t, max, tope) { c.font = '400 100px "Lilita One"'; return Math.min(tope, max / c.measureText(t.toUpperCase()).width * 100); }
@@ -30,9 +32,10 @@
   function dibujar(t) {
     const k = NIVELES[nivel - 1], g = c.createRadialGradient(W / 2, 1130, 60, W / 2, 1130, 1250);
     g.addColorStop(0, k.f[0]); g.addColorStop(1, k.f[1]); c.fillStyle = g; c.fillRect(0, 0, W, H);
-    c.save(); c.translate(W / 2, 1130); c.rotate(t * 0.00008); c.fillStyle = 'rgb(255 241 220 / 0.09)';
-    for (let i = 0; i < 20; i++) { c.beginPath(); c.moveTo(0, 0); c.arc(0, 0, 1700, i * Math.PI / 10, i * Math.PI / 10 + Math.PI / 20); c.fill(); }
-    c.restore();
+    if (esquina.naturalWidth) {
+      c.drawImage(esquina, 0, 0, W, H);
+      const v = c.createLinearGradient(0, 0, 0, 900); v.addColorStop(0, 'rgb(13 9 25 / 0.8)'); v.addColorStop(1, 'rgb(13 9 25 / 0.1)'); c.fillStyle = v; c.fillRect(0, 0, W, H);
+    }
     /* torre de pizzas: una por nivel; la de adelante va de última */
     const d = 780 - k.n * 26, paso = k.n > 1 ? 350 / (k.n - 1) : 0;
     for (let i = k.n - 1; i >= 0; i--) {
@@ -72,5 +75,5 @@
   /* solo se redibuja cuando está en pantalla, a 30 cuadros */
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) requestAnimationFrame(cuadro); }).observe(cv);
   function cuadro(t) { if (!visible) return; if (t - ultima > 32) { ultima = t; dibujar(t); } if (!quieto) requestAnimationFrame(cuadro); }
-  Promise.all([document.fonts.load('400 100px "Lilita One"'), document.fonts.load('800 34px Nunito'), ...[...PZ, logo].map(i => i.decode().catch(() => {}))]).then(() => poner(3));
+  Promise.all([document.fonts.load('400 100px "Lilita One"'), document.fonts.load('800 34px Nunito'), ...[...PZ, logo, esquina].map(i => i.decode().catch(() => {}))]).then(() => poner(3));
 })();

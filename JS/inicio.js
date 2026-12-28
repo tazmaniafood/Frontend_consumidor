@@ -36,7 +36,7 @@
     serv.forEach((s, j) => { s.classList.toggle('on', j === i); s.inert = j !== i; });
     if (quieto) return;
     const s = serv[i], suave = 'cubic-bezier(0.2, 0.9, 0.25, 1)';
-    s.querySelector('.servido__pizza').animate([{ transform: 'translateX(-70vw) rotate(-260deg)' }, { transform: 'none' }], { duration: 850, easing: suave });
+    s.querySelector('.servido__pizza').animate([{ transform: 'scale(1.5) rotate(-150deg)', opacity: 0 }, { opacity: 1, offset: 0.35 }, { transform: 'none' }], { duration: 800, easing: suave });
     s.querySelectorAll('.servido__bebida').forEach((b, q) => b.animate([{ transform: 'translateY(-90vh)' }, { transform: 'translateY(0)', offset: 0.6 }, { transform: 'translateY(-7%)', offset: 0.78 }, { transform: 'none' }], { duration: 800, delay: 320 + q * 110, easing: 'ease-in', fill: 'backwards' }));
     s.querySelector('.servido__precio').animate([{ transform: 'scale(0.6)', opacity: 0 }, { transform: 'scale(1.12)', opacity: 1, offset: 0.7 }, { transform: 'none' }], { duration: 420, delay: 420, fill: 'backwards' });
   };

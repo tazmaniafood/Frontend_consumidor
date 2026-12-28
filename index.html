@@ -6,6 +6,9 @@
 <script>(function(){var q=new URLSearchParams(location.search).get('lang'),l=(navigator.languages&&navigator.languages[0])||navigator.language||'es';document.documentElement.lang=(q||l).toLowerCase().indexOf('en')===0?'en':'es';try{var v=sessionStorage.getItem('palfilo-telon'),ini=!!document.querySelector('meta[name=palfilo-inicio]');sessionStorage.removeItem('palfilo-telon');if((v||ini)&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('telon')}catch(e){}})()</script>
 <link rel="preload" as="image" href="IMG/Marca/logo-principal.png">
 <link rel="preload" as="image" href="IMG/Marca/azulejos-costenos.svg">
+<link rel="preconnect" href="https://d2ol7oe51mr4n9.cloudfront.net" crossorigin>
+<link rel="preload" as="image" href="https://d2ol7oe51mr4n9.cloudfront.net/user_3O5JYrC8dETzxDj2P7PF1ITkvZV/9addddab-5e25-43d5-87c1-d191ed6145fd.webp" media="(min-aspect-ratio: 4/5)" crossorigin>
+<link rel="preload" as="image" href="https://d2ol7oe51mr4n9.cloudfront.net/user_3O5JYrC8dETzxDj2P7PF1ITkvZV/983da843-8231-4c74-b588-4576bf36b782.webp" media="(max-aspect-ratio: 4/5)" crossorigin>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Pa&#x27;l Filo: salchicosteñas y pizza de barrio de la Costa colombiana en San José, California. Colombian loaded fries and neighborhood pizza, built your way.">
 <meta name="theme-color" content="#0D0919">
@@ -14,11 +17,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="Styles/palfilo.css?v=96">
-<link rel="stylesheet" href="Styles/inicio.css?v=96">
-<link rel="stylesheet" href="Styles/checkout.css?v=96">
+<link rel="stylesheet" href="Styles/palfilo.css?v=100">
+<link rel="stylesheet" href="Styles/inicio.css?v=100">
+<link rel="stylesheet" href="Styles/checkout.css?v=100">
 </head>
-<body>
+<body class="noche">
 <a class="sr" href="#contenido"><span class="es">Saltar al contenido</span><span class="en">Skip to content</span></a>
 <header class="carpa">
   <div class="carpa__fila">
@@ -30,69 +33,61 @@
 </header>
 <main id="contenido" class="inicio">
   <section class="portada" aria-labelledby="t-portada">
-    <div class="rayos" aria-hidden="true"></div>
-    <h1 class="letrero portada__titulo" id="t-portada"><span class="es"><span data-letras>¡Eche, llegó</span> <span data-letras>la Costa!</span></span><span class="en"><span data-letras>Hungry?</span> <span data-letras>We got filo.</span></span></h1>
-    <a class="portada__sol" href="Pages/pizza.html?esp=Ay%20Dios%20M%C3%ADo"><img src="IMG/Pizzas/ay-dios-mio.webp?v=82" alt="Pizza Ay Dios Mío" width="1000" height="1000" fetchpriority="high"></a>
-    <div class="portada__pie envoltura">
-      <p class="portada__bajada"><span class="es">Salchicosteñas y pizza de barrio, cargadas y con harta salsa, como en la esquina de allá.</span><span class="en">Loaded fries and neighborhood pizza, piled high and extra saucy, the way they do it on Colombia’s Caribbean coast.</span></p>
-      <a class="btn btn--primario btn--grande" id="pedirPortada" href="#menu"><span class="es">Pedir ahora</span><span class="en">Order now</span></a>
-      <p class="portada__cuando"><span class="es">San José, CA. Miércoles a domingo, de 6 a 11 pm</span><span class="en">San José, CA. Wednesday to Sunday, 6 to 11 pm</span></p>
+    <div class="portada__foto" aria-hidden="true"><picture><source media="(max-aspect-ratio: 4/5)" srcset="https://d2ol7oe51mr4n9.cloudfront.net/user_3O5JYrC8dETzxDj2P7PF1ITkvZV/983da843-8231-4c74-b588-4576bf36b782.webp"><img id="esquina" src="https://d2ol7oe51mr4n9.cloudfront.net/user_3O5JYrC8dETzxDj2P7PF1ITkvZV/9addddab-5e25-43d5-87c1-d191ed6145fd.webp" alt="" crossorigin="anonymous" fetchpriority="high"></picture><canvas id="noche"></canvas></div>
+    <div class="portada__tx">
+      <h1 class="letrero portada__titulo" id="t-portada"><span class="es"><span data-letras>¡Eche, llegó</span> <span data-letras>la Costa!</span></span><span class="en"><span data-letras>Hungry?</span> <span data-letras>We got filo.</span></span></h1>
+      <p class="portada__bajada"><span class="es">Salchicosteñas y pizza de barrio, con harta salsa, como en la esquina de allá.</span><span class="en">Loaded fries and neighborhood pizza, extra saucy, the way they do it on Colombia’s Caribbean coast.</span></p>
+      <div class="portada__ir"><a class="btn btn--primario btn--grande" id="pedirPortada" href="#menu"><span class="es">Pedir ahora</span><span class="en">Order now</span></a>
+      <p class="portada__cuando"><span class="es">San José, California. Miércoles a domingo, de 6 a 11 pm</span><span class="en">San José, California. Wednesday to Sunday, 6 to 11 pm</span></p></div>
     </div>
   </section>
 
-  <div class="cinta" aria-hidden="true"><div class="cinta__pista"><span><span class="es">Rebosao</span><span class="en">Loaded</span></span><i></i><span><span class="es">De pura cepa</span><span class="en">The real deal</span></span><i></i><span><span class="es">Con harta salsa</span><span class="en">Extra saucy</span></span><i></i><span><span class="es">Como en la esquina</span><span class="en">Straight off the corner</span></span><i></i><span><span class="es">Rebosao</span><span class="en">Loaded</span></span><i></i><span><span class="es">De pura cepa</span><span class="en">The real deal</span></span><i></i><span><span class="es">Con harta salsa</span><span class="en">Extra saucy</span></span><i></i><span><span class="es">Como en la esquina</span><span class="en">Straight off the corner</span></span><i></i><span><span class="es">Rebosao</span><span class="en">Loaded</span></span><i></i><span><span class="es">De pura cepa</span><span class="en">The real deal</span></span><i></i><span><span class="es">Con harta salsa</span><span class="en">Extra saucy</span></span><i></i><span><span class="es">Como en la esquina</span><span class="en">Straight off the corner</span></span><i></i><span><span class="es">Rebosao</span><span class="en">Loaded</span></span><i></i><span><span class="es">De pura cepa</span><span class="en">The real deal</span></span><i></i><span><span class="es">Con harta salsa</span><span class="en">Extra saucy</span></span><i></i><span><span class="es">Como en la esquina</span><span class="en">Straight off the corner</span></span><i></i></div></div>
+  <section class="vitrina" id="pizzas" aria-labelledby="t-pizzas">
+    <h2 class="sr" id="t-pizzas"><span class="es">Las pizzas de la casa</span><span class="en">House pizzas</span></h2>
+    <div class="vitrina__marco">
+      <img class="tornamesa" src="https://d2ol7oe51mr4n9.cloudfront.net/user_3O5JYrC8dETzxDj2P7PF1ITkvZV/510585ee-7d03-433d-a243-c6d89f92b592.webp" alt="" width="1500" height="1500" loading="lazy">
+      <article class="afiche" data-afiche="0">
+        <h3 class="letrero afiche__nombre" style="--letras:8">Hawaiana</h3>
+        <div class="afiche__plato"><div class="giro"><img src="IMG/Pizzas/hawaiana.webp?v=82" alt="Pizza Hawaiana" width="1000" height="1000" loading="lazy"></div></div>
+        <div class="afiche__pie"><p><span class="es">Piña, jamón y queso. Cerezas si quieres.</span><span class="en">Pineapple, ham and cheese. Cherries if you like.</span></p><div class="afiche__ir"><b class="afiche__precio">$13</b><a class="btn btn--primario btn--grande" href="Pages/pizza.html?esp=Hawaiana"><span class="es">Ármala</span><span class="en">Build it</span></a></div></div>
+      </article>
+      <article class="afiche" data-afiche="1">
+        <h3 class="letrero afiche__nombre" style="--letras:11">Ay Dios Mío</h3>
+        <div class="afiche__plato"><div class="giro"><img src="IMG/Pizzas/ay-dios-mio.webp?v=82" alt="Pizza Ay Dios Mío" width="1000" height="1000" loading="lazy"></div></div>
+        <div class="afiche__pie"><p><span class="es">Pollo desmechado, champiñones, jamón, queso y salsa de la casa.</span><span class="en">Shredded chicken, mushrooms, ham, cheese and house sauce.</span></p><div class="afiche__ir"><b class="afiche__precio">$15</b><a class="btn btn--primario btn--grande" href="Pages/pizza.html?esp=Ay%20Dios%20M%C3%ADo"><span class="es">Ármala</span><span class="en">Build it</span></a></div></div>
+      </article>
+      <article class="afiche" data-afiche="2">
+        <h3 class="letrero afiche__nombre" style="--letras:12">Californiana</h3>
+        <div class="afiche__plato"><div class="giro"><img src="IMG/Pizzas/californiana.webp?v=82" alt="Pizza Californiana" width="1000" height="1000" loading="lazy"></div></div>
+        <div class="afiche__pie"><p><span class="es">Pollo, camarones, champiñones, jamón, pimentón, queso y salsa de la casa.</span><span class="en">Chicken, shrimp, mushrooms, ham, peppers, cheese and house sauce.</span></p><div class="afiche__ir"><b class="afiche__precio">$16</b><a class="btn btn--primario btn--grande" href="Pages/pizza.html?esp=Californiana"><span class="es">Ármala</span><span class="en">Build it</span></a></div></div>
+      </article>
+      <article class="afiche" data-afiche="3">
+        <h3 class="letrero afiche__nombre" style="--letras:5">La 4K</h3>
+        <div class="afiche__plato"><div class="giro"><img src="IMG/Pizzas/la-4k.webp?v=82" alt="Pizza La 4K" width="1000" height="1000" loading="lazy"></div></div>
+        <div class="afiche__pie"><p><span class="es">Carne de res, pollo, chorizo, tocino, jamón y queso.</span><span class="en">Beef, chicken, chorizo, bacon, ham and cheese.</span></p><div class="afiche__ir"><b class="afiche__precio">$22</b><a class="btn btn--primario btn--grande" href="Pages/pizza.html?esp=La%204K"><span class="es">Ármala</span><span class="en">Build it</span></a></div></div>
+      </article>
+      <article class="afiche" data-afiche="4">
+        <h3 class="letrero afiche__nombre" style="--letras:8">Tropical</h3>
+        <div class="afiche__plato"><div class="giro"><img src="IMG/Pizzas/tropical.webp?v=82" alt="Pizza Tropical" width="1000" height="1000" loading="lazy"></div></div>
+        <div class="afiche__pie"><p><span class="es">Piña, durazno, cereza, jamón, queso y salsa de la casa.</span><span class="en">Pineapple, peach, cherry, ham, cheese and house sauce.</span></p><div class="afiche__ir"><b class="afiche__precio">$15</b><a class="btn btn--primario btn--grande" href="Pages/pizza.html?esp=Tropical"><span class="es">Ármala</span><span class="en">Build it</span></a></div></div>
+      </article>
+      <article class="afiche" data-afiche="5">
+        <h3 class="letrero afiche__nombre" style="--letras:9">Camarones</h3>
+        <div class="afiche__plato"><div class="giro"><img src="IMG/Pizzas/camarones.webp?v=82" alt="Pizza Camarones" width="1000" height="1000" loading="lazy"></div></div>
+        <div class="afiche__pie"><p><span class="es">Camarones, jamón, pimentón, queso y salsa de la casa.</span><span class="en">Shrimp, ham, peppers, cheese and house sauce.</span></p><div class="afiche__ir"><b class="afiche__precio">$20</b><a class="btn btn--primario btn--grande" href="Pages/pizza.html?esp=Camarones"><span class="es">Ármala</span><span class="en">Build it</span></a></div></div>
+      </article>
+    </div>
+  </section>
 
   <section class="neones" id="menu" aria-labelledby="t-menu">
     <h2 class="plana neones__pregunta" id="t-menu"><span class="es">¿De qué tienes filo?</span><span class="en">What are you hungry for?</span></h2>
-    <div class="neones__aviso" aria-hidden="true"><img src="IMG/Iconos/salchipapa.svg?v=96" alt="" width="160" height="160" class=on><img src="IMG/Iconos/pizza.svg?v=96" alt="" width="160" height="160"><img src="IMG/Iconos/mazorcada.svg?v=96" alt="" width="160" height="160"><img src="IMG/Iconos/bebida.svg?v=96" alt="" width="160" height="160"></div>
+    <div class="neones__aviso" aria-hidden="true"><img src="IMG/Iconos/salchipapa.svg?v=100" alt="" width="160" height="160" class=on><img src="IMG/Iconos/pizza.svg?v=100" alt="" width="160" height="160"><img src="IMG/Iconos/mazorcada.svg?v=100" alt="" width="160" height="160"><img src="IMG/Iconos/bebida.svg?v=100" alt="" width="160" height="160"></div>
     <ul class="neones__lista" role="list">
       <li><a class="neon on" href="Pages/salchipapas.html"><span class="neon__nombre"><span class="es">Salchicosteñas</span><span class="en">Loaded fries</span></span><span class="neon__precio"><span class="es">Desde</span><span class="en">From</span> $16</span><span class="neon__desc"><span class="es">Papas, salchicha, carnes, queso y harta salsa.</span><span class="en">Fries, sausage, meats, cheese and lots of sauce.</span></span></a></li>
       <li><a class="neon" href="Pages/pizza.html"><span class="neon__nombre"><span class="es">Pizza</span><span class="en">Pizza</span></span><span class="neon__precio"><span class="es">Desde</span><span class="en">From</span> $13</span><span class="neon__desc"><span class="es">Ocho especialidades, mitad y mitad o a tu gusto.</span><span class="en">Eight house pizzas, half and half, or build your own.</span></span></a></li>
       <li><a class="neon" href="Pages/mazorcada.html"><span class="neon__nombre"><span class="es">Mazorcada</span><span class="en">Mazorcada</span></span><span class="neon__precio"><span class="es">Desde</span><span class="en">From</span> $16</span><span class="neon__desc"><span class="es">Maíz desgranado con carne, pollo, chorizo y queso.</span><span class="en">Corn off the cob with beef, chicken, chorizo and cheese.</span></span></a></li>
       <li><a class="neon" href="Pages/bebidas.html"><span class="neon__nombre"><span class="es">Bebidas</span><span class="en">Drinks</span></span><span class="neon__precio"><span class="es">Desde</span><span class="en">From</span> $2.50</span><span class="neon__desc"><span class="es">Coca-Cola, Pepsi y Sprite, en lata o botella.</span><span class="en">Coca-Cola, Pepsi and Sprite, can or bottle.</span></span></a></li>
     </ul>
-  </section>
-
-  <section class="vitrina" id="pizzas" aria-labelledby="t-pizzas">
-    <h2 class="sr" id="t-pizzas"><span class="es">Las pizzas de la casa</span><span class="en">House pizzas</span></h2>
-    <div class="vitrina__marco">
-      <article class="afiche afiche--mango" data-afiche="0">
-        <div class="rayos" aria-hidden="true"></div>
-        <h3 class="letrero afiche__nombre" style="--letras:8">Hawaiana</h3>
-        <div class="afiche__plato"><img src="IMG/Pizzas/hawaiana.webp?v=82" alt="Pizza Hawaiana" width="1000" height="1000" loading="lazy"><b class="afiche__precio" aria-label="$13"><span>$13</span></b></div>
-        <div class="afiche__pie"><p><span class="es">Piña, jamón y queso. Cerezas si quieres.</span><span class="en">Pineapple, ham and cheese. Cherries if you like.</span></p><a class="btn btn--grande" href="Pages/pizza.html?esp=Hawaiana"><span class="es">Ármala</span><span class="en">Build it</span></a></div>
-      </article>
-      <article class="afiche afiche--uva" data-afiche="1">
-        <div class="rayos" aria-hidden="true"></div>
-        <h3 class="letrero afiche__nombre" style="--letras:11">Ay Dios Mío</h3>
-        <div class="afiche__plato"><img src="IMG/Pizzas/ay-dios-mio.webp?v=82" alt="Pizza Ay Dios Mío" width="1000" height="1000" loading="lazy"><b class="afiche__precio" aria-label="$15"><span>$15</span></b></div>
-        <div class="afiche__pie"><p><span class="es">Pollo desmechado, champiñones, jamón, queso y salsa de la casa.</span><span class="en">Shredded chicken, mushrooms, ham, cheese and house sauce.</span></p><a class="btn btn--grande" href="Pages/pizza.html?esp=Ay%20Dios%20M%C3%ADo"><span class="es">Ármala</span><span class="en">Build it</span></a></div>
-      </article>
-      <article class="afiche afiche--crema" data-afiche="2">
-        <div class="rayos" aria-hidden="true"></div>
-        <h3 class="letrero afiche__nombre" style="--letras:12">Californiana</h3>
-        <div class="afiche__plato"><img src="IMG/Pizzas/californiana.webp?v=82" alt="Pizza Californiana" width="1000" height="1000" loading="lazy"><b class="afiche__precio" aria-label="$16"><span>$16</span></b></div>
-        <div class="afiche__pie"><p><span class="es">Pollo, camarones, champiñones, jamón, pimentón, queso y salsa de la casa.</span><span class="en">Chicken, shrimp, mushrooms, ham, peppers, cheese and house sauce.</span></p><a class="btn btn--grande" href="Pages/pizza.html?esp=Californiana"><span class="es">Ármala</span><span class="en">Build it</span></a></div>
-      </article>
-      <article class="afiche afiche--tomate" data-afiche="3">
-        <div class="rayos" aria-hidden="true"></div>
-        <h3 class="letrero afiche__nombre" style="--letras:5">La 4K</h3>
-        <div class="afiche__plato"><img src="IMG/Pizzas/la-4k.webp?v=82" alt="Pizza La 4K" width="1000" height="1000" loading="lazy"><b class="afiche__precio" aria-label="$22"><span>$22</span></b></div>
-        <div class="afiche__pie"><p><span class="es">Carne de res, pollo, chorizo, tocino, jamón y queso.</span><span class="en">Beef, chicken, chorizo, bacon, ham and cheese.</span></p><a class="btn btn--grande" href="Pages/pizza.html?esp=La%204K"><span class="es">Ármala</span><span class="en">Build it</span></a></div>
-      </article>
-      <article class="afiche afiche--mango" data-afiche="4">
-        <div class="rayos" aria-hidden="true"></div>
-        <h3 class="letrero afiche__nombre" style="--letras:8">Tropical</h3>
-        <div class="afiche__plato"><img src="IMG/Pizzas/tropical.webp?v=82" alt="Pizza Tropical" width="1000" height="1000" loading="lazy"><b class="afiche__precio" aria-label="$15"><span>$15</span></b></div>
-        <div class="afiche__pie"><p><span class="es">Piña, durazno, cereza, jamón, queso y salsa de la casa.</span><span class="en">Pineapple, peach, cherry, ham, cheese and house sauce.</span></p><a class="btn btn--grande" href="Pages/pizza.html?esp=Tropical"><span class="es">Ármala</span><span class="en">Build it</span></a></div>
-      </article>
-      <article class="afiche afiche--uva" data-afiche="5">
-        <div class="rayos" aria-hidden="true"></div>
-        <h3 class="letrero afiche__nombre" style="--letras:9">Camarones</h3>
-        <div class="afiche__plato"><img src="IMG/Pizzas/camarones.webp?v=82" alt="Pizza Camarones" width="1000" height="1000" loading="lazy"><b class="afiche__precio" aria-label="$20"><span>$20</span></b></div>
-        <div class="afiche__pie"><p><span class="es">Camarones, jamón, pimentón, queso y salsa de la casa.</span><span class="en">Shrimp, ham, peppers, cheese and house sauce.</span></p><a class="btn btn--grande" href="Pages/pizza.html?esp=Camarones"><span class="es">Ármala</span><span class="en">Build it</span></a></div>
-      </article>
-    </div>
   </section>
 
   <section class="mesa" id="combos" aria-labelledby="t-combos" data-n="2">
@@ -104,17 +99,17 @@
       <article class="servido" data-servido="0" style="--t:0.7" inert>
         <div class="servido__foto" aria-hidden="true"><img class="servido__pizza" src="IMG/Pizzas/tropical.webp?v=82" alt="" width="1000" height="1000" loading="lazy"><img class="servido__bebida" src="IMG/Bebidas/pepsi.webp?v=82" alt="" loading="lazy" style="--i:0"></div>
         <div class="servido__tx"><h3 class="letrero">Combo parcero</h3><p><span class="es">Pizza Tropical Personal y Pepsi en lata</span><span class="en">Personal Tropical pizza and a can of Pepsi</span></p></div>
-        <div class="servido__pide"><p class="servido__precio">$17.50</p><button class="btn btn--grande" type="button" data-combo="Combo parcero" data-lineas="Pizza Tropical Personal|Pepsi en lata" data-precio="17.50"><span class="es">Agregar combo</span><span class="en">Add combo</span></button></div>
+        <div class="servido__pide"><p class="servido__precio">$17.50</p><button class="btn btn--primario btn--grande" type="button" data-combo="Combo parcero" data-lineas="Pizza Tropical Personal|Pepsi en lata" data-precio="17.50"><span class="es">Agregar combo</span><span class="en">Add combo</span></button></div>
       </article>
       <article class="servido on" data-servido="1" style="--t:0.85">
         <div class="servido__foto" aria-hidden="true"><img class="servido__pizza" src="IMG/Pizzas/ay-dios-mio.webp?v=82" alt="" width="1000" height="1000" loading="lazy"><img class="servido__bebida" src="IMG/Bebidas/sprite.webp?v=82" alt="" loading="lazy" style="--i:0"><img class="servido__bebida" src="IMG/Bebidas/sprite.webp?v=82" alt="" loading="lazy" style="--i:1"></div>
         <div class="servido__tx"><h3 class="letrero">Combo ¡ay Dios mío!</h3><p><span class="es">Pizza Ay Dios Mío Medium y 2 Sprite en lata</span><span class="en">Medium Ay Dios Mío pizza and 2 cans of Sprite</span></p></div>
-        <div class="servido__pide"><p class="servido__precio">$27.00</p><button class="btn btn--grande" type="button" data-combo="Combo ¡ay Dios mío!" data-lineas="Pizza Ay Dios Mío Medium|2 Sprite en lata" data-precio="27.00"><span class="es">Agregar combo</span><span class="en">Add combo</span></button></div>
+        <div class="servido__pide"><p class="servido__precio">$27.00</p><button class="btn btn--primario btn--grande" type="button" data-combo="Combo ¡ay Dios mío!" data-lineas="Pizza Ay Dios Mío Medium|2 Sprite en lata" data-precio="27.00"><span class="es">Agregar combo</span><span class="en">Add combo</span></button></div>
       </article>
       <article class="servido" data-servido="2" style="--t:1" inert>
         <div class="servido__foto" aria-hidden="true"><img class="servido__pizza" src="IMG/Pizzas/hawaiana.webp?v=82" alt="" width="1000" height="1000" loading="lazy"><img class="servido__bebida servido__bebida--botella" src="IMG/Bebidas/coca-cola-2.svg?v=82" alt="" loading="lazy" style="--i:0"></div>
         <div class="servido__tx"><h3 class="letrero">Combo parche</h3><p><span class="es">Pizza Hawaiana Familiar y Coca-Cola de 2 L</span><span class="en">Family Hawaiian pizza and a 2 L Coca-Cola</span></p></div>
-        <div class="servido__pide"><p class="servido__precio">$29.50</p><button class="btn btn--grande" type="button" data-combo="Combo parche" data-lineas="Pizza Hawaiana Familiar|Coca-Cola 2 L" data-precio="29.50"><span class="es">Agregar combo</span><span class="en">Add combo</span></button></div>
+        <div class="servido__pide"><p class="servido__precio">$29.50</p><button class="btn btn--primario btn--grande" type="button" data-combo="Combo parche" data-lineas="Pizza Hawaiana Familiar|Coca-Cola 2 L" data-precio="29.50"><span class="es">Agregar combo</span><span class="en">Add combo</span></button></div>
       </article>
     </div>
   </section>
@@ -155,12 +150,13 @@
 <template id="tpl-item"><div class="linea-pedido"><div class="fila"><b class="nm"></b><span class="pt"></span></div><p class="ln"></p><div class="fila"><div class="contador"><button type="button" data-c="-1" aria-label="Uno menos">−</button><span class="qn"></span><button type="button" data-c="1" aria-label="Uno más">+</button></div><button class="btn-texto" type="button" data-c="del"><span class="es">Quitar</span><span class="en">Remove</span></button></div></div></template>
 <div class="aviso" id="toast" role="status"><span class="es">Agregado al carrito</span><span class="en">Added to cart</span></div>
 <script src="JS/cart.js?v=82"></script>
-<script src="JS/recarga.js?v=96"></script>
+<script src="JS/recarga.js?v=100"></script>
 <script src="JS/lib/gsap.min.js"></script>
 <script src="JS/lib/ScrollTrigger.min.js"></script>
-<script src="JS/inicio.js?v=96"></script>
-<script src="JS/escenas.js?v=96"></script>
-<script src="JS/filometro.js?v=96"></script>
+<script src="JS/noche.js?v=100"></script>
+<script src="JS/inicio.js?v=100"></script>
+<script src="JS/escenas.js?v=100"></script>
+<script src="JS/filometro.js?v=100"></script>
 <script src="JS/checkout.js?v=82"></script>
 <script src="JS/horario.js?v=82"></script>
 <script src="JS/telon.js?v=82"></script>
