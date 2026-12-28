@@ -16,29 +16,33 @@
 
   const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* Menú de neón: se enciende el que señalas; mientras nadie toca, va pasando solo */
-  const neon = [...document.querySelectorAll('.neon')], dib = [...document.querySelectorAll('.neones__aviso img')];
-  let k = 0, reloj;
-  const prender = i => { k = i; neon.forEach((n, j) => n.classList.toggle('on', j === i)); dib.forEach((d, j) => d.classList.toggle('on', j === i)); };
-  const parar = () => clearInterval(reloj);
-  neon.forEach((n, i) => ['pointerenter', 'focus'].forEach(ev => n.addEventListener(ev, () => { parar(); if (i !== k) prender(i); })));
-  const lista = document.querySelector('.neones');
-  if (lista && !quieto) {
-    const andar = () => { parar(); reloj = setInterval(() => prender((k + 1) % neon.length), 2800); }; /* 2800 = pausa entre nombres */
-    lista.addEventListener('pointerleave', andar);
-    new IntersectionObserver(([e]) => (e.isIntersecting ? andar() : parar()), { threshold: 0.3 }).observe(lista);
-  }
-
   /* Combos: la respuesta cambia la mesa */
-  const gente = [...document.querySelectorAll('[data-mesa]')], serv = [...document.querySelectorAll('.servido')];
+  const gente = [...document.querySelectorAll('[data-mesa]')], serv = [...document.querySelectorAll('.servido')], ops = [...document.querySelectorAll('.opcion')];
   const servir = i => {
     gente.forEach((b, j) => b.setAttribute('aria-pressed', j === i));
-    serv.forEach((s, j) => { s.classList.toggle('on', j === i); s.inert = j !== i; });
+    serv.forEach((s, j) => s.classList.toggle('on', j === i));
+    ops.forEach((o, j) => o.classList.toggle('on', j === i));
     if (quieto) return;
     const s = serv[i], suave = 'cubic-bezier(0.2, 0.9, 0.25, 1)';
     s.querySelector('.servido__pizza').animate([{ transform: 'scale(1.5) rotate(-150deg)', opacity: 0 }, { opacity: 1, offset: 0.35 }, { transform: 'none' }], { duration: 800, easing: suave });
     s.querySelectorAll('.servido__bebida').forEach((b, q) => b.animate([{ transform: 'translateY(-90vh)' }, { transform: 'translateY(0)', offset: 0.6 }, { transform: 'translateY(-7%)', offset: 0.78 }, { transform: 'none' }], { duration: 800, delay: 320 + q * 110, easing: 'ease-in', fill: 'backwards' }));
-    s.querySelector('.servido__precio').animate([{ transform: 'scale(0.6)', opacity: 0 }, { transform: 'scale(1.12)', opacity: 1, offset: 0.7 }, { transform: 'none' }], { duration: 420, delay: 420, fill: 'backwards' });
   };
   gente.forEach((b, i) => b.addEventListener('click', () => { if (b.getAttribute('aria-pressed') !== 'true') servir(i); }));
+
+  /* Conócenos: diccionario costeño. Para sumar una palabra, agrega una línea. */
+  const en = document.documentElement.lang === 'en';
+  const PALABRAS = [
+    ['Filo', 'Hambre, pero de la brava.', 'Hunger. The serious kind.'],
+    ['¡Eche!', 'Sirve para la sorpresa, la alegría y el reclamo.', 'Our “wow”, “come on” and “no way”, all in one.'],
+    ['Rebosao', 'Tan lleno que se sale del plato. Así servimos.', 'So full it spills over. That’s how we serve.'],
+    ['Cule', 'Mucho, muchísimo. “Cule filo”: un hambre tremenda.', 'A whole lot. “Cule filo” means starving.'],
+    ['El parche', 'Tu gente, la de siempre.', 'Your crew, the usual suspects.'],
+    ['Mi llave', 'Amigo del alma. Así te vamos a decir.', 'Close friend. That’s you, from now on.'],
+  ];
+  const pal = document.getElementById('palabra'), sig = document.getElementById('significa');
+  let w = 0;
+  document.getElementById('otraPalabra')?.addEventListener('click', () => {
+    w = (w + 1) % PALABRAS.length; pal.textContent = PALABRAS[w][0]; sig.textContent = PALABRAS[w][en ? 2 : 1];
+    if (!quieto) [pal, sig].forEach((x, i) => x.animate([{ transform: 'translateY(18px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 380, delay: i * 60, easing: 'cubic-bezier(0.2, 0.9, 0.25, 1)', fill: 'backwards' }));
+  });
 })();

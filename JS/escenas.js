@@ -21,7 +21,7 @@
     .from('.portada__bajada, .portada__ir', { y: 24, opacity: 0, duration: 0.7, ease: 'power3.out', stagger: 0.09 }, 0.95);
   /* al bajar, el texto se va más rápido que la foto: da profundidad */
   gsap.timeline({ scrollTrigger: { trigger: po, start: 'top top', end: 'bottom top', scrub: true } })
-    .to('.portada__tx', { yPercent: -35, opacity: 0, ease: 'none', duration: 0.7 }, 0)
+    .to('.portada__tx', { yPercent: -22, opacity: 0, ease: 'none', duration: 0.7 }, 0)
     .to('.portada__foto', { yPercent: 18, ease: 'none', duration: 1 }, 0);
 
   /* ---------- 2. Tornamesa: cada empujón cambia el disco ----------
@@ -123,7 +123,10 @@
   ScrollTrigger.create({ trigger: vit, start: 'top 60%', end: 'bottom 70%', toggleClass: { targets: html, className: 'en-vitrina' } });
   ScrollTrigger.create({ trigger: '.filometro', start: 'top 55%', end: 'bottom 60%', toggleClass: { targets: html, className: 'en-filo' } });
   /* ---------- 3. Menú y combos se mueven en inicio.js (responden al toque, no al scroll) ---------- */
-  [['.neones', 'en-menu'], ['.mesa', 'en-mesa']].forEach(([q, c]) => ScrollTrigger.create({ trigger: q, start: 'top 60%', end: 'bottom 60%', toggleClass: { targets: html, className: c } }));
+  [['.mostrador', 'en-menu'], ['.mesa', 'en-mesa']].forEach(([q, c]) => ScrollTrigger.create({ trigger: q, start: 'top 60%', end: 'bottom 60%', toggleClass: { targets: html, className: c } }));
+
+  /* los platos llegan girando al mostrador, uno tras otro */
+  gsap.from('.plato__foto', { y: 90, rotation: -50, opacity: 0, duration: 0.9, ease: 'power4.out', stagger: 0.09, scrollTrigger: { trigger: '.mostrador__lista', start: 'top 82%', once: true } });
 
   addEventListener('load', () => ScrollTrigger.refresh());
   document.fonts?.ready.then(() => ScrollTrigger.refresh());

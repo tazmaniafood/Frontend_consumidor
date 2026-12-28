@@ -66,8 +66,13 @@
     reco.replaceChildren(en ? 'For that much filo: ' : 'Para ese filo, pídete el ', a);
     dibujar(performance.now());
   }
-  const rango = document.getElementById('nivelFilo');
-  rango.addEventListener('input', () => poner(+rango.value));
+  const pizzas = [...document.querySelectorAll('[data-nivel]')];
+  const marcar = n => pizzas.forEach((b, i) => { b.classList.toggle('puesta', i < n); b.setAttribute('aria-checked', i === n - 1); b.tabIndex = i === n - 1 ? 0 : -1; });
+  pizzas.forEach((b, i) => {
+    b.addEventListener('click', () => { marcar(i + 1); poner(i + 1); });
+    b.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key], x = pizzas[i + d]; if (!d || !x) return; e.preventDefault(); x.focus(); x.click(); });
+  });
+  marcar(3);
   document.getElementById('otraPizza').addEventListener('click', () => { gira = (gira + 1) % PZ.length; poner(nivel); });
 
   document.getElementById('subirFilo').addEventListener('click', async () => {
