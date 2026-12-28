@@ -1,6 +1,6 @@
 /* La esquina se prende (WebGL, sin librerías).
    Toma la foto de la portada y le da vida: los bombillos se encienden de izquierda a
-   derecha, el picó late al fondo y la comida echa humo. Si el equipo no puede, o la persona pidió
+   derecha, el picó late al fondo y sube el humo de la comida. Si el equipo no puede, o la persona pidió
    menos movimiento, queda la foto quieta. Solo dibuja mientras la portada está a la vista. */
 (() => {
   const PERILLAS = {
@@ -60,9 +60,9 @@
     const ri = img.naturalWidth / img.naturalHeight, rc = w / a, ex = Math.min(1, rc / ri), ey = Math.min(1, ri / rc);
     const [px, py] = getComputedStyle(img).objectPosition.split(' ').map(x => parseFloat(x) / 100), alta = ri < 1;
     gl.uniform2f(U.esc, ex, ey); gl.uniform2f(U.des, (1 - ex) * px, (1 - ey) * py);
-    /* dónde están el picó y los platos dentro de cada foto (0 a 1) */
-    gl.uniform2f(U.pico, alta ? 0.5 : 0.68, alta ? 0.4 : 0.32); gl.uniform1f(U.radio, alta ? 0.4 : 0.3);
-    if (alta) gl.uniform4f(U.plato, 0.55, 0.53, 0.42, 0.2); else gl.uniform4f(U.plato, 0.68, 0.56, 0.27, 0.36);
+    /* dónde está el picó, y de dónde sube el humo, dentro de cada foto (0 a 1) */
+    gl.uniform2f(U.pico, alta ? 0.52 : 0.66, alta ? 0.54 : 0.55); gl.uniform1f(U.radio, alta ? 0.42 : 0.24);
+    if (alta) gl.uniform4f(U.plato, 0.5, 0.66, 0.42, 0.22); else gl.uniform4f(U.plato, 0.62, 0.7, 0.24, 0.4);
     gl.uniform1f(U.pulso, PERILLAS.pulso); gl.uniform1f(U.golpe, PERILLAS.golpe); gl.uniform1f(U.humo, PERILLAS.humo);
   }
   function cuadro(ms) {

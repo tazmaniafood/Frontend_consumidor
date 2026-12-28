@@ -18,11 +18,15 @@
   const po = $('.portada'), letras = $$('[data-l]', po).filter(l => l.offsetParent);
   gsap.timeline({ delay: html.classList.contains('telon') ? 1.3 : 0.2 })
     .from(letras, { yPercent: 60, opacity: 0, duration: 0.7, ease: 'power4.out', stagger: 0.03 }, 0.35)
-    .from('.portada__bajada, .portada__ir', { y: 24, opacity: 0, duration: 0.7, ease: 'power3.out', stagger: 0.09 }, 0.95);
-  /* al bajar, el texto se va más rápido que la foto: da profundidad */
-  gsap.timeline({ scrollTrigger: { trigger: po, start: 'top top', end: 'bottom top', scrub: true } })
-    .to('.portada__tx', { yPercent: -22, opacity: 0, ease: 'none', duration: 0.7 }, 0)
-    .to('.portada__foto', { yPercent: 18, ease: 'none', duration: 1 }, 0);
+    .from('.portada__mesa', { yPercent: 38, duration: 1.25, ease: 'power4.out' }, 0)
+    .from('.portada__pie > *', { y: 24, opacity: 0, duration: 0.7, ease: 'power3.out', stagger: 0.09 }, 0.95);
+  /* al bajar, el letrero se hunde detrás de la comida y la comida se acerca */
+  gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: po, start: 'top top', end: 'bottom top', scrub: true } })
+    .to('.portada__titulo', { y: () => innerHeight * 0.42 }, 0)
+    .to('.portada__foto', { yPercent: 22 }, 0)
+    .to('.portada__mesa img', { scale: 1.12, transformOrigin: '50% 100%' }, 0);
+  /* cada título de sección sube desde su propia línea, una sola vez */
+  $$('.titulo').forEach(t => gsap.from(t, { clipPath: 'inset(0 0 100% 0)', y: 60, duration: 0.85, ease: 'power4.out', clearProps: 'clipPath,transform', scrollTrigger: { trigger: t, start: 'top 88%', once: true } }));
 
   /* ---------- 2. Tornamesa: cada empujón cambia el disco ----------
      El scroll solo decide CUÁL pizza toca; el cambio corre a su propio ritmo, completo y

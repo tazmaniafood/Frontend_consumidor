@@ -17,7 +17,7 @@
 }
 @layer components {
   .inicio { overflow-x: clip; --aire: clamp(4rem, 3rem + 3vw, 6rem); --barra: var(--carpa-alto); --alto: calc(100svh - var(--barra)); --lado: max(4vw, calc((100vw - 1680px) / 2)); }
-  .titulo { font-size: clamp(2.5rem, 1.7rem + 3.4vw, 4.6rem); line-height: 1; text-wrap: balance; }
+  .titulo { font-size: clamp(2.7rem, 1.2rem + 5vw, 6.4rem); line-height: 0.96; text-wrap: balance; }
   [data-letras] { display: inline-block; white-space: nowrap; }
   [data-letras] > span { display: inline-block; white-space: pre; }
 
@@ -29,21 +29,25 @@
   .noche .cartelito__caja, .noche .carrito-btn:not(.lleno) { background: rgb(13 9 25 / 0.6); }
   .noche .letrero { text-shadow: 0.05em 0.06em 0 var(--noche); }
 
-  /* ---------- Portada ---------- */
-  .portada { position: relative; display: grid; height: max(600px, 100svh); margin-top: calc(-1 * var(--barra)); overflow: hidden; background: linear-gradient(#0B1226, var(--noche)); }
-  .portada__foto { position: absolute; inset: 0; }
+  /* ---------- Portada: tres planos ----------
+     Atrás la esquina, en la mitad el letrero gigante y adelante la comida servida, que tapa
+     un poco las letras. Al bajar, el letrero se hunde detrás de la mesa (JS/escenas.js). */
+  .portada { position: relative; height: max(620px, 100svh); margin-top: calc(-1 * var(--barra)); overflow: hidden; isolation: isolate; background: linear-gradient(#0B1226, var(--noche)); }
+  .portada__foto { position: absolute; inset: 0; z-index: -3; }
   .portada__foto img, .portada__foto canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .portada__foto img { object-fit: cover; object-position: 68% 50%; }
-  .portada__foto canvas { opacity: 0; }
-  .portada__foto.viva canvas { opacity: 1; }
-  .portada__foto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(13 9 25 / 0.6), transparent 22%), linear-gradient(to top, var(--noche), transparent 16%), radial-gradient(48% 90% at 0% 62%, rgb(13 9 25 / 0.9), rgb(13 9 25 / 0.55) 55%, transparent); }
-  .portada__tx { position: relative; z-index: 2; display: grid; align-content: space-between; justify-items: start; gap: 1.5rem; padding: calc(var(--barra) + 7svh) var(--lado) clamp(2.4rem, 7svh, 4.5rem); }
-  .portada__titulo { font-size: min(6.9vw, 16svh, 9rem); line-height: 0.94; }
+  .portada__foto img { object-fit: cover; object-position: 74% 50%; }
+  .portada__foto canvas { opacity: 0; } .portada__foto.viva canvas { opacity: 1; }
+  .portada__foto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(13 9 25 / 0.62), rgb(13 9 25 / 0.34) 40%, rgb(13 9 25 / 0.5)); }
+  .portada__titulo { position: absolute; z-index: -2; left: 0; right: 0; top: calc(var(--barra) + 1.5svh); text-align: center; font-size: min(14vw, 25svh); line-height: 0.9; white-space: nowrap; }
   .portada__titulo [data-letras] { display: block; }
-  .portada__abajo { display: grid; justify-items: start; gap: 1.4rem; width: min(27vw, 27rem); }
-  .portada__bajada { font-size: clamp(1.25rem, 1rem + 0.75vw, 1.7rem); font-weight: 700; line-height: 1.35; text-wrap: pretty; }
-  .portada__ir { display: grid; justify-items: start; gap: 1.1rem; }
-  .portada__cuando { font-weight: 700; line-height: 1.35; }
+  .portada__mesa { position: absolute; z-index: -1; left: 0; right: 0; bottom: 0; height: 62svh; }
+  .portada__mesa img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+  .portada__mesa::after { content: ""; position: absolute; inset: 45% 0 0; background: linear-gradient(transparent, rgb(13 9 25 / 0.86) 62%, var(--noche)); }
+  .portada__pie { position: absolute; left: var(--lado); right: var(--lado); bottom: clamp(1.6rem, 4svh, 2.8rem); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 2rem; font-weight: 700; line-height: 1.35; }
+  .portada__bajada { max-width: 34ch; font-size: clamp(1.1rem, 0.9rem + 0.6vw, 1.45rem); text-wrap: balance; }
+  .portada__cuando { justify-self: end; max-width: 24ch; text-align: right; }
+  .noche .btn { box-shadow: none; } .noche .btn:hover { box-shadow: none; translate: 0 -2px; } .noche .btn--primario:hover { filter: brightness(1.08); }
+  .noche .portada .btn { font-size: 1.35rem; padding: 1.15rem 2.1rem 1.02rem; }
 
   /* ---------- Tornamesa: la pizza es el disco ----------
      El tocadiscos no se mueve; cada gesto cambia el disco (JS/escenas.js).
@@ -142,7 +146,6 @@
   .filometro { padding-block: var(--aire); background: linear-gradient(var(--noche), transparent 24%, transparent 74%, var(--noche)), radial-gradient(60% 80% at 74% 45%, rgb(255 170 80 / 0.16), transparent), linear-gradient(rgb(13 9 25 / 0.5), rgb(13 9 25 / 0.5)), var(--foto-pared) 50% 100% / cover, var(--noche); }
   .filometro__grid { width: min(100% - 2 * var(--lado), 1500px); display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: var(--e-7); align-items: center; }
   .filometro__tx { display: grid; gap: var(--e-5); justify-items: start; }
-  .filometro h2 { font-size: clamp(2.7rem, 1.6rem + 4.4vw, 5.6rem); text-wrap: balance; }
   .filometro__tx > p { font-size: var(--t-2); font-weight: 700; max-width: 38ch; }
   .nivel { display: flex; gap: clamp(0.3rem, 0.8vw, 0.8rem); }
   .nivel button { width: clamp(58px, 7vw, 112px); aspect-ratio: 1; padding: 0; border: 0; border-radius: 50%; background: none; transition: transform 0.3s var(--rebote); }
@@ -159,17 +162,18 @@
   #historia { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; border: 10px solid var(--crema); }
 
   /* ---------- Tableta ---------- */
-  @media (max-width: 1199px) { .portada__abajo { width: min(34vw, 24rem); } .mostrador__lista { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; } .plato__nombre { font-size: 2.05vw; } .opcion__det p { font-size: 1.1rem; } }
+  @media (max-width: 1199px) { .mostrador__lista { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; } .plato__nombre { font-size: 2.05vw; } .opcion__det p { font-size: 1.1rem; } }
 
   /* ---------- Celular y tableta parada: todo en una columna ---------- */
   @media (max-width: 899px), (max-width: 1099px) and (orientation: portrait) {
-    .portada__foto img { object-position: 42% 60%; }
-    .portada__foto::after { background: linear-gradient(rgb(13 9 25 / 0.82), rgb(13 9 25 / 0.35) 26%, transparent 42%), linear-gradient(to top, var(--noche) 14%, rgb(13 9 25 / 0.75) 24%, transparent 38%); }
-    .portada__tx { justify-items: center; text-align: center; padding: calc(var(--barra) + 2svh) var(--e-4) 1.6rem; }
-    .portada__titulo { font-size: min(14.6vw, 12svh); }
-    .portada__abajo { justify-items: center; width: auto; gap: 0.9rem; }
-    .portada__bajada { max-width: 31ch; font-size: clamp(1.1rem, 4.6vw, 1.6rem); text-wrap: balance; }
-    .portada__ir { justify-items: center; gap: 0.8rem; }
+    .portada__foto img { object-position: 50% 22%; }
+    .portada__foto::after { background: linear-gradient(rgb(13 9 25 / 0.78), rgb(13 9 25 / 0.25) 34%, transparent 60%); }
+    .portada__titulo { font-size: min(14.7vw, 13svh); top: calc(var(--barra) + 1.2svh); }
+    .portada__mesa { height: 60svh; }
+    .portada__mesa::after { inset: 38% 0 0; background: linear-gradient(transparent, rgb(13 9 25 / 0.9) 48%, var(--noche)); }
+    .portada__pie { left: var(--e-4); right: var(--e-4); bottom: 1.5rem; grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 0.9rem; }
+    .portada__bajada { font-size: clamp(1.1rem, 4.5vw, 1.6rem); max-width: 31ch; }
+    .portada__cuando { justify-self: center; text-align: center; max-width: 36ch; }
 
     .vitrina { --s: min(134vw, 74svh); --cx: 50%; --cy: 45%; }
     .vitrina__marco::after { content: ""; position: absolute; z-index: 1; inset: 0; background: linear-gradient(var(--noche), transparent 22%), linear-gradient(to top, var(--noche) 22%, transparent 44%); pointer-events: none; }
@@ -208,7 +212,7 @@
   }
   @media (max-width: 720px) { .inicio { --barra: 111px; } }
   @media (max-width: 899px) and (max-height: 720px) {
-    .portada__cuando { display: none; } .portada__titulo { font-size: min(13vw, 12svh); }
+    .portada__cuando { display: none; }
     .vitrina { --s: min(108vw, 58svh); --cy: 42%; } .afiche__pie p { font-size: 1.05rem; }
   }
 
