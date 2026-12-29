@@ -180,7 +180,7 @@
     .portada__titulo { font-size: min(14.7vw, 13svh); top: calc(var(--barra) + 2.6svh); }
     .portada { --pie: calc(clamp(1.6rem, 5svh, 3rem) + 9.4rem); } .portada__mesa { bottom: calc(var(--pie) + 3svh); width: min(94vw, 47svh); } .portada::after { height: 56svh; }
     .portada__pie { left: var(--e-4); right: var(--e-4); bottom: clamp(1.6rem, 5svh, 3rem); gap: 1.3rem; }
-    .portada__bajada { max-width: max(24ch, 52vw); font-size: clamp(1.15rem, 5.1vw, 1.7rem); }
+    .portada__bajada { max-width: max(24ch, 62vw); font-size: clamp(1.15rem, 5.1vw, 1.7rem); }
     .portada__btn { min-height: 68px; padding-left: 2.4rem; font-size: 1.6rem; }
 
     /* las tres respuestas van arriba, en el cielo de la foto; lo que trae, debajo de la mesa */
