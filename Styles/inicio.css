@@ -98,15 +98,15 @@
      --k el color, --kn el color del número (el mismo, más hondo) y --kt el de la letra. */
   .top5 { position: relative; scroll-margin-top: var(--barra); padding: clamp(2.6rem, 7svh, 5rem) var(--lado) clamp(3rem, 8svh, 5.5rem); background: var(--noche); }
   .top5__cab { position: absolute; z-index: 1; left: var(--lado); right: var(--lado); top: clamp(2.6rem, 7svh, 5rem); display: flex; justify-content: space-between; align-items: flex-start; pointer-events: none; }
-  .top5__cab .titulo { width: 19%; font-size: clamp(4.4rem, 9.4vw, 11rem); line-height: 0.8; } .top5__cab .titulo span { display: block; } .top5__cab .titulo span + span { font-size: 1.72em; color: var(--mango); }
+  .top5__cab .titulo { font-size: clamp(3.4rem, 6.3vw, 7.4rem); line-height: 0.85; white-space: nowrap; } .top5__cab .titulo span + span { color: var(--mango); }
   .top5__cab p { width: 17%; font-weight: 800; font-size: clamp(1.2rem, 1.55vw, 1.75rem); line-height: 1.3; text-align: right; text-wrap: balance; }
   .top5__lista { --h: clamp(560px, 100svh - var(--barra) - 7rem, 800px); display: grid; grid-template-columns: 1fr 1.08fr 1.24fr 1.08fr 1fr; align-items: end; gap: clamp(6px, 0.6vw, 12px); height: var(--h); }
   .top5__lista > li { display: grid; min-width: 0; }
   .top5__lista > li:nth-child(1) { order: 3; --alto-c: 0.7; --k: var(--mango); --kn: #E88A00; --kt: var(--noche); }
   .top5__lista > li:nth-child(2) { order: 2; --alto-c: 0.6; --k: #6A14C2; --kn: #8534DC; --kt: var(--crema); }
   .top5__lista > li:nth-child(3) { order: 4; --alto-c: 0.54; --k: #57109F; --kn: #7226C2; --kt: var(--crema); }
-  .top5__lista > li:nth-child(4) { order: 1; --alto-c: 0.45; --k: #440D7E; --kn: #5D1BA6; --kt: var(--crema); }
-  .top5__lista > li:nth-child(5) { order: 5; --alto-c: 0.41; --k: #350A63; --kn: #4C1489; --kt: var(--crema); }
+  .top5__lista > li:nth-child(4) { order: 1; --alto-c: 0.48; --k: #440D7E; --kn: #6C24BC; --kt: var(--crema); }
+  .top5__lista > li:nth-child(5) { order: 5; --alto-c: 0.44; --k: #350A63; --kn: #5C1C9E; --kt: var(--crema); }
   .puesto { position: relative; display: grid; align-content: end; gap: 0.35rem; height: calc(var(--h) * var(--alto-c)); padding: 0 clamp(0.7rem, 1.15vw, 1.5rem) clamp(0.9rem, 1.4vw, 1.6rem); color: var(--kt); text-decoration: none; isolation: isolate; }
   .puesto::before { content: ""; position: absolute; inset: 0; z-index: -3; border-radius: 8px 8px 0 0; background: var(--k); transform-origin: 50% 100%; transition: transform 0.45s var(--rebote); }
   .puesto__n { position: absolute; z-index: -2; left: 0; right: 0; top: 0.16em; font: 400 calc(var(--h) * var(--alto-c) * 0.74)/0.8 var(--f-letrero); color: var(--kn); text-align: center; }
@@ -201,7 +201,7 @@
     .costo { font-size: 2.3rem; } .flecha { font-size: 1.4rem; }
 
     /* celular: la tarima se acuesta. Cada cartel es más corto que el de arriba y el plato se sale por la punta */
-    .top5 { padding-inline: var(--e-4); display: grid; gap: 1.6rem; overflow: hidden; } .top5__cab { position: static; align-items: end; gap: 1rem; } .top5__cab .titulo { width: auto; font-size: min(19vw, 8rem); text-align: left; white-space: nowrap; } .top5__cab .titulo span { display: inline; } .top5__cab .titulo span + span { font-size: 1em; } .top5__cab p { width: auto; max-width: 11ch; font-size: 1.15rem; }
+    .top5 { padding-inline: var(--e-4); display: grid; gap: 1.6rem; overflow: hidden; } .top5__cab { position: static; align-items: end; gap: 1rem; } .top5__cab .titulo { width: auto; font-size: min(19vw, 8rem); text-align: left; white-space: nowrap; } .top5__cab p { width: auto; max-width: 11ch; font-size: 1.15rem; }
     .top5__lista { height: auto; grid-template-columns: minmax(0, 1fr); gap: 8px; } .top5__lista > li:nth-child(n) { order: 0; } .top5__lista > li:nth-child(2) { margin-right: 4%; } .top5__lista > li:nth-child(3) { margin-right: 8%; } .top5__lista > li:nth-child(4) { margin-right: 12%; } .top5__lista > li:nth-child(5) { margin-right: 16%; }
     .puesto { height: auto; min-height: 148px; align-content: center; gap: 0.25rem; padding: 0.9rem min(33vw, 200px) 0.9rem min(21vw, 130px); } .puesto::before { border-radius: 8px; transform-origin: 0 50%; } .puesto:hover::before { transform: none; }
     .puesto__n { left: 0.08em; right: auto; top: 50%; translate: 0 -46%; font-size: min(30vw, 190px); } .puesto__foto { left: auto; right: -5vw; bottom: auto; top: 50%; translate: 0 -50%; width: min(38vw, 230px); }
