@@ -30,11 +30,21 @@ window.Cart = (() => {
   const items = $('#items');
   const el = (t, c, s) => { const e = document.createElement(t); if (c) e.className = c; if (s != null) e.textContent = s; return e; };
 
+  /* papelillo de Carnaval: sale de la mochila cada vez que entra algo al pedido */
+  function papelillo(de) {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const r = de.getBoundingClientRect(), x = r.left + r.width * 0.3, y = r.top + r.height * 0.6, C = ['#FF2440', '#00B9FF', '#7CFF6B', '#FFB700', '#FFF1DC'];
+    for (let i = 0; i < 26; i++) {
+      const p = el('i', 'papelillo'), dx = (Math.random() - 0.6) * 260, sube = 20 + Math.random() * 50, cae = 120 + Math.random() * 190, g = Math.random() * 900 - 450;
+      p.style.background = C[i % C.length]; document.body.append(p);
+      p.animate([{ transform: `translate(${x}px,${y}px) scale(0.4)`, opacity: 1 }, { transform: `translate(${x + dx * 0.6}px,${y - sube}px) rotate(${g * 0.4}deg)`, opacity: 1, offset: 0.25, easing: 'ease-in' }, { transform: `translate(${x + dx}px,${y + cae}px) rotate(${g}deg) scaleX(0.4)`, opacity: 0 }], { duration: 1100 + Math.random() * 700, easing: 'ease-out' }).onfinish = () => p.remove();
+    }
+  }
   let primera = true;
   function draw() {
     const n = cart.reduce((t, i) => t + i.q, 0), tot = cart.reduce((t, i) => t + i.q * i.unit, 0), antes = +($('#cnt').textContent || 0);
     $('#cnt').textContent = n; btn.classList.toggle('lleno', n > 0);
-    if (n > antes && !primera) { btn.classList.remove('brinca'); void btn.offsetWidth; btn.classList.add('brinca'); } primera = false;
+    if (n > antes && !primera) { btn.classList.remove('brinca'); void btn.offsetWidth; btn.classList.add('brinca'); papelillo(btn); } primera = false;
     $('#ctot').textContent = fmt(tot); const ct = $('#cntTot'); if (ct) ct.textContent = fmt(tot);
     items.replaceChildren(...cart.map((it, i) => {
       const li = el('li', 'pedido'), f = foto(it), im = f[2] ? el('i', f[1]) : new Image(); if (!f[2]) { im.src = f[1]; im.alt = ''; } im.classList.add('pedido__foto', f[2] ? 'alta' : 'plato');
