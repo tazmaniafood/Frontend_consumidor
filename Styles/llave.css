@@ -1,0 +1,52 @@
+/* =====================================================================
+   Pa'l Filo · Mi Llave, el asistente (lo arma JS/llave.js)
+   El botón flota abajo a la derecha, por encima de la barra de agregar.
+   En PC es una ventana; en celular ocupa toda la pantalla.
+   Mango solo en lo que se toca; lo que escribe la persona va en uva.
+   ===================================================================== */
+.llave-btn { --abajo: 24px; position: fixed; z-index: 36; right: 24px; bottom: calc(var(--abajo) + env(safe-area-inset-bottom, 0px)); display: flex; align-items: center; gap: 0.6rem; min-height: 58px; padding: 0 1.35rem 0 1.1rem; border: 2px solid rgb(255 241 220 / 0.9); border-radius: 29px; background: var(--uva); color: var(--crema); font: 400 1.15rem/1 var(--f-letrero); letter-spacing: 0.02em; cursor: pointer; transition: background 0.2s, opacity 0.25s, translate 0.25s var(--ease), visibility 0.25s; }
+.llave-btn:hover { background: #6E1CC4; } .llave-btn:focus-visible { outline: 3px solid var(--mango); outline-offset: 3px; }
+.llave-btn svg { width: 27px; height: 27px; color: var(--mango); }
+body:has(.add) .llave-btn { --abajo: 128px; } /* en los armadores va encima de la barra de agregar */
+.llave-abierta .llave-btn, .cajon-abierto .llave-btn, .ck-open .llave-btn { opacity: 0; visibility: hidden; translate: 0 12px; }
+.llave-abierta .aviso { display: none; } /* el chat ya dice qué entró al pedido */
+
+.llave { position: fixed; z-index: 58; right: 24px; bottom: 24px; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; width: 430px; height: min(720px, calc(100dvh - 110px)); overflow: hidden; border: 1.5px solid var(--linea-fuerte); border-radius: 18px; background: var(--sup-1); color: var(--crema); box-shadow: 0 24px 60px rgb(3 1 6 / 0.7); animation: llave-sube 0.32s var(--ease); }
+.llave[hidden] { display: none; }
+@keyframes llave-sube { from { translate: 0 26px; opacity: 0; } }
+.llave__cab { display: flex; align-items: center; gap: 0.75rem; padding: 0.7rem 0.7rem 0.7rem 1rem; border-bottom: 1.5px solid var(--linea); background: var(--noche); }
+.llave__cab > div { flex: 1; min-width: 0; } .llave__cab h2 { font-size: 1.35rem; line-height: 1.1; } .llave__cab p { color: var(--texto-2); font-weight: 700; font-size: 0.9rem; }
+.llave__cab .btn-texto { flex: none; font-size: 0.9rem; }
+
+.llave__log { display: flex; flex-direction: column; gap: 0.9rem; padding: 1.1rem 1rem; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--linea-fuerte) transparent; outline: none; }
+.llave__el { display: grid; justify-items: start; gap: 0.65rem; min-width: 0; } .llave__el > * { max-width: 100%; }
+.llave__el > p { font-weight: 700; line-height: 1.45; text-wrap: pretty; }
+.llave__yo { align-self: flex-end; max-width: 84%; padding: 0.6rem 0.95rem; border-radius: 16px 16px 4px 16px; background: var(--uva); font-weight: 700; line-height: 1.4; overflow-wrap: anywhere; }
+.llave__piensa { display: flex; gap: 6px; padding: 0.7rem 0; } .llave__piensa i { width: 9px; height: 9px; border-radius: 50%; background: var(--mango); animation: llave-p 0.9s ease-in-out infinite; } .llave__piensa i:nth-child(2) { animation-delay: 0.12s; } .llave__piensa i:nth-child(3) { animation-delay: 0.24s; }
+@keyframes llave-p { 40% { translate: 0 -6px; } 80% { translate: 0 0; } }
+
+.llave__chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.llave__chip { min-height: 44px; padding: 0 0.95rem; border: 1.5px solid var(--mango); border-radius: 22px; background: none; color: var(--mango); font: 800 1rem/1.1 var(--f-texto); cursor: pointer; } .llave__chip:hover { background: var(--mango); color: var(--noche); }
+.llave__ir { display: inline-flex; align-items: center; min-height: 44px; color: var(--mango); font-weight: 800; text-underline-offset: 4px; }
+.llave__wa { padding: 0 1.1rem; border-radius: 10px; background: var(--lima); color: var(--noche); text-decoration: none; }
+
+.llave__ficha { display: grid; grid-template-columns: 78px minmax(0, 1fr); gap: 0.2rem 0.85rem; align-items: center; width: 100%; padding: 0.75rem; border-radius: 12px; background: var(--sup-3); }
+.llave__ficha > img { width: 78px; height: 78px; object-fit: contain; } .llave__ficha > .beb { height: 78px; justify-self: center; }
+.llave__ficha.ancha { grid-template-columns: minmax(0, 1fr); padding: 0 0 0.75rem; overflow: hidden; } .llave__ficha.ancha > img { width: 100%; height: 150px; object-fit: cover; object-position: 100% 78%; } .llave__ficha.ancha > :not(img) { margin-inline: 0.85rem; }
+.llave__ficha h3 { font: 400 1.2rem/1.15 var(--f-letrero); } .llave__ficha p { color: var(--texto-2); font-weight: 700; font-size: 0.95rem; line-height: 1.35; } .llave__ficha .llave__ir { min-height: 34px; font-size: 0.95rem; }
+.llave__op { grid-column: 1 / -1; display: flex; gap: 0.45rem; margin-top: 0.4rem; }
+.llave__op button { flex: 1; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.1rem 0.45rem; min-height: 48px; padding: 0.3rem 0.4rem; border: 0; border-radius: 9px; background: var(--mango); color: var(--noche); font: 800 0.95rem/1.1 var(--f-texto); cursor: pointer; transition: background 0.2s; } .llave__op b { font: 400 1.15rem/1 var(--f-letrero); }
+.llave__op button:hover { background: #FFC52E; } .llave__op button.va { background: var(--lima); }
+.llave :is(.llave__chip, .llave__ir, .llave__op button, .btn-texto):focus-visible { outline: 3px solid var(--crema); outline-offset: 2px; }
+
+.llave__pie { display: flex; gap: 0.6rem; padding: 0.75rem 0.85rem calc(0.75rem + env(safe-area-inset-bottom, 0px)); border-top: 1.5px solid var(--linea); background: var(--noche); }
+.llave__pie input { flex: 1; min-width: 0; min-height: 52px; padding: 0 1rem; border: 1.5px solid var(--linea-fuerte); border-radius: 26px; background: var(--sup-2); color: var(--crema); font: 700 1rem/1 var(--f-texto); } .llave__pie input::placeholder { color: var(--texto-2); } .llave__pie input:focus { outline: none; border-color: var(--mango); }
+.llave__pie button { flex: none; display: grid; place-items: center; width: 52px; height: 52px; padding: 0; border: 0; border-radius: 50%; background: var(--mango); color: var(--noche); cursor: pointer; } .llave__pie button:focus-visible { outline: 3px solid var(--crema); outline-offset: 2px; } .llave__pie svg { width: 26px; height: 26px; }
+
+@media (max-width: 719px) {
+  .llave { inset: 0 0 auto; width: 100%; height: 100dvh; border: 0; border-radius: 0; } .llave-abierta { overflow: hidden; } .llave__cab { padding-top: calc(0.7rem + env(safe-area-inset-top, 0px)); }
+  .llave-btn { --abajo: 18px; right: 14px; justify-content: center; width: 58px; padding: 0; } .llave-btn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  body:has(.barra-pulgar.on) .llave-btn { --abajo: 104px; } body:has(.add) .llave-btn { --abajo: 108px; }
+  .en-vitrina .llave-btn { opacity: 0; visibility: hidden; } /* ahí ya está el botón de agregar el combo */
+}
+@media (prefers-reduced-motion: reduce) { .llave, .llave__piensa i { animation: none; } }

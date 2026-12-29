@@ -44,6 +44,9 @@
 .fiesta .flecha--sobria { background: rgb(13 9 25 / 0.6); }
 .tesela--ven .flecha--sobria, .tesela--ven .flecha--sobria:is(:hover, :active) { border-color: var(--noche); background: var(--noche); color: var(--crema); }
 
+/* los combos van sin banderines: ahí manda la foto */
+.combo .flecha { margin-bottom: 0; border-radius: 12px; } .combo .flecha::after { content: none; }
+
 /* apagado: ni color ni banderines */
 .btn:disabled, .btn[aria-disabled="true"] { margin-bottom: 0; box-shadow: none; } .btn:disabled::after, .btn[aria-disabled="true"]::after { content: none; }
 .add .btn, .buy .btn { overflow: visible; }

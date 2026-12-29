@@ -82,9 +82,10 @@
   .combo__detalle > div { min-height: 0; overflow: hidden; }
   .combo.on .combo__detalle { grid-template-rows: 1fr; visibility: visible; opacity: 1; }
   .combo__detalle p { padding-top: 0.35rem; font-weight: 800; font-size: clamp(1.15rem, 0.95rem + 0.6vw, 1.5rem); line-height: 1.4; }
-  .combo__aparte { display: inline-block; padding-block: 0.35rem; color: var(--texto-2); font-weight: 700; font-size: 1rem; text-underline-offset: 4px; } .combo__aparte:hover { color: var(--crema); }
-  .combo__pide { display: flex; align-items: center; gap: 1.3rem; padding: 1rem 0.6rem 1.5rem 0; }
-  .combo__precio { display: inline-flex; align-items: flex-start; color: var(--crema); font-size: clamp(2.5rem, 1.8rem + 1.7vw, 3.8rem); line-height: 1; } .combo__precio small { font-size: 0.5em; margin-top: 0.12em; }
+  .combo__pide { display: flex; align-items: flex-end; gap: clamp(1.4rem, 2.4vw, 2.4rem); padding: 1.3rem 0.6rem 1rem 0; } .combo__pide .flecha { min-height: 66px; padding-inline: 2rem; }
+  /* un solo precio por todo lo que se ve en la foto */
+  .combo__precio.combo__precio { display: grid; gap: 0.3rem; padding: 0; line-height: 1; } .combo__todo { font: 800 1.05rem/1 var(--f-texto); }
+  .combo__precio b { display: flex; align-items: flex-start; font-size: clamp(3.2rem, 2.2rem + 2.4vw, 5rem); line-height: 0.9; } .combo__precio small { margin: 0.1em 0.04em 0; font-size: 0.46em; line-height: 1; }
   .con-escenas .vitrina { height: calc(var(--alto) * 2.4); }
   .con-escenas .vitrina__marco { position: sticky; top: var(--barra); height: var(--alto); contain: strict; }
 
