@@ -15,7 +15,7 @@ body:has(.add) .llave-btn { --abajo: 128px; } /* en los armadores va encima de l
 .llave[hidden] { display: none; }
 @keyframes llave-sube { from { translate: 0 26px; opacity: 0; } }
 .llave__cab { display: flex; align-items: center; gap: 0.75rem; padding: 0.7rem 0.7rem 0.7rem 1rem; border-bottom: 1.5px solid var(--linea); background: var(--noche); }
-.llave__cab > div { flex: 1; min-width: 0; } .llave__cab h2 { font-size: 1.35rem; line-height: 1.1; } .llave__cab p { color: var(--texto-2); font-weight: 700; font-size: 0.9rem; }
+.llave__cab > div { flex: 1; min-width: 0; } .llave__cab h2 { font-size: 1.35rem; line-height: 1.1; white-space: nowrap; } .llave__cab p { color: var(--texto-2); font-weight: 700; font-size: 0.9rem; }
 .llave__cab .btn-texto { flex: none; font-size: 0.9rem; }
 
 .llave__log { display: flex; flex-direction: column; gap: 0.9rem; padding: 1.1rem 1rem; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--linea-fuerte) transparent; outline: none; }
@@ -46,7 +46,7 @@ body:has(.add) .llave-btn { --abajo: 128px; } /* en los armadores va encima de l
 @media (max-width: 719px) {
   .llave { inset: 0 0 auto; width: 100%; height: 100dvh; border: 0; border-radius: 0; } .llave-abierta { overflow: hidden; } .llave__cab { padding-top: calc(0.7rem + env(safe-area-inset-top, 0px)); }
   .llave-btn { --abajo: 18px; right: 14px; justify-content: center; width: 58px; padding: 0; } .llave-btn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  body:has(.barra-pulgar.on) .llave-btn { --abajo: 104px; } body:has(.add) .llave-btn { --abajo: 108px; }
+  html:not(.en-menu, .en-mesa) body:has(.barra-pulgar.on) .llave-btn { --abajo: 104px; } body:has(.add) .llave-btn { --abajo: 108px; }
   .en-vitrina .llave-btn { opacity: 0; visibility: hidden; } /* ahí ya está el botón de agregar el combo */
 }
 @media (prefers-reduced-motion: reduce) { .llave, .llave__piensa i { animation: none; } }

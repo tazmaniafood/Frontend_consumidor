@@ -49,7 +49,7 @@ window.Llave = (() => {
     const P = c => menu.pizzas.find(x => norm(x.corto).trim() === c);
     if (hay(t, / hawai+an/)) return P('hawaiana'); if (hay(t, / ay dios/)) return P('ay dios mio'); if (hay(t, / tropical/)) return P('tropical'); if (hay(t, / californian/)) return P('californiana'); if (hay(t, / (4k|4 k|cuatro k) /)) return P('la 4k'); if (hay(t, / legendari/)) return P('legendaria');
     if (hay(t, / rebosa/)) return menu.salchis[1]; if (hay(t, / mazorca/)) return menu.mazorcas[0]; if (hay(t, / la pal filo | salchi\w* (pal filo|clasica|normal|sencilla) /)) return menu.salchis[0];
-    if (hay(t, / pizzas? (de |con )?(pepperoni|peperoni) /)) return P('pepperoni'); if (hay(t, / pizzas? de (camaron|camarones) | shrimp pizza /)) return P('camarones');
+    if (hay(t, / pizzas? (de |con )?(pepperoni|peperoni) | (pepperoni|peperoni) pizzas? /)) return P('pepperoni'); if (hay(t, / pizzas? de (camaron|camarones) | shrimp pizza /)) return P('camarones');
     if (hay(t, / (coca|cocas|coke|cokes|cocacola|coca cola) /)) return menu.bebidas.find(b => /coca/i.test(b.n)); if (hay(t, / pepsis? /)) return menu.bebidas.find(b => /pepsi/i.test(b.n)); if (hay(t, / sprites? /)) return menu.bebidas.find(b => /sprite/i.test(b.n));
     return null;
   }
@@ -139,7 +139,7 @@ window.Llave = (() => {
     }
     /* cuántos son */
     const g = t.match(new RegExp(' (?:somos|para|for|there are|were|party of) ' + NN + ' ')) || t.match(new RegExp(' ' + NN + ' (?:personas?|people|of us|amigos|friends) '));
-    if (g && !hay(t, QUIERE)) return gente(num(g[1])); if (hay(t, / (yo solo|sola|solo yo|para mi|just me|only me|myself) /)) return gente(1); if (hay(t, / (parche|familia|crew|family) /) && !hay(t, / pizza /)) return gente(4);
+    if (g && (!hay(t, QUIERE) || hay(t, / combos? /))) return gente(num(g[1])); if (hay(t, / (yo solo|sola|solo yo|para mi|just me|only me|myself) /)) return gente(1); if (hay(t, / (parche|familia|crew|family) /) && !hay(t, / pizza /)) return gente(4);
 
     for (const [r, f] of SABE) if (r.test(t)) return f(t);
 
@@ -167,7 +167,7 @@ window.Llave = (() => {
   btn.className = 'llave-btn'; btn.type = 'button'; btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', 'llave');
   btn.innerHTML = `<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M6 4h20a4 4 0 0 1 4 4v11a4 4 0 0 1-4 4H15l-7 6v-6H6a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4Z" fill="currentColor"/></svg><span>${tx('¿Qué pido?', 'What should I get?')}</span>`;
   caja.className = 'llave'; caja.id = 'llave'; caja.hidden = true; caja.setAttribute('role', 'dialog'); caja.setAttribute('aria-labelledby', 'llaveT');
-  caja.innerHTML = `<header class="llave__cab"><img src="${raiz}IMG/Logo-palfilo-sello.png" alt="" width="46" height="46"><div><h2 class="plana" id="llaveT" lang="es">Mi Llave</h2><p>${tx('Asistente automático', 'Automatic assistant')}</p></div><button type="button" class="btn-texto" data-nueva>${tx('Empezar de nuevo', 'Start over')}</button><button type="button" class="cajon__x" data-cerrar aria-label="${tx('Cerrar el chat', 'Close chat')}"></button></header>
+  caja.innerHTML = `<header class="llave__cab"><img src="${raiz}IMG/Logo-palfilo-sello.png" alt="" width="46" height="46"><div><h2 class="plana" id="llaveT" lang="es">Mi Llave</h2><p>${tx('Asistente automático', 'Automatic assistant')}</p></div><button type="button" class="btn-texto" data-nueva>${tx('Reiniciar', 'Restart')}</button><button type="button" class="cajon__x" data-cerrar aria-label="${tx('Cerrar el chat', 'Close chat')}"></button></header>
     <div class="llave__log" id="llaveLog" role="log" aria-live="polite" tabindex="-1"></div>
     <form class="llave__pie"><label class="sr" for="llaveTx">${tx('Escribe tu mensaje', 'Type your message')}</label><input id="llaveTx" autocomplete="off" enterkeyhint="send" maxlength="240" placeholder="${tx('Ej. somos 3 y tenemos $30', 'E.g. two hawaianas and a Coke')}"><button type="submit" aria-label="${tx('Enviar', 'Send')}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20V5M5.5 11.5 12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></form>`;
   document.body.append(btn, caja);
