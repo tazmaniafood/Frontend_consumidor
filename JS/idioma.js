@@ -18,6 +18,9 @@
       if (u.href === location.href) location.reload(); else location.replace(u.href);
     });
   });
+  /* celular: la sección actual siempre a la vista en el menú que corre */
+  const menu = document.querySelector('.menu'), aqui = menu?.querySelector('[aria-current="page"]');
+  if (menu) { const fin = () => menu.classList.toggle('al-final', menu.scrollLeft + menu.clientWidth > menu.scrollWidth - 6); if (aqui) menu.scrollLeft = aqui.offsetLeft - (menu.clientWidth - aqui.offsetWidth) / 2; menu.addEventListener('scroll', fin, { passive: true }); addEventListener('resize', fin); fin(); }
   if (!en) return;
 
   const D = {
