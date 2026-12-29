@@ -49,11 +49,11 @@
     for (const [r, f] of REGLAS) { const m = t.match(r); if (m) return f(m); }
     return t.includes(', ') ? lista(t) : t;
   }
-  const fuera = 'script, style, .es, .en, [lang="es"], input, textarea, .llave__yo';
+  const fuera = 'script, style, .es, .en, [lang="es"], input, textarea, .chat__yo';
   function nodo(n) {
     if (n.nodeType === 3) { const v = n.nodeValue, t = v.trim(); if (!t || !n.parentElement || n.parentElement.closest(fuera)) return; const x = n.parentElement.id === 'pvSub' && t.includes(' · ') ? t.split(' · ').map((y, k) => k ? tr(y) : y).join(' · ') : tr(t); /* el primero es el nombre del plato */ if (x !== t) n.nodeValue = v.replace(t, () => x); return; }
     if (n.nodeType !== 1 || n.matches(fuera)) return; n.childNodes.forEach(nodo);
   }
-  const zonas = document.querySelectorAll('main.armador, main.bebidas, #items, #toast, #llaveLog');
+  const zonas = document.querySelectorAll('main.armador, main.bebidas, #items, #toast, #charla');
   zonas.forEach(z => { nodo(z); new MutationObserver(ms => ms.forEach(m => m.type === 'characterData' ? nodo(m.target) : m.addedNodes.forEach(nodo))).observe(z, { childList: true, subtree: true, characterData: true }); });
 })();

@@ -60,7 +60,7 @@
     document.querySelectorAll('.cartelito__caja[aria-expanded="true"]').forEach(b => { if (!b.contains(ev.target)) b.setAttribute('aria-expanded', 'false'); });
   });
 
-  if (e.abierto) return;
+  if (e.abierto || document.body.classList.contains('chat')) return; /* en el asistente no hay cartel: lo dice él */
   try { if (sessionStorage.getItem('palfilo-cartel') && !new URLSearchParams(location.search).has('cerrado')) return; } catch (_) {}
 
   const dlg = document.createElement('dialog');

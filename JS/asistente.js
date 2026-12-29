@@ -1,16 +1,18 @@
-/* Mi Llave: el asistente de la tienda (todas las páginas).
-   Contesta solo, sin internet de por medio: entiende lo que la persona escribe (español o
-   inglés), recomienda, resuelve dudas y mete platos al pedido.
-   - El menú y los precios NO están aquí: los lee de Pages/*.html e index.html la primera vez
-     que se abre, así siempre dice lo mismo que la tienda.
+/* Mi Llave: el asistente de Pa'l Filo. Vive solo en asistente.html (asst.palfilo.com).
+   Contesta aquí mismo, sin inteligencia artificial de por medio: entiende lo que la persona
+   escribe (español o inglés), recomienda, resuelve dudas, arma el pedido y lo termina.
+   - El menú y los precios NO están aquí: los lee de Pages/*.html e index.html al abrir,
+     así siempre dice lo mismo que la tienda.
    - Lo que no sabe con certeza (zonas, costo del domicilio, alergias) lo manda a WhatsApp.
-   - La charla sigue viva al cambiar de página (sessionStorage) y se borra al cerrar la pestaña.
+   - El carrito y el formulario son los mismos de la tienda (JS/cart.js y JS/checkout.js).
+   - La charla sigue viva al recargar (sessionStorage) y se borra al cerrar la pestaña.
    Para enseñarle algo nuevo: agrega una línea en SABE (pregunta → respuesta). */
-window.Llave = (() => {
+window.Asistente = (() => {
   const raiz = new URL('..', document.currentScript.src).href, en = document.documentElement.lang === 'en', tx = (es, i) => en ? i : es;
+  const TIENDA = location.hostname.startsWith('asst.') ? 'https://palfilo.com/' : raiz;
   const fmt = n => '$' + (n % 1 ? n.toFixed(2) : n), esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   const norm = s => ' ' + s.toLowerCase().replace(/[;+&\n]|,(?!\d)/g, ' y ').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/['’´`]/g, '').replace(/[^a-z0-9.$]+/g, ' ').replace(/\.(?!\d)/g, ' ').replace(/\s+/g, ' ').trim() + ' ';
-  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches, chico = matchMedia('(max-width: 719px)');
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------- 1. El menú, leído de las mismas páginas de la tienda ---------- */
   let menu = null, pidiendo = null;
@@ -19,8 +21,8 @@ window.Llave = (() => {
     return pidiendo ||= Promise.all(['Pages/pizza.html', 'Pages/salchipapas.html', 'Pages/mazorcada.html', 'Pages/bebidas.html', 'index.html'].map(pagina)).then(([pz, sa, mz, be, ini]) => {
       const abs = s => new URL(s, raiz + 'Pages/').href, ing = o => [...o.querySelectorAll('.lleva i')].map(i => i.textContent);
       const tams = [...pz.querySelectorAll('[data-g="size"] b, [data-g="size"]')].filter(e => e.dataset.g).map(e => (e.querySelector('b') || e).textContent.trim());
-      const pizzas = [...pz.querySelectorAll('[data-g="base"]')].map(o => { const n = o.querySelector('b').textContent, libre = !!o.dataset.custom; return { tipo: 'pizza', libre, n: libre ? n : 'Pizza ' + n, corto: n, ing: ing(o), foto: abs(o.dataset.img), ir: 'Pages/pizza.html?esp=' + encodeURIComponent(n), op: o.dataset.pz.split(',').map((p, i) => ({ l: tams[i], p: +p, linea: libre ? [tams[i], 'Solo masa y queso'] : [tams[i], n] })) }; });
-      const plato = (d, pag) => [...d.querySelectorAll('[data-g="base"]')].map(o => ({ tipo: 'plato', n: o.dataset.name, corto: o.querySelector('b').textContent, ing: ing(o), foto: o.dataset.img, ir: `Pages/${pag}.html?esp=` + encodeURIComponent(o.querySelector('b').textContent), op: [{ l: '', p: +o.dataset.p, linea: ['Sin extras'] }] }));
+      const pizzas = [...pz.querySelectorAll('[data-g="base"]')].map(o => { const n = o.querySelector('b').textContent, libre = !!o.dataset.custom; return { tipo: 'pizza', libre, n: libre ? n : 'Pizza ' + n, corto: n, ing: ing(o), foto: abs(o.dataset.img), op: o.dataset.pz.split(',').map((p, i) => ({ l: tams[i], p: +p, linea: libre ? [tams[i], 'Solo masa y queso'] : [tams[i], n] })) }; });
+      const plato = (d, pag) => [...d.querySelectorAll('[data-g="base"]')].map(o => ({ tipo: 'plato', n: o.dataset.name, corto: o.querySelector('b').textContent, ing: ing(o), foto: o.dataset.img, op: [{ l: '', p: +o.dataset.p, linea: ['Sin extras'] }] }));
       const extras = [...pz.querySelectorAll('[data-g="ex"]')].map(o => [o.querySelector('b').textContent, +o.dataset.p]), salsas = [...sa.querySelectorAll('[data-g="sa"]')].map(o => [o.querySelector('b').textContent, +o.dataset.p]);
       const bebidas = [...be.querySelectorAll('.bb')].map(b => ({ tipo: 'bebida', n: b.dataset.n, corto: b.dataset.n, ing: [], lata: 'beb beb--' + b.dataset.n.split('-')[0].toLowerCase(), op: [...b.querySelectorAll('.tam')].map(t => ({ l: t.dataset.l, p: +t.dataset.p, linea: ['Bebida'], n: b.dataset.n + ' ' + t.dataset.l })) }));
       const combos = [...ini.querySelectorAll('.combo')].map((c, i) => { const b = c.querySelector('[data-combo]'), im = ini.querySelectorAll('.afiche img')[i]; return { tipo: 'combo', n: b.dataset.combo, corto: c.querySelector('[lang="es"]').textContent, ing: b.dataset.lineas.split('|'), foto: new URL(im.getAttribute('src'), raiz).href, ancha: 1, op: [{ l: '', p: +b.dataset.precio, linea: b.dataset.lineas.split('|') }] }; });
@@ -30,11 +32,11 @@ window.Llave = (() => {
   const comida = () => [...menu.salchis, ...menu.pizzas.filter(p => !p.libre), ...menu.mazorcas];
 
   /* ---------- 2. Lo que se pinta ---------- */
-  const chip = (t, d) => `<button type="button" class="llave__chip" data-di="${esc(d || t)}">${esc(t)}</button>`, chips = L => `<div class="llave__chips">${L.map(x => Array.isArray(x) ? chip(...x) : chip(x)).join('')}</div>`;
-  const p = t => `<p>${t}</p>`, ir = (t, u) => `<a class="llave__ir" href="${raiz + u}">${esc(t)}</a>`;
-  const wa = (t, msg) => `<a class="llave__ir llave__wa" target="_blank" rel="noopener" href="https://wa.me/${Checkout.WA}?text=${encodeURIComponent(msg)}">${esc(t)}</a>`;
+  const chip = (t, d) => `<button type="button" class="chat__chip" data-di="${esc(d || t)}">${esc(t)}</button>`, chips = L => `<div class="chat__chips">${L.map(x => Array.isArray(x) ? chip(...x) : chip(x)).join('')}</div>`;
+  const p = t => `<p>${t}</p>`, ir = (t, u) => `<a class="chat__ir" href="${TIENDA + u}" target="_blank" rel="noopener">${esc(t)}</a>`;
+  const wa = (t, msg) => `<a class="chat__ir chat__wa" target="_blank" rel="noopener" href="https://wa.me/${Checkout.WA}?text=${encodeURIComponent(msg)}">${esc(t)}</a>`;
   const boton = (d, o, solo) => `<button type="button" data-meter='${esc(JSON.stringify({ name: o.n || d.n, lines: o.linea, unit: o.p })).replace(/'/g, '&#39;')}'>${o.l && !solo ? `<span>${esc(o.l.replace('Personal (lata)', tx('Lata', 'Can')))}</span> ` : `<span>${tx('Agregar', 'Add')}</span> `}<b>${fmt(o.p)}</b></button>`;
-  const ficha = d => `<article class="llave__ficha${d.ancha ? ' ancha' : ''}">${d.lata ? `<i class="${d.lata}"></i>` : `<img src="${esc(d.foto)}" alt="" loading="lazy" onerror="this.src='${raiz}IMG/Pizzas/base-queso.webp?v=82'">`}<div><h3 lang="es">${esc(d.tipo === 'combo' ? d.corto : d.n)}</h3>${d.ing.length ? `<p>${esc(d.ing.join(', '))}</p>` : ''}${d.ir ? ir(tx('Ponerle extras', 'Add extras'), d.ir) : ''}</div><div class="llave__op">${d.op.map(o => boton(d, o)).join('')}</div></article>`;
+  const ficha = d => `<article class="chat__ficha${d.ancha ? ' ancha' : ''}">${d.lata ? `<i class="${d.lata}"></i>` : `<img src="${esc(d.foto)}" alt="" loading="lazy" onerror="this.src='${raiz}IMG/Pizzas/base-queso.webp?v=82'">`}<div><h3 lang="es">${esc(d.tipo === 'combo' ? d.corto : d.n)}</h3>${d.ing.length ? `<p>${esc(d.ing.join(', '))}</p>` : ''}</div><div class="chat__op">${d.op.map(o => boton(d, o)).join('')}</div></article>`;
   const fichas = L => L.map(ficha).join('');
 
   /* ---------- 3. Entender ---------- */
@@ -51,7 +53,16 @@ window.Llave = (() => {
     if (hay(t, / rebosa/)) return menu.salchis[1]; if (hay(t, / mazorca/)) return menu.mazorcas[0]; if (hay(t, / la pal filo | salchi\w* (pal filo|clasica|normal|sencilla) /)) return menu.salchis[0];
     if (hay(t, / pizzas? (de |con )?(pepperoni|peperoni) | (pepperoni|peperoni) pizzas? /)) return P('pepperoni'); if (hay(t, / pizzas? de (camaron|camarones) | shrimp pizza /)) return P('camarones');
     if (hay(t, / (coca|cocas|coke|cokes|cocacola|coca cola) /)) return menu.bebidas.find(b => /coca/i.test(b.n)); if (hay(t, / pepsis? /)) return menu.bebidas.find(b => /pepsi/i.test(b.n)); if (hay(t, / sprites? /)) return menu.bebidas.find(b => /sprite/i.test(b.n));
+    if (hay(t, / (a (tu|mi) gusto|pizza personalizada|pizza en blanco|build (your|my) own|custom pizza) /)) return menu.pizzas.find(x => x.libre);
     return null;
+  }
+  /* extras y salsas: cómo los dice la gente, contra el nombre del menú */
+  const EXTRA = [[/ (carne molida|molida|ground beef) /, 'Carne molida'], [/ (carne desmechada|desmechada|carne|res|beef) /, 'Carne desmechada'], [/ (pollo|pollo desmechado|chicken) /, 'Pollo desmechado'], [/ (queso|quesito|cheese) /, 'Queso extra'], [/ (jamon|ham) /, 'Jamón'], [/ (tocineta|tocino|bacon) /, 'Tocineta'], [/ (pepperoni|peperoni) /, 'Pepperoni'], [/ chorizos? /, 'Chorizo'], [/ (camaron|camarones|shrimp) /, 'Camarones'], [/ (champinon|champinones|hongos?|mushrooms?) /, 'Champiñones'], [/ (pina|pinas|pineapple) /, 'Piña'], [/ (maiz|maicito|corn) /, 'Maíz'], [/ (cebollas?|onions?) /, 'Cebolla'], [/ (pimenton|pimentones|pimiento|bell pepper|peppers) /, 'Pimentón'], [/ (tomates?|tomato|tomatoes) /, 'Tomate'], [/ jalapenos? /, 'Jalapeño'], [/ (duraznos?|melocoton|peach|peaches) /, 'Durazno'], [/ (cerezas?|cherry|cherries) /, 'Cereza']];
+  const SALSA = [[/ (pal filo|la casa|house) /, /filo/i], [/ (rosada|pink) /, /rosada/i], [/ (verde|green) /, /verde/i], [/ (tocino|tocineta|bacon) /, /tocino/i], [/ (tomate|ketchup|catsup) /, /tomate/i], [/ (bbq|barbacoa|barbecue) /, /bbq/i], [/ (chile|picante|hot|spicy) /, /chile/i]];
+  /* lo que hay en un pedazo de frase: [extras], [salsas] */
+  function leeExtras(t) {
+    if (hay(t, / (salsas?|sauce|sauces|ketchup|bbq) /)) { const S = SALSA.filter(([r]) => r.test(t)).map(([, m]) => menu.salsas.find(x => m.test(x[0]))).filter(Boolean); return [[], S]; }
+    let u = t; const E = []; for (const [r, n] of EXTRA) if (r.test(u)) { const x = menu.extras.find(e => e[0] === n); if (x) E.push(x); u = u.replace(r, ' '); } return [E, []];
   }
   const QUIERE = / (quiero|quisiera|dame|deme|agrega\w*|ponme|pon|mandame|pido|anade\w*|metele|mete|add|want|give me|get me|ill have|ill take|id like|i would like|order) /;
   /* sinónimos: lo que dice la gente → cómo se llama en el menú */
@@ -59,17 +70,24 @@ window.Llave = (() => {
 
   let espera = null; /* lo que falta para terminar de agregar algo: { d, q } */
   let cola = [];
-  const suma = (d, o, q) => { Cart.add({ name: o.n || d.n, lines: o.linea, unit: o.p, q }); return `${q > 1 ? q + 'x ' : ''}<b lang="es">${esc(o.n || d.n)}</b>${o.l && d.tipo === 'pizza' ? ' ' + esc(o.l) : ''}, ${fmt(o.p * q)}`; };
-  const SEGUIR = () => chips([[tx('Algo de tomar', 'Something to drink')], [tx('Ver mi pedido', 'View my order')], [tx('Quiero algo más', 'Something else')]]);
-  function preguntaTam(d, q) { espera = { d, q }; return p(tx(`¿De qué tamaño la <b>${esc(d.n)}</b>?`, `What size for the <b>${esc(d.n)}</b>?`)) + chips(d.op.map(o => [o.l.replace('Personal (lata)', tx('Lata', 'Can')) + ' ' + fmt(o.p), o.l])); }
+  /* el precio y las líneas quedan igual que si lo hubieran armado en la tienda */
+  function armado(d, o, { ex = [], sa = [], sin = [] }) {
+    const L = d.libre ? [o.l, ex.length ? 'Ingredientes: ' + ex.map(e => e[0]).join(', ') : 'Solo masa y queso'] : d.tipo === 'plato' ? [] : [...o.linea];
+    if (ex.length && !d.libre) L.push('Extra: ' + ex.map(e => e[0]).join(', ')); if (sa.length) L.push('Salsas: ' + sa.map(e => e[0]).join(', ')); if (sin.length) L.push('Sin ' + sin.join(', '));
+    return { name: o.n || d.n, lines: L.length ? L : ['Sin extras'], unit: o.p + [...ex, ...sa].reduce((t, e) => t + e[1], 0) };
+  }
+  const detalle = ({ ex = [], sa = [], sin = [] }) => [ex.length || sa.length ? tx('con ', 'with ') + `<span>${esc([...ex, ...sa].map(e => e[0].toLowerCase()).join(', '))}</span>` : '', sin.length ? tx('sin ', 'no ') + `<span>${esc(sin.join(', '))}</span>` : ''].filter(Boolean).join(' ');
+  const suma = (d, o, q, x = {}) => { const it = armado(d, o, x), de = detalle(x); Cart.add({ ...it, q }); return `${q > 1 ? q + 'x ' : ''}<b lang="es">${esc(it.name)}</b>${o.l && d.tipo === 'pizza' ? ' ' + esc(o.l) : ''}${de ? ' ' + de : ''}, ${fmt(it.unit * q)}`; };
+  const SEGUIR = () => chips([[tx('Algo de tomar', 'Something to drink')], [tx('Ver mi pedido', 'View my order')], [tx('Terminar pedido', 'Finish my order')]]);
+  function preguntaTam(d, q, x) { espera = { d, q, x }; return p(tx(`¿De qué tamaño la <b>${esc(d.n)}</b>?`, `What size for the <b>${esc(d.n)}</b>?`)) + chips(d.op.map(o => [o.l.replace('Personal (lata)', tx('Lata', 'Can')) + ' ' + fmt(o.p), o.l])); }
   /* sigue con lo que quedó en fila (primero lo que ya está completo) y al final cuenta qué entró */
   const cual = ({ d, t }) => d.op.length === 1 ? 0 : d.tipo === 'bebida' ? tamBebida(t) : tamPizza(t);
   function despacha(listo) {
     cola.sort((a, b) => (cual(a) < 0) - (cual(b) < 0));
     while (cola.length) {
-      const { d, q } = cola[0], k = cual(cola.shift());
-      if (k < 0) return (listo.length ? p(tx('Va en tu pedido: ', 'In your order: ') + listo.join('; ') + '.') : '') + preguntaTam(d, q);
-      listo.push(suma(d, d.op[k], q));
+      const { d, q, x } = cola[0], k = cual(cola.shift());
+      if (k < 0) return (listo.length ? p(tx('Va en tu pedido: ', 'In your order: ') + listo.join('; ') + '.') : '') + preguntaTam(d, q, x);
+      listo.push(suma(d, d.op[k], q, x));
     }
     return p(tx('Listo, va en tu pedido: ', 'Done, in your order: ') + listo.join('; ') + '.') + SEGUIR();
   }
@@ -86,21 +104,23 @@ window.Llave = (() => {
     [/ (persona real|humano|una persona|alguien|asesor|whatsapp|whats|telefono|numero de|llamar|llamo|human|real person|someone|agent|phone|call) /, () => p(tx('Claro. Por WhatsApp te atiende la gente de Pa’l Filo.', 'Sure. The Pa’l Filo crew answers on WhatsApp.') + (abierto() ? '' : ' ' + esc(horario()) + '.')) + wa(tx('Abrir WhatsApp', 'Open WhatsApp'), tx('Hola Pa’l Filo, tengo una pregunta: ', 'Hi Pa’l Filo, I have a question: '))],
     [/ (catering|evento|eventos|cumpleanos|boda|matrimonio|oficina|event|events|birthday|wedding|office party) /, () => p(tx('Para eventos hacemos catering: bandejas llenas y la gente sirviéndose. Se cotiza según tu fecha y cuántos son.', 'We cater events: full trays and everybody helping themselves. We quote it by date and head count.')) + ir(tx('Ver catering', 'See catering'), 'Pages/catering.html')],
     [/ (horario|horarios|a que hora|que hora|abren|abiertos?|abierta|cierran|cerrados?|atienden|que dias|hours|open|close|closed|closing|what time) /, () => p(tx('Atendemos de miércoles a domingo, de 6 a 11 pm, hora de San José. ', 'We’re open Wednesday to Sunday, 6 to 11 pm, San José time. ') + '<b>' + esc(horario()) + '</b>.') + (abierto() ? '' : p(tx('Igual puedes dejar tu pedido armado y te respondemos al abrir.', 'You can still leave your order and we’ll reply when we open.')))],
-    [/ (pagar|pago|pagos|tarjeta|efectivo|apple pay|google pay|zelle|venmo|cash|card|pay|payment) /, t => hay(t, / (quiero pagar|ir a pagar|ya quiero pagar|checkout) /) ? miPedido() : p(tx('En efectivo al recibir, o con tarjeta, Apple Pay o Google Pay con un link seguro que te mandamos por WhatsApp.', 'Cash when you get it, or card, Apple Pay or Google Pay through a secure link we send on WhatsApp.')) + (hay(t, / (zelle|venmo) /) ? p(tx('Zelle y Venmo no aparecen entre los pagos de la página; pregúntanos por WhatsApp.', 'Zelle and Venmo aren’t listed on our site; ask us on WhatsApp.')) + wa(PORWA, tx('Hola Pa’l Filo, ¿reciben Zelle o Venmo?', 'Hi Pa’l Filo, do you take Zelle or Venmo?')) : '')],
+    [/ (pagar|pago|pagos|tarjeta|efectivo|apple pay|google pay|zelle|venmo|cash|card|pay|payment) /, t => hay(t, / (quiero pagar|ir a pagar|ya quiero pagar) /) ? termina() : p(tx('En efectivo al recibir, o con tarjeta, Apple Pay o Google Pay con un link seguro que te mandamos por WhatsApp.', 'Cash when you get it, or card, Apple Pay or Google Pay through a secure link we send on WhatsApp.')) + (hay(t, / (zelle|venmo) /) ? p(tx('Zelle y Venmo no aparecen entre los pagos de la página; pregúntanos por WhatsApp.', 'Zelle and Venmo aren’t listed on our site; ask us on WhatsApp.')) + wa(PORWA, tx('Hola Pa’l Filo, ¿reciben Zelle o Venmo?', 'Hi Pa’l Filo, do you take Zelle or Venmo?')) : '')],
     [/ (recoger|recojo|recogerlo|direccion|ubicacion|ubicados|donde (quedan|estan|es)|local|pickup|pick up|address|location|where are you|where) /, () => p(tx('Estamos en San José, California. Si lo recoges tú, escoge “Yo lo recojo” al terminar y te damos la dirección por WhatsApp.', 'We’re in San José, California. For pickup, choose “Pickup” at checkout and we’ll send you the address on WhatsApp.')) + chips([[tx('¿Y a domicilio?', 'What about delivery?')]])],
     [/ (domicilios?|entregan?|llevan|envios?|envian|delivery|deliver|entrega|zona|zonas|cuanto (se )?demoran?|how long) /, () => p(tx('Sí llevamos a domicilio. El costo, la zona y la demora te los confirma el equipo por WhatsApp según tu dirección.', 'Yes, we deliver. The team confirms cost, area and time on WhatsApp, based on your address.')) + wa(tx('Preguntar por mi zona', 'Ask about my area'), tx('Hola Pa’l Filo, ¿llevan a esta dirección? ', 'Hi Pa’l Filo, do you deliver to this address? '))],
-    [/ (vegetarian\w*|vegan\w*|sin carne|no meat|meatless) /, t => { const d = menu.pizzas.find(x => x.libre), v = menu.extras.filter(([n]) => /champi|piña|maíz|cebolla|pimentón|tomate|jalapeño/i.test(n)); return p(tx('Las de la casa todas llevan carne. La tuya es la pizza a tu gusto: masa y queso, y le pones ', 'All the house dishes have meat. Go for the build-your-own pizza: dough and cheese, then add ') + `<span>${esc(v.map(x => x[0]).join(', '))}</span>.` + (hay(t, / vegan/) ? ' ' + tx('Eso sí: lleva queso, vegana no es.', 'It does have cheese, so it isn’t vegan.') : '')) + p(tx('Se hace en la misma cocina donde se prepara carne.', 'It’s made in the same kitchen where we cook meat.')) + ir(tx('Armar mi pizza', 'Build my pizza') + ' ' + tx('desde ', 'from ') + fmt(d.op[0].p), 'Pages/pizza.html'); }],
+    [/ (vegetarian\w*|vegan\w*|sin carne|no meat|meatless) /, t => { const d = menu.pizzas.find(x => x.libre), v = menu.extras.filter(([n]) => /champi|piña|maíz|cebolla|pimentón|tomate|jalapeño/i.test(n)); return p(tx('Las de la casa todas llevan carne. La tuya es la pizza a tu gusto: masa y queso, y le pones ', 'All the house dishes have meat. Go for the build-your-own pizza: dough and cheese, then add ') + `<span>${esc(v.map(x => x[0]).join(', '))}</span>.` + (hay(t, / vegan/) ? ' ' + tx('Eso sí: lleva queso, vegana no es.', 'It does have cheese, so it isn’t vegan.') : '')) + p(tx('Se hace en la misma cocina donde se prepara carne.', 'It’s made in the same kitchen where we cook meat.')) + p(tx(`Empieza en ${fmt(d.op[0].p)}. Escríbeme, por ejemplo: “pizza a mi gusto medium con champiñones y tomate”.`, `It starts at ${fmt(d.op[0].p)}. Write, for example: “build my own medium pizza with mushrooms and tomato”.`)); }],
     [/ (salsas?|sauces?) /, () => p(tx('La salsa va aparte. Las que hay: ', 'Sauce comes on the side. We have: ') + `<span lang="es">${esc(menu.salsas.map(s => s[0].replace(/^Salsa (de )?/, '')).join(', '))}</span>. ` + tx(`Extra vale ${fmt(menu.salsas[0][1])} cada una.`, `Extra is ${fmt(menu.salsas[0][1])} each.`))],
-    [/ (toppings?|extras?|ingredientes|ponerle|agregarle) /, () => p(tx('Estos son los extras: ', 'These are the extras: ') + `<span>${menu.extras.map(([n]) => esc(n)).join(', ')}</span>. ` + tx(`Van de ${fmt(Math.min(...menu.extras.map(e => e[1])))} a ${fmt(Math.max(...menu.extras.map(e => e[1])))}.`, `From ${fmt(Math.min(...menu.extras.map(e => e[1])))} to ${fmt(Math.max(...menu.extras.map(e => e[1])))}.`)) + chips([[tx('Quiero una pizza', 'I want a pizza'), 'pizza'], [tx('Quiero una salchicosteña', 'I want a salchicosteña'), 'salchicosteña']])],
+    [/ (toppings?|extras?|ingredientes|ponerle|agregarle) /, () => p(tx('Estos son los extras y lo que vale cada uno:', 'Here are the extras and their prices:')) + `<ul class="chat__lista">${menu.extras.map(([n, v]) => `<li><span>${esc(n)}</span><b>${fmt(v)}</b></li>`).join('')}</ul>` + p(tx('Pídelo todo en una frase. Por ejemplo: “hawaiana medium con queso extra, sin jamón”.', 'Order it in one line. For example: “medium hawaiana with extra cheese, no ham”.'))],
     [/ (tamanos?|que tan grande|sizes?|how big|pulgadas|inches|porciones|slices) /, () => p(tx('Las pizzas vienen en Personal, Medium y Familiar. Las pulgadas exactas pregúntalas por WhatsApp.', 'Pizzas come in Personal, Medium and Familiar (family). Ask us on WhatsApp for the exact inches.')) + wa(PORWA, tx('Hola Pa’l Filo, ¿de cuántas pulgadas son las pizzas?', 'Hi Pa’l Filo, how many inches are the pizzas?'))],
-    [/ (mitad|half) /, () => p(tx('Sí: mitad y mitad, o en cuartos con cuatro sabores.', 'Yes: half and half, or four flavors in quarters.')) + ir(tx('Armarla', 'Build it'), 'Pages/pizza.html')],
-    [/ (ver mi pedido|mi pedido|carrito|checkout|view my order|my order|my cart|cart) /, () => miPedido()],
+    [/ (terminar|terminar pedido|finalizar|ya quiero pagar|ir a pagar|eso es todo|nada mas|seria todo|finish my order|finish|checkout|thats all|thats it) /, () => termina()],
+    [/ (ver mi pedido|mi pedido|carrito|view my order|my order|my cart|cart) /, () => miPedido()],
     [/ (que es|que son|que significa|que quiere decir|whats? (is|are)?|what does|meaning) (el |la |los |las |un |una |a |an |the )?(filo) /, () => p(tx('<b>Filo</b> es hambre, pero de la brava. “Tengo un filo” es que te comes lo que sea.', '<b>Filo</b> is hunger, the serious kind. “Tengo filo” means you could eat anything.'))],
     [/ (que es|que son|que trae|que lleva|whats? (is|are|in|on)?) .*(salchi\w*) /, () => p(tx('Papas con salchicha, pollo, carne, chorizo, maíz, lechuga y queso, todo en un plato. Es lo nuestro.', 'Fries piled with sausage, chicken, beef, chorizo, corn, lettuce and cheese. It’s our signature.')) + fichas(menu.salchis)],
     [/ (gracias|thank you|thanks|chevere|listo|perfecto|great|cool) /, () => p(tx('¡Con gusto, mi llave!', 'Anytime, mi llave!')) + (contar() ? chips([[tx('Ver mi pedido', 'View my order')]]) : '')],
   ];
   const contar = () => +(document.getElementById('cnt')?.textContent || 0);
-  function miPedido() { if (!contar()) return p(tx('Todavía no llevas nada. ¿Te recomiendo algo?', 'Nothing in there yet. Want a suggestion?')) + INICIO(); setTimeout(() => Cart.abrir(true), quieto ? 0 : 350); return p(tx('Aquí está tu pedido.', 'Here’s your order.')); }
+  const luego = f => setTimeout(f, quieto ? 0 : 350), abrePedido = () => luego(() => Cart.abrir(true));
+  function termina() { if (!contar()) return miPedido(); luego(() => document.getElementById('send').click()); return p(tx('Dale. Dime cómo lo recibes y cómo pagas.', 'Great. Tell us how you want it and how you’ll pay.')) + chips([[tx('Ver mi pedido', 'View my order')], [tx('Terminar pedido', 'Finish my order')]]); }
+  function miPedido() { if (!contar()) return p(tx('Todavía no llevas nada. ¿Te recomiendo algo?', 'Nothing in there yet. Want a suggestion?')) + INICIO(); abrePedido(); return p(tx('Aquí está tu pedido.', 'Here’s your order.')); }
   const INICIO = () => chips([[tx('¿Qué me recomiendas?', 'What’s good here?')], [tx('Salchicosteñas', 'Salchicosteñas')], ['Pizza'], ['Combos'], [tx('¿Están abiertos?', 'Are you open?')], [tx('¿Llevan a domicilio?', 'Do you deliver?')]]);
   const CUANTOS = () => p(tx('Depende del filo que tengas. ¿Cuántos son?', 'Depends how hungry you are. How many of you?')) + chips([[tx('Yo solo', 'Just me')], [tx('Somos dos', 'Two of us')], [tx('Somos cuatro', 'Four of us')], [tx('Lo más lleno', 'The most loaded')]]);
   function gente(n) {
@@ -112,19 +132,33 @@ window.Llave = (() => {
   function responde(texto) {
     const t = norm(texto);
     /* contestó el tamaño que faltaba */
-    if (espera) { const { d, q } = espera, k = d.tipo === 'bebida' ? tamBebida(t) : tamPizza(t); espera = null; if (k >= 0) return despacha([suma(d, d.op[k], q)]); if (cola.length) cola = []; }
+    if (espera) { const { d, q, x } = espera, k = d.tipo === 'bebida' ? tamBebida(t) : tamPizza(t); espera = null; if (k >= 0) return despacha([suma(d, d.op[k], q, x)]); if (cola.length) cola = []; }
     if (/^ (hola|buenas|buenos dias|buenas noches|buenas tardes|hey|hi|hello|ey|epa|que mas|quiubo|good evening)( \w+)? $/.test(t)) return p(tx('¡Epa, mi llave! ¿De qué tienes filo?', '¡Epa! What are you hungry for?')) + INICIO();
 
-    const sin = t.match(/ (sin|without|no) (\w+) /), dx = platoEn(t);
+    /* antes que nada, lo que se confundiría con pedir: quitar algo y las pizzas por partes */
+    if (hay(t, / (no quiero|ya no|quita\w*|elimina|borra\w*|remove|delete|i dont want|dont want) /) && contar()) { abrePedido(); return p(tx('Cámbialo directo aquí, en tu pedido.', 'Change it right here, in your order.')); }
+    if (hay(t, / (mitad|mitades|media y media|half|halves|cuartos|quarters) /)) return p(tx('Sí: mitad y mitad, o en cuartos con cuatro sabores. Esa se arma viéndola, en la página.', 'Yes: half and half, or four flavors in quarters. You build that one on our website.')) + ir(tx('Armarla en la página', 'Build it on the website'), 'Pages/pizza.html');
+    const sin = t.match(/ (sin|without|no) (\w+) /); const dx = platoEn(t);
     /* pide platos: "dame dos hawaianas familiares y una coca". Con sin/extra se arma en su página */
     if (dx && !hay(t, / (que (trae|lleva|tiene|es)|ingredientes|cuanto|precio|vale|cuesta|how much|price|whats|what is) /)) {
-      const partes = t.trim().split(/ y | and | con una? | con | with an? | mas /).map(s => ' ' + s.trim() + ' '), L = partes.map(s => ({ t: s, d: platoEn(s), q: cuantos(s) })).filter(x => x.d);
-      const especial = sin || hay(t, / (extra|doble|double) /) || partes.some(s => !platoEn(s) && INGR.some(([r]) => r.test(s)));
-      if (especial) return p(sin ? tx('Se puede. Agrégala y escribe eso en “¿Algo para la cocina?” al terminar el pedido.', 'You can. Add it, then write that under “Anything for the kitchen?” at checkout.') : tx('Para ponerle extras, tócala en “Ponerle extras”.', 'To add toppings, tap “Add extras”.')) + fichas([...new Set(L.length ? L.map(x => x.d) : [dx])]);
-      if (hay(t, QUIERE) || new RegExp('^ ' + NN + ' ').test(t) || (L.length > 1)) { if (!L.length) L.push({ t, d: dx, q: cuantos(t) }); if (L.length === 1) L[0].t = t; 
-        /* lo que no se entendió se dice: nunca se pierde callado */
-        const perdido = partes.filter(x => !platoEn(x)).map(x => x.replace(QUIERE, ' ').replace(new RegExp(' (' + 'por favor|porfa|please|me|te|le|tambien|also|para llevar|gracias|thanks|hola|buenas|hi|hello' + ')(?= )', 'g'), ' ').trim()).filter(x => x.length > 2);
-        cola = L; const res = despacha([]); return perdido.length ? p(tx(`No te entendí esto: “${esc(perdido.join(', '))}”. Escríbemelo de otra forma.`, `I didn’t get this part: “${esc(perdido.join(', '))}”. Try saying it another way.`)) + res : res; }
+      /* se lee de izquierda a derecha: cada plato abre un renglón y lo que sigue ("con queso y
+         piña", "sin jamón") se le pone a ese plato. Lo que no se entiende se dice: nada se pierde callado. */
+      const L = [], perdido = []; let modo = 'con';
+      t.trim().split(/ (?=(?:y|and|con|with|sin|without|no|mas|plus|extra|doble|double) )/).forEach(z => {
+        const m = z.match(/^(y|and|con|with|sin|without|no|mas|plus|extra|doble|double) (.*)$/), u = ' ' + (m ? m[2] : z).replace(/ (extra|doble)$/, '').trim() + ' '; if (m && !/^(y|and|mas|plus)$/.test(m[1])) modo = /^(sin|without|no)$/.test(m[1]) ? 'sin' : 'con';
+        const d = modo === 'sin' && L.length ? null : platoEn(u), ya = L[L.length - 1];
+        if (d && !(ya && d.tipo !== 'bebida' && /^(con|with|extra|doble|double)$/.test(m?.[1] || ''))) { modo = 'con'; L.push({ t: u, d, q: cuantos(u), x: { ex: [], sa: [], sin: [] } }); return; }
+        const limpio = u.replace(QUIERE, ' ').replace(/ (por favor|porfa|please|me|te|le|una|un|unas|unos|a|the|la|el|los|las|de|tambien|also|para llevar|gracias|thanks|hola|buenas|hi|hello|que sea|sea|extra|doble|double|con|with)(?= )/g, ' ').trim(); if (limpio.length < 3) return;
+        const dy = platoEn(u); if (dy && modo === 'sin') { modo = 'con'; L.push({ t: u, d: dy, q: cuantos(u), x: { ex: [], sa: [], sin: [] } }); return; }
+        const [E, S] = leeExtras(u); const k = tamPizza(u); if (ya && !E.length && !S.length && k >= 0) { ya.t += u; return; }
+        if (!ya || ya.d.tipo === 'bebida' || (!E.length && !S.length)) return void perdido.push(limpio);
+        if (modo === 'sin') ya.x.sin.push(...[...E, ...S].map(e => e[0].replace(/ (extra|desmechad[oa])$/i, '').toLowerCase())); else { ya.x.ex.push(...E); ya.x.sa.push(...S); }
+      });
+      const conAlgo = L.some(i => i.x.ex.length || i.x.sa.length || i.x.sin.length);
+      if (L.length && (hay(t, QUIERE) || new RegExp('^ ' + NN + ' ').test(t) || L.length > 1 || conAlgo)) {
+        cola = L; const res = despacha([]);
+        return perdido.length ? p(tx(`No te entendí esto: “${esc(perdido.join(', '))}”. Escríbemelo de otra forma.`, `I didn’t get this part: “${esc(perdido.join(', '))}”. Try saying it another way.`)) + res : res;
+      }
       return fichas([...new Set(L.length ? L.map(x => x.d) : [dx])]);
     }
     if (dx) return p(dx.ing.length ? tx('Mira lo que trae:', 'Here’s what’s in it:') : tx('Estos son los precios:', 'Here are the prices:')) + ficha(dx);
@@ -147,12 +181,12 @@ window.Llave = (() => {
     const I = INGR.filter(([r]) => r.test(t));
     if (I.length && !hay(t, / (pizza|salchi\w*) $/)) {
       const no = !!sin && I.some(([r]) => r.test(' ' + sin[2] + ' ')) || hay(t, / (no como|dont eat|do not eat) /), L = comida().filter(d => { const x = d.ing.join(' '); return no ? !I.some(([, m]) => m.test(x)) : I.every(([, m]) => m.test(x)); }), nn = I.map(i => i[2]).join(tx(' y ', ' and '));
-      if (L.length) return p(no ? tx(`Sin ${nn} tienes:`, `Without ${nn}:`) : tx(`Con ${nn} tienes:`, `With ${nn}:`)) + fichas(L.slice(0, 4)) + (L.length > 4 ? ir(tx('Ver todas las pizzas', 'See all pizzas'), 'Pages/pizza.html') : '');
-      return p(no ? tx(`Los platos de la casa llevan ${nn}. Arma una pizza a tu gusto y le pones solo lo que quieras.`, `The house dishes have ${nn}. Build your own pizza with just what you like.`) : tx('Eso junto no viene en un plato de la casa, pero se lo puedes poner a una pizza.', 'No house dish has that combination, but you can add it to a pizza.')) + ir(tx('Armar mi pizza', 'Build my pizza'), 'Pages/pizza.html');
+      if (L.length) return p(no ? tx(`Sin ${nn} tienes:`, `Without ${nn}:`) : tx(`Con ${nn} tienes:`, `With ${nn}:`)) + fichas(L) ;
+      return p(no ? tx(`Los platos de la casa llevan ${nn}. Arma una pizza a tu gusto y le pones solo lo que quieras.`, `The house dishes have ${nn}. Build your own pizza with just what you like.`) : tx('Eso junto no viene en un plato de la casa, pero se lo puedes poner a una pizza.', 'No house dish has that combination, but you can add it to a pizza.')) + p(tx('Por ejemplo: “pizza a mi gusto medium con pollo y piña”.', 'For example: “build my own medium pizza with chicken and pineapple”.'));
     }
     if (hay(t, / (combos?|promo|promocion|oferta|deal|deals|specials?) /)) return p(tx('Tres combos, cada uno con todo por un solo precio:', 'Three combos, one price for everything in each:')) + fichas(menu.combos);
     if (hay(t, / (salchi\w*|papas|fries|loaded fries) /)) return p(tx('Lo más nuestro. La Rebosá es la misma con camarones y tocineta.', 'Our signature. La Rebosá is the same, plus shrimp and bacon.')) + fichas(menu.salchis);
-    if (hay(t, / pizzas? /)) return p(tx('Hay ocho de la casa. Estas son para empezar:', 'Eight house pizzas. Start with these:')) + fichas(menu.pizzas.filter(d => /hawaiana|ay dios|4k/i.test(d.n))) + ir(tx('Ver las ocho', 'See all eight'), 'Pages/pizza.html');
+    if (hay(t, / pizzas? /)) return p(tx('Estas son las de la casa. También la armas a tu gusto.', 'These are the house pizzas. You can also build your own.')) + fichas(menu.pizzas.filter(d => !d.libre));
     if (hay(t, / (bebidas?|tomar|gaseosas?|refrescos?|sodas?|drinks?|sed|thirsty) /)) return p(tx('Bien frías:', 'Ice cold:')) + fichas(menu.bebidas);
     if (hay(t, / (menu|carta|que venden|que tienen|que hay|what do you (have|sell)|algo mas|something else|everything) /)) return p(tx('Salchicosteñas, pizza, mazorcada y bebidas. ¿Por dónde empezamos?', 'Salchicosteñas, pizza, mazorcada and drinks. Where do we start?')) + chips([['Salchicosteñas'], ['Pizza'], ['Mazorcada'], ['Combos'], [tx('Bebidas', 'Drinks')]]);
     if (hay(t, / (mas llen\w*|mas grande|harto|cule filo|mucho filo|mucha hambre|loaded|starving|hungry) /)) return p(tx('Entonces La Rebosá o La 4K: las dos más llenas de la casa.', 'Then La Rebosá or La 4K: the two most loaded in the house.')) + fichas([menu.salchis[1], menu.pizzas.find(x => /4k/i.test(x.n))]);
@@ -161,54 +195,39 @@ window.Llave = (() => {
     return p(tx('Esa no me la sé. Te la responde el equipo por WhatsApp, o te ayudo con esto:', 'I don’t know that one. The team can answer on WhatsApp, or I can help with these:')) + wa(PORWA, 'Hola Pa’l Filo: ' + texto) + INICIO();
   }
 
-  /* ---------- 5. La ventana ---------- */
-  const KEY = 'palfilo-llave-' + (en ? 'en' : 'es');
-  const btn = document.createElement('button'), caja = document.createElement('section');
-  btn.className = 'llave-btn'; btn.type = 'button'; btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', 'llave');
-  btn.innerHTML = `<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M6 4h20a4 4 0 0 1 4 4v11a4 4 0 0 1-4 4H15l-7 6v-6H6a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4Z" fill="currentColor"/></svg><span>${tx('¿Qué pido?', 'What should I get?')}</span>`;
-  caja.className = 'llave'; caja.id = 'llave'; caja.hidden = true; caja.setAttribute('role', 'dialog'); caja.setAttribute('aria-labelledby', 'llaveT');
-  caja.innerHTML = `<header class="llave__cab"><img src="${raiz}IMG/Logo-palfilo-sello.png" alt="" width="46" height="46"><div><h2 class="plana" id="llaveT" lang="es">Mi Llave</h2><p>${tx('Asistente automático', 'Automatic assistant')}</p></div><button type="button" class="btn-texto" data-nueva>${tx('Reiniciar', 'Restart')}</button><button type="button" class="cajon__x" data-cerrar aria-label="${tx('Cerrar el chat', 'Close chat')}"></button></header>
-    <div class="llave__log" id="llaveLog" role="log" aria-live="polite" tabindex="-1"></div>
-    <form class="llave__pie"><label class="sr" for="llaveTx">${tx('Escribe tu mensaje', 'Type your message')}</label><input id="llaveTx" autocomplete="off" enterkeyhint="send" maxlength="240" placeholder="${tx('Ej. somos 3 y tenemos $30', 'E.g. two hawaianas and a Coke')}"><button type="submit" aria-label="${tx('Enviar', 'Send')}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20V5M5.5 11.5 12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></form>`;
-  document.body.append(btn, caja);
-  const log = caja.querySelector('.llave__log'), f = caja.querySelector('form'), inp = f.querySelector('input');
-  /* lo que pasa dentro del chat no mueve la página de atrás (los combos escuchan la rueda y el dedo) */
-  ['wheel', 'touchstart', 'touchmove', 'touchend'].forEach(e => caja.addEventListener(e, x => x.stopPropagation(), { passive: true }));
-
-  const guarda = () => { try { sessionStorage.setItem(KEY, log.innerHTML.slice(-60000)); } catch (e) {} };
-  const baja = el => log.scrollTo({ top: el ? el.offsetTop - 14 : log.scrollHeight, behavior: quieto ? 'auto' : 'smooth' });
-  function globo(quien, html) { const d = document.createElement('div'); d.className = 'llave__' + quien; if (quien === 'yo') d.textContent = html; else d.innerHTML = html; log.append(d); return d; }
+  /* ---------- 5. La charla ---------- */
+  const KEY = 'palfilo-charla-' + (en ? 'en' : 'es'), $ = q => document.querySelector(q);
+  const log = $('#charla'), f = $('#escribe'), inp = f.querySelector('input'), sitio = $('.chat__sitio');
+  const guarda = () => { try { sessionStorage.setItem(KEY, log.innerHTML.slice(-90000)); } catch (e) {} };
+  const baja = el => sitio.scrollTo({ top: el ? el.offsetTop - 18 : sitio.scrollHeight, behavior: quieto ? 'auto' : 'smooth' });
+  const empezo = () => document.body.classList.toggle('charlando', log.children.length > 0);
+  function globo(quien, html) { const d = document.createElement('div'); d.className = 'chat__' + quien; if (quien === 'yo') d.textContent = html; else d.innerHTML = html; log.append(d); empezo(); return d; }
   let turno = Promise.resolve();
   function dice(texto) {
     texto = texto.trim(); if (!texto) return turno;
-    log.querySelectorAll('.llave__chips').forEach(c => c.remove());
+    log.querySelectorAll('.chat__chips').forEach(c => c.remove());
     const yo = globo('yo', texto); baja();
     return turno = turno.then(async () => {
-      const w = globo('el', '<span class="llave__piensa"><i></i><i></i><i></i></span>'); w.setAttribute('aria-hidden', 'true'); baja();
+      const w = globo('el', '<span class="chat__piensa"><i></i><i></i><i></i></span>'); w.setAttribute('aria-hidden', 'true'); baja();
       let r; try { await Promise.all([cargar(), new Promise(ok => setTimeout(ok, quieto ? 0 : 420))]); r = responde(texto); } catch (e) { r = p(tx('No pude leer el menú: revisa tu conexión y vuelve a escribirme.', 'I couldn’t load the menu: check your connection and try again.')) + wa(PORWA, 'Hola Pa’l Filo: ' + texto); }
       w.remove(); globo('el', r); baja(yo); guarda();
     });
   }
-  const saluda = () => { globo('el', p(tx('¡Epa! Soy <b lang="es">Mi Llave</b>, así le decimos en la Costa al amigo del alma. Te ayudo a escoger y a pedir.', '¡Epa! I’m <b lang="es">Mi Llave</b>, what we call a close friend back on the Coast. I’ll help you choose and order.')) + p(tx('¿De qué tienes filo?', 'What are you hungry for?')) + INICIO()); };
-  try { const v = sessionStorage.getItem(KEY); if (v) log.innerHTML = v; } catch (e) {}
-  if (!log.children.length) saluda();
+  try { const v = sessionStorage.getItem(KEY); if (v) { log.innerHTML = v; sitio.scrollTop = sitio.scrollHeight; } } catch (e) {}
+  inp.placeholder = tx('Ej. una hawaiana medium y dos cocas en lata', 'E.g. a medium hawaiana and two Coke cans');
+  empezo(); cargar().catch(() => {});
+  if (matchMedia('(hover: hover)').matches) inp.focus({ preventScroll: true });
+  $('.chat__inicio').insertAdjacentHTML('beforeend', INICIO());
 
-  /* en celular el chat ocupa toda la pantalla y se encoge con el teclado */
-  const vv = window.visualViewport, ajusta = () => { const c = chico.matches && !caja.hidden; caja.style.height = c && vv ? vv.height + 'px' : ''; caja.style.top = c && vv ? vv.offsetTop + 'px' : ''; };
-  vv?.addEventListener('resize', () => { ajusta(); if (!caja.hidden && document.activeElement === inp) baja(); }); vv?.addEventListener('scroll', ajusta);
-  function abrir(o) {
-    if (o === !caja.hidden) return; caja.hidden = !o; btn.setAttribute('aria-expanded', o); document.documentElement.classList.toggle('llave-abierta', o); ajusta();
-    document.querySelectorAll('.carpa, main, .pie, .barra-pulgar').forEach(x => { x.inert = o && chico.matches; });
-    if (o) { cargar().catch(() => {}); log.scrollTop = log.scrollHeight; if (chico.matches) log.focus({ preventScroll: true }); else inp.focus({ preventScroll: true }); } else btn.focus({ preventScroll: true });
-  }
-  btn.onclick = () => abrir(true);
-  caja.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Escape') abrir(false); });
+  /* en el celular la página se encoge con el teclado, así la caja de escribir nunca queda tapada */
+  const vv = window.visualViewport, ajusta = () => { document.body.style.height = vv.height + 'px'; scrollTo(0, 0); if (document.activeElement === inp) baja(); };
+  if (vv && matchMedia('(hover: none)').matches) vv.addEventListener('resize', ajusta);
+
   f.addEventListener('submit', e => { e.preventDefault(); const t = inp.value; inp.value = ''; dice(t); });
-  caja.addEventListener('click', e => {
-    if (e.target.closest('[data-cerrar]')) return abrir(false);
-    if (e.target.closest('[data-nueva]')) { log.replaceChildren(); espera = null; cola = []; saluda(); guarda(); return inp.focus(); }
+  document.addEventListener('click', e => {
+    if (e.target.closest('[data-nueva]')) { log.replaceChildren(); espera = null; cola = []; empezo(); try { sessionStorage.removeItem(KEY); } catch (x) {} return inp.focus(); }
     const c = e.target.closest('[data-di]'); if (c) return void dice(c.dataset.di);
-    const m = e.target.closest('[data-meter]'); if (m) { Cart.add({ ...JSON.parse(m.dataset.meter), q: 1 }); m.classList.add('va'); setTimeout(() => m.classList.remove('va'), 1400); log.querySelectorAll('.llave__chips').forEach(x => x.remove()); globo('el', p(tx('Listo, va en tu pedido.', 'Done, it’s in your order.')) + SEGUIR()); baja(); guarda(); }
+    const m = e.target.closest('[data-meter]'); if (m) { Cart.add({ ...JSON.parse(m.dataset.meter), q: 1 }); m.classList.add('va'); setTimeout(() => m.classList.remove('va'), 1400); log.querySelectorAll('.chat__chips').forEach(x => x.remove()); globo('el', p(tx('Listo, va en tu pedido.', 'Done, it’s in your order.')) + SEGUIR()); baja(); guarda(); }
   });
-  return { abrir, dice };
+  return { dice };
 })();
