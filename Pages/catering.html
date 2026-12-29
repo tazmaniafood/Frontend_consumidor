@@ -14,9 +14,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../Styles/palfilo.css?v=160">
-<link rel="stylesheet" href="../Styles/catering.css?v=160">
-<link rel="stylesheet" href="../Styles/checkout.css?v=160">
+<link rel="stylesheet" href="../Styles/palfilo.css?v=161">
+<link rel="stylesheet" href="../Styles/catering.css?v=161">
+<link rel="stylesheet" href="../Styles/checkout.css?v=161">
 </head>
 <body class="noche">
 <a class="sr" href="#contenido"><span class="es">Saltar al contenido</span><span class="en">Skip to content</span></a>
@@ -32,32 +32,51 @@
 <main id="contenido" class="catering">
   <section class="ct-portada" aria-labelledby="t-ct">
     <video data-src="https://d2ol7oe51mr4n9.cloudfront.net/user_3O5JYrC8dETzxDj2P7PF1ITkvZV/1458af4e-6b3c-4bda-a5eb-3fa6cd780f6e.mp4" poster="../IMG/Catering/mesa-larga.webp" muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
-    <div class="ct-portada__tx"><h1 class="letrero" id="t-ct" lang="es">La Costa en tu fiesta</h1>
-      <p><span class="es">Salchicosteñas, pizza y mazorcada para toda tu gente. Tú pones la música, nosotros la comida.</span><span class="en">Catering with salchicosteñas, pizza and mazorcada for your whole crew. You bring the music, we bring the food.</span></p>
-      <a class="flecha" href="#cotizar"><span class="es">Cotizar mi evento</span><span class="en">Get a quote</span></a></div>
+    <div class="ct-portada__tx"><h1 class="letrero" id="t-ct" lang="es"><span>La Costa</span> <span>en tu fiesta</span></h1>
+      <div><p><span class="es">Catering de comida costeña para eventos en San José y sus alrededores.</span><span class="en">Catering from Colombia’s Caribbean coast, for events in and around San José.</span></p>
+      <a class="flecha" href="#cotizar"><span class="es">Cotizar mi evento</span><span class="en">Get a quote</span></a></div></div>
   </section>
 
+  <section class="ct-lema"><p class="es" data-palabras>Mesas largas, bandejas llenas y la gente sirviéndose. Así se come en la Costa, y así lo montamos en tu evento.</p><p class="en" data-palabras>Long tables, full trays and everybody helping themselves. That’s how la Costa eats, and that’s how we set up your event.</p></section>
+
   <section class="ct-ocasiones" aria-labelledby="t-oc">
-    <h2 class="plana" id="t-oc" lang="es">¿Qué celebramos?</h2><p class="glosa en">What are we celebrating?</p>
+    <div class="ct-cab"><h2 class="plana" id="t-oc" lang="es">¿Qué celebramos?</h2><p class="glosa en">What are we celebrating?</p></div>
     <ul role="list">
-      <li><button class="ocasion" type="button" data-ocasion="Cumpleaños"><img src="../IMG/Catering/cumple.webp" alt="" width="900" height="1200" loading="lazy"><span class="ocasion__tx"><b class="plana"><span class="es">Cumpleaños</span><span class="en">Birthdays</span></b><span><span class="es">Para que nadie se quede en la cocina.</span><span class="en">So nobody gets stuck in the kitchen.</span></span></span></button></li>
-      <li><button class="ocasion" type="button" data-ocasion="Oficina"><img src="../IMG/Catering/oficina.webp" alt="" width="900" height="1200" loading="lazy"><span class="ocasion__tx"><b class="plana"><span class="es">Oficina</span><span class="en">Office</span></b><span><span class="es">Un almuerzo que sí van a comentar.</span><span class="en">A team meal people will talk about.</span></span></span></button></li>
-      <li><button class="ocasion" type="button" data-ocasion="Matrimonio"><img src="../IMG/Catering/boda.webp" alt="" width="900" height="1200" loading="lazy"><span class="ocasion__tx"><b class="plana"><span class="es">Matrimonio</span><span class="en">Weddings</span></b><span><span class="es">Para el filo de media noche, cuando ya bailaron.</span><span class="en">For the midnight filo, once everyone has danced.</span></span></span></button></li>
+      <li class="ocasion on"><button type="button" data-ocasion="Cumpleaños" aria-expanded="true"><img src="../IMG/Catering/cumple.webp" alt="" width="900" height="1200" loading="lazy"><span class="plana ocasion__n"><span class="es">Cumpleaños</span><span class="en">Birthdays</span></span></button><div class="ocasion__tx"><p><span class="es">Para que nadie se quede en la cocina mientras los demás parten la torta.</span><span class="en">So nobody is stuck in the kitchen while everyone else cuts the cake.</span></p><a class="ocasion__ir" href="#cotizar" data-elige="Cumpleaños"><span class="es">Cotizar</span><span class="en">Get a quote</span></a></div></li>
+      <li class="ocasion"><button type="button" data-ocasion="Oficina" aria-expanded="false"><img src="../IMG/Catering/oficina.webp" alt="" width="900" height="1200" loading="lazy"><span class="plana ocasion__n"><span class="es">Oficina</span><span class="en">Office</span></span></button><div class="ocasion__tx"><p><span class="es">Un almuerzo de equipo que sí van a comentar al otro día.</span><span class="en">A team meal people will still talk about the next day.</span></p><a class="ocasion__ir" href="#cotizar" data-elige="Oficina"><span class="es">Cotizar</span><span class="en">Get a quote</span></a></div></li>
+      <li class="ocasion"><button type="button" data-ocasion="Matrimonio" aria-expanded="false"><img src="../IMG/Catering/boda.webp" alt="" width="900" height="1200" loading="lazy"><span class="plana ocasion__n"><span class="es">Matrimonio</span><span class="en">Weddings</span></span></button><div class="ocasion__tx"><p><span class="es">Para el filo de media noche, cuando ya todo el mundo bailó.</span><span class="en">For the midnight filo, once everybody has danced.</span></p><a class="ocasion__ir" href="#cotizar" data-elige="Matrimonio"><span class="es">Cotizar</span><span class="en">Get a quote</span></a></div></li>
+    </ul>
+  </section>
+
+  <section class="ct-mesa" aria-labelledby="t-mesa">
+    <div class="ct-cab"><h2 class="plana" id="t-mesa" lang="es">Lo que va en la mesa</h2><p class="glosa en">What goes on the table.</p></div>
+    <ul role="list">
+      <li class="bandeja"><h3 class="plana">Salchicosteñas</h3><p><span class="es">Papas, salchicha, carnes, lechuga y queso. La salsa va aparte, para que cada quien le eche harta.</span><span class="en">Fries, salchicha, meats, lettuce and queso. Sauce on the side, so everyone can pour on plenty.</span></p><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3O5JYrC8dETzxDj2P7PF1ITkvZV/07e83051-a8df-4ef5-9a30-4d679d1c4bf6.webp" alt="" width="600" height="600" loading="lazy"></li>
+      <li class="bandeja"><h3 class="plana">Pizza</h3><p><span class="es">Las de la casa, enteras o mitad y mitad.</span><span class="en">Our house pizzas, whole or half and half.</span></p><img src="../IMG/Pizzas/la-4k.webp" alt="" width="600" height="600" loading="lazy"></li>
+      <li class="bandeja"><h3 class="plana">Mazorcada</h3><p><span class="es">Maíz desgranado con carne, pollo, chorizo y queso.</span><span class="en">Sweet corn off the cob with beef, chicken, chorizo and queso.</span></p><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3O5JYrC8dETzxDj2P7PF1ITkvZV/7a76f392-773a-4640-916f-1bf6a98619b3.webp" alt="" width="600" height="600" loading="lazy"></li>
+      <li class="bandeja"><h3 class="plana"><span class="es">Bebidas</span><span class="en">Drinks</span></h3><p><span class="es">Coca-Cola, Pepsi y Sprite, bien frías.</span><span class="en">Coca-Cola, Pepsi and Sprite, ice cold.</span></p><span class="ct-trio" aria-hidden="true"><i class="beb beb--sprite"></i><i class="beb beb--coca"></i><i class="beb beb--pepsi"></i></span></li>
     </ul>
   </section>
 
   <section class="ct-cotizar" id="cotizar" aria-labelledby="t-cot">
-    <div class="ct-cotizar__cab"><h2 class="plana" id="t-cot"><span class="es">Cuéntanos de tu evento</span><span class="en">Tell us about your event</span></h2><p><span class="es">Con esto te respondemos por WhatsApp con el precio y lo que recomendamos llevar.</span><span class="en">We’ll reply on WhatsApp with a price and what we suggest bringing.</span></p></div>
+    <div class="ct-cab"><h2 class="plana" id="t-cot"><span class="es">Cuéntanos de tu evento</span><span class="en">Tell us about your event</span></h2></div>
     <form id="ctForm" novalidate>
-      <fieldset><legend><span class="es">¿Qué es?</span><span class="en">What is it?</span></legend><div class="ct-chips"><label class="ct-chip"><input type="radio" name="tipo" value="Cumpleaños"><span><span class="es">Cumpleaños</span><span class="en">Birthday</span></span></label><label class="ct-chip"><input type="radio" name="tipo" value="Oficina"><span><span class="es">Oficina</span><span class="en">Office</span></span></label><label class="ct-chip"><input type="radio" name="tipo" value="Matrimonio"><span><span class="es">Matrimonio</span><span class="en">Wedding</span></span></label><label class="ct-chip"><input type="radio" name="tipo" value="Otra fiesta"><span><span class="es">Otra fiesta</span><span class="en">Another party</span></span></label></div><p class="ck-mal" id="ct-tipo-e" hidden></p></fieldset>
-      <fieldset><legend id="ct-gente-l"><span class="es">¿Cuántos van?</span><span class="en">How many people?</span></legend><div class="ct-gente"><input type="range" name="gente" min="10" max="200" step="5" value="30" aria-labelledby="ct-gente-l"><output class="plana" id="ctGente">30</output></div></fieldset>
-      <fieldset><legend><span class="es">¿Qué quieres en la mesa?</span><span class="en">What’s on the table?</span></legend><div class="ct-comidas"><label class="ct-comida"><input type="checkbox" name="comida" value="Salchicosteñas"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3O5JYrC8dETzxDj2P7PF1ITkvZV/07e83051-a8df-4ef5-9a30-4d679d1c4bf6.webp" alt="" width="300" height="300" loading="lazy"><b>Salchicosteñas</b><small><span class="es">Papas con todo</span><span class="en">Loaded fries</span></small></label><label class="ct-comida"><input type="checkbox" name="comida" value="Pizza"><img src="../IMG/Pizzas/la-4k.webp" alt="" width="300" height="300" loading="lazy"><b>Pizza</b><small><span class="es">De barrio</span><span class="en">Colombian style</span></small></label><label class="ct-comida"><input type="checkbox" name="comida" value="Mazorcada"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3O5JYrC8dETzxDj2P7PF1ITkvZV/7a76f392-773a-4640-916f-1bf6a98619b3.webp" alt="" width="300" height="300" loading="lazy"><b>Mazorcada</b><small><span class="es">Maíz con carnes</span><span class="en">Corn and meats</span></small></label></div><p class="ck-mal" id="ct-comida-e" hidden></p></fieldset>
-      <fieldset class="ct-datos"><legend><span class="es">¿Cuándo, dónde y quién?</span><span class="en">When, where and who?</span></legend>
-        <div class="ck-in"><label for="ct-fecha"><span class="es">Fecha</span><span class="en">Date</span></label><input id="ct-fecha" name="fecha" type="date" aria-describedby="ct-fecha-e"><p class="ck-mal" id="ct-fecha-e" hidden></p></div><div class="ck-in"><label for="ct-ciudad"><span class="es">Ciudad</span><span class="en">City</span></label><input id="ct-ciudad" name="ciudad" autocomplete="address-level2" aria-describedby="ct-ciudad-e"><p class="ck-mal" id="ct-ciudad-e" hidden></p></div><div class="ck-in"><label for="ct-nombre"><span class="es">Nombre</span><span class="en">Name</span></label><input id="ct-nombre" name="nombre" autocomplete="name" autocapitalize="words" aria-describedby="ct-nombre-e"><p class="ck-mal" id="ct-nombre-e" hidden></p></div><div class="ck-in"><label for="ct-cel"><span class="es">Celular</span><span class="en">Phone</span></label><input id="ct-cel" name="cel" type="tel" inputmode="tel" autocomplete="tel" placeholder="(650) 555-0123" aria-describedby="ct-cel-e"><p class="ck-mal" id="ct-cel-e" hidden></p></div>
-        <div class="ck-in ancho"><label for="ct-nota"><span class="es">¿Algo más?</span><span class="en">Anything else?</span> <i><span class="es">opcional</span><span class="en">optional</span></i></label><textarea id="ct-nota" name="nota" rows="3" maxlength="400"></textarea></div>
-      </fieldset>
-      <button class="btn btn--whatsapp btn--grande" type="submit"><span class="es">Pedir cotización por WhatsApp</span><span class="en">Ask for a quote on WhatsApp</span></button>
-      <p class="ct-listo" id="ctListo" role="status" hidden><span class="es">Tu mensaje quedó escrito en WhatsApp. Dale enviar allá.</span><span class="en">Your message is written out in WhatsApp. Hit send there.</span> <a target="_blank" rel="noopener"><span class="es">Abrir otra vez</span><span class="en">Open it again</span></a></p>
+      <div class="ct-campos">
+        <fieldset><legend><span class="es">¿Qué es?</span><span class="en">What is it?</span></legend><div class="ct-chips"><label class="ct-chip"><input type="radio" name="tipo" value="Cumpleaños"><span><span class="es">Cumpleaños</span><span class="en">Birthday</span></span></label><label class="ct-chip"><input type="radio" name="tipo" value="Oficina"><span><span class="es">Oficina</span><span class="en">Office</span></span></label><label class="ct-chip"><input type="radio" name="tipo" value="Matrimonio"><span><span class="es">Matrimonio</span><span class="en">Wedding</span></span></label><label class="ct-chip"><input type="radio" name="tipo" value="Otra fiesta"><span><span class="es">Otra fiesta</span><span class="en">Another party</span></span></label></div><p class="ck-mal" id="ct-tipo-e" hidden></p></fieldset>
+        <fieldset><legend id="ct-gente-l"><span class="es">¿Cuántos van?</span><span class="en">How many people?</span></legend><div class="ct-gente"><button type="button" data-g="-5" aria-label="− 5">−</button><output class="plana" id="ctGente">30</output><button type="button" data-g="5" aria-label="+ 5">+</button><input type="range" name="gente" min="10" max="200" step="5" value="30" aria-labelledby="ct-gente-l"></div></fieldset>
+        <fieldset><legend><span class="es">¿Qué quieres en la mesa?</span><span class="en">What do you want on the table?</span></legend><div class="ct-comidas"><label class="ct-comida"><input type="checkbox" name="comida" value="Salchicosteñas"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3O5JYrC8dETzxDj2P7PF1ITkvZV/07e83051-a8df-4ef5-9a30-4d679d1c4bf6.webp" alt="" width="300" height="300" loading="lazy"><b>Salchicosteñas</b></label><label class="ct-comida"><input type="checkbox" name="comida" value="Pizza"><img src="../IMG/Pizzas/la-4k.webp" alt="" width="300" height="300" loading="lazy"><b>Pizza</b></label><label class="ct-comida"><input type="checkbox" name="comida" value="Mazorcada"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3O5JYrC8dETzxDj2P7PF1ITkvZV/7a76f392-773a-4640-916f-1bf6a98619b3.webp" alt="" width="300" height="300" loading="lazy"><b>Mazorcada</b></label><label class="ct-comida"><input type="checkbox" name="comida" value="Bebidas"><span class="ct-trio" aria-hidden="true"><i class="beb beb--sprite"></i><i class="beb beb--coca"></i><i class="beb beb--pepsi"></i></span><b><span class="es">Bebidas</span><span class="en">Drinks</span></b></label></div><p class="ck-mal" id="ct-comida-e" hidden></p></fieldset>
+        <fieldset class="ct-datos"><legend><span class="es">¿Cuándo, dónde y quién?</span><span class="en">When, where and who?</span></legend>
+          <div class="ck-in"><label for="ct-fecha"><span class="es">Fecha</span><span class="en">Date</span></label><input id="ct-fecha" name="fecha" type="date" aria-describedby="ct-fecha-e"><p class="ck-mal" id="ct-fecha-e" hidden></p></div><div class="ck-in"><label for="ct-ciudad"><span class="es">Ciudad</span><span class="en">City</span></label><input id="ct-ciudad" name="ciudad" autocomplete="address-level2" aria-describedby="ct-ciudad-e"><p class="ck-mal" id="ct-ciudad-e" hidden></p></div><div class="ck-in"><label for="ct-nombre"><span class="es">Nombre</span><span class="en">Name</span></label><input id="ct-nombre" name="nombre" autocomplete="name" autocapitalize="words" aria-describedby="ct-nombre-e"><p class="ck-mal" id="ct-nombre-e" hidden></p></div><div class="ck-in"><label for="ct-cel"><span class="es">Celular</span><span class="en">Phone</span></label><input id="ct-cel" name="cel" type="tel" inputmode="tel" autocomplete="tel" placeholder="(650) 555-0123" aria-describedby="ct-cel-e"><p class="ck-mal" id="ct-cel-e" hidden></p></div>
+          <div class="ck-in ancho"><label for="ct-nota"><span class="es">¿Algo más?</span><span class="en">Anything else?</span> <i><span class="es">opcional</span><span class="en">optional</span></i></label><textarea id="ct-nota" name="nota" rows="3" maxlength="400"></textarea></div>
+        </fieldset>
+      </div>
+      <aside class="ct-papel" aria-label="Resumen / Summary">
+        <h3 class="plana"><span class="es">Tu evento</span><span class="en">Your event</span></h3>
+        <dl><div><dt><span class="es">Celebramos</span><span class="en">Occasion</span></dt><dd data-res="tipo">—</dd></div><div><dt><span class="es">Personas</span><span class="en">People</span></dt><dd data-res="gente">—</dd></div><div><dt><span class="es">Fecha</span><span class="en">Date</span></dt><dd data-res="fecha">—</dd></div><div><dt><span class="es">Ciudad</span><span class="en">City</span></dt><dd data-res="ciudad">—</dd></div><div><dt><span class="es">En la mesa</span><span class="en">On the table</span></dt><dd data-res="comida">—</dd></div></dl>
+        <button class="btn btn--whatsapp btn--grande" type="submit"><span class="es">Pedir cotización</span><span class="en">Ask for a quote</span></button>
+        <p class="ct-papel__nota"><span class="es">Se abre WhatsApp con todo escrito. Te respondemos con el precio.</span><span class="en">WhatsApp opens with everything written out. We’ll reply with a price.</span></p>
+        <p class="ct-listo" id="ctListo" role="status" hidden><span class="es">Ya quedó escrito. Dale enviar en WhatsApp.</span><span class="en">It’s all written out. Hit send in WhatsApp.</span> <a target="_blank" rel="noopener"><span class="es">Abrir otra vez</span><span class="en">Open it again</span></a></p>
+      </aside>
     </form>
   </section>
   <p class="ct-ref"><span class="es">Fotos y videos de referencia.</span><span class="en">Photos and videos are for reference.</span></p>
@@ -77,13 +96,15 @@
 <div class="velo" id="ov"></div>
 <aside class="cajon" id="cart"></aside>
 <div class="aviso" id="toast" role="status"></div>
-<script src="../JS/cart.js?v=160"></script>
-<script src="../JS/recarga.js?v=160"></script>
-<script src="../JS/videos.js?v=160"></script>
-<script src="../JS/checkout.js?v=160"></script>
-<script src="../JS/catering.js?v=160"></script>
-<script src="../JS/horario.js?v=160"></script>
-<script src="../JS/idioma.js?v=160"></script>
-<script src="../JS/telon.js?v=160"></script>
+<script src="../JS/cart.js?v=161"></script>
+<script src="../JS/recarga.js?v=161"></script>
+<script src="../JS/videos.js?v=161"></script>
+<script src="../JS/checkout.js?v=161"></script>
+<script src="../JS/lib/gsap.min.js"></script>
+<script src="../JS/lib/ScrollTrigger.min.js"></script>
+<script src="../JS/catering.js?v=161"></script>
+<script src="../JS/horario.js?v=161"></script>
+<script src="../JS/idioma.js?v=161"></script>
+<script src="../JS/telon.js?v=161"></script>
 </body>
 </html>

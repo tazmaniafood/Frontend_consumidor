@@ -143,8 +143,11 @@
     gsap.to(txP, { y: 0, opacity: 1, duration: 0.9, ease: 'expo.out', stagger: 0.12, delay: 0.28, clearProps: 'transform,opacity' });
   }) });
 
-  /* Top 5: el número uno se planta y los demás entran en fila */
-  gsap.from('.puesto', { y: 70, opacity: 0, duration: 1.05, ease: 'expo.out', stagger: 0.09, clearProps: 'transform,opacity', scrollTrigger: { trigger: '.top5__lista', start: 'top 80%', once: true } });
+  /* Top 5: la tarima se levanta del cinco al uno, y cada plato cae encima de la suya */
+  const tarima = $$('.puesto').reverse(), acostada = matchMedia('(max-width: 899px)').matches;
+  gsap.timeline({ scrollTrigger: { trigger: '.top5__lista', start: 'top 72%', once: true } })
+    .from(tarima, acostada ? { x: -90, opacity: 0, duration: 0.9, ease: 'expo.out', stagger: { each: 0.09, from: 'end' }, clearProps: 'transform,opacity' } : { yPercent: 60, opacity: 0, duration: 1, ease: 'expo.out', stagger: 0.14, clearProps: 'transform,opacity' }, 0)
+    .from(tarima.map(p => $('.puesto__foto', p)), { y: acostada ? 0 : -170, scale: acostada ? 0.6 : 1, opacity: 0, duration: 0.85, ease: acostada ? 'back.out(1.5)' : 'bounce.out', stagger: acostada ? { each: 0.09, from: 'end' } : 0.14, clearProps: 'transform,opacity' }, 0.5);
 
   addEventListener('load', () => ScrollTrigger.refresh());
   document.fonts?.ready.then(() => ScrollTrigger.refresh());
