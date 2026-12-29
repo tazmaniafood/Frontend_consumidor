@@ -100,7 +100,7 @@ window.Asistente = (() => {
   const SABE = [
     [/ (hamburguesas?|burgu?ers?|perros?|hot ?dogs?|empanadas?|arepas?|alitas|wings|tacos?) /, () => p(tx('Eso no lo vendemos. Lo nuestro es salchicosteña, pizza y mazorcada.', 'We don’t sell that. We do salchicosteñas, pizza and mazorcada.')) + chips([['Salchicosteñas'], ['Pizza'], ['Mazorcada']])],
     [/ (alergi\w*|allerg\w*|celiac\w*|gluten|lactosa|lactose|intoleran\w*|mani|nuts?) /, () => p(tx('Con alergias no me la juego: eso te lo confirma la cocina antes de pedir. Escríbenos qué no puedes comer.', 'I don’t guess with allergies: the kitchen should confirm before you order. Tell us what you can’t eat.')) + wa(PORWA, tx('Hola Pa’l Filo, tengo una alergia y quiero saber qué puedo pedir: ', 'Hi Pa’l Filo, I have an allergy and want to know what I can order: '))],
-    [/ (estado de mi pedido|donde (esta|viene|va) mi pedido|mi pedido no llega|se demora|demorado|where is my order|wheres my order|my order is late|order status|cancelar|cancel|devolucion|refund|reembolso|queja|complaint) /, () => p(tx('Eso lo mira una persona del equipo. Escríbenos con el nombre del pedido y te respondemos.', 'Someone on the team will check that. Message us with the name on the order.')) + wa(tx('Escribir por WhatsApp', 'Message us on WhatsApp'), tx('Hola Pa’l Filo, pregunto por mi pedido a nombre de ', 'Hi Pa’l Filo, I’m asking about my order under the name '))],
+    [/ (estado de mi pedido|donde (esta|viene|va) mi pedido|mi pedido no llega|se esta demorando|demorado|where is my order|wheres my order|my order is late|order status|cancelar|cancel|devolucion|refund|reembolso|queja|complaint) /, () => p(tx('Eso lo mira una persona del equipo. Escríbenos con el nombre del pedido y te respondemos.', 'Someone on the team will check that. Message us with the name on the order.')) + wa(tx('Escribir por WhatsApp', 'Message us on WhatsApp'), tx('Hola Pa’l Filo, pregunto por mi pedido a nombre de ', 'Hi Pa’l Filo, I’m asking about my order under the name '))],
     [/ (persona real|humano|una persona|alguien|asesor|whatsapp|whats|telefono|numero de|llamar|llamo|human|real person|someone|agent|phone|call) /, () => p(tx('Claro. Por WhatsApp te atiende la gente de Pa’l Filo.', 'Sure. The Pa’l Filo crew answers on WhatsApp.') + (abierto() ? '' : ' ' + esc(horario()) + '.')) + wa(tx('Abrir WhatsApp', 'Open WhatsApp'), tx('Hola Pa’l Filo, tengo una pregunta: ', 'Hi Pa’l Filo, I have a question: '))],
     [/ (catering|evento|eventos|cumpleanos|boda|matrimonio|oficina|event|events|birthday|wedding|office party) /, () => p(tx('Para eventos hacemos catering: bandejas llenas y la gente sirviéndose. Se cotiza según tu fecha y cuántos son.', 'We cater events: full trays and everybody helping themselves. We quote it by date and head count.')) + ir(tx('Ver catering', 'See catering'), 'Pages/catering.html')],
     [/ (horario|horarios|a que hora|que hora|abren|abiertos?|abierta|cierran|cerrados?|atienden|que dias|hours|open|close|closed|closing|what time) /, () => p(tx('Atendemos de miércoles a domingo, de 6 a 11 pm, hora de San José. ', 'We’re open Wednesday to Sunday, 6 to 11 pm, San José time. ') + '<b>' + esc(horario()) + '</b>.') + (abierto() ? '' : p(tx('Igual puedes dejar tu pedido armado y te respondemos al abrir.', 'You can still leave your order and we’ll reply when we open.')))],
@@ -136,7 +136,7 @@ window.Asistente = (() => {
     if (/^ (hola|buenas|buenos dias|buenas noches|buenas tardes|hey|hi|hello|ey|epa|que mas|quiubo|good evening)( \w+)? $/.test(t)) return p(tx('¡Epa, mi llave! ¿De qué tienes filo?', '¡Epa! What are you hungry for?')) + INICIO();
 
     /* antes que nada, lo que se confundiría con pedir: quitar algo y las pizzas por partes */
-    if (hay(t, / (no quiero|ya no|quita\w*|elimina|borra\w*|remove|delete|i dont want|dont want) /) && contar()) { abrePedido(); return p(tx('Cámbialo directo aquí, en tu pedido.', 'Change it right here, in your order.')); }
+    if (hay(t, / (no quiero|ya no|quita\w*|elimina|borra\w*|remove|delete|i dont want|dont want) /)) { if (!contar()) return p(tx('Listo, no la pongo. ¿Qué te provoca entonces?', 'Got it, I won’t add it. What are you in the mood for?')) + INICIO(); abrePedido(); return p(tx('Cámbialo directo aquí, en tu pedido.', 'Change it right here, in your order.')); }
     if (hay(t, / (mitad|mitades|media y media|half|halves|cuartos|quarters) /)) return p(tx('Sí: mitad y mitad, o en cuartos con cuatro sabores. Esa se arma viéndola, en la página.', 'Yes: half and half, or four flavors in quarters. You build that one on our website.')) + ir(tx('Armarla en la página', 'Build it on the website'), 'Pages/pizza.html');
     const sin = t.match(/ (sin|without|no) (\w+) /); const dx = platoEn(t);
     /* pide platos: "dame dos hawaianas familiares y una coca". Con sin/extra se arma en su página */
@@ -159,6 +159,7 @@ window.Asistente = (() => {
         cola = L; const res = despacha([]);
         return perdido.length ? p(tx(`No te entendí esto: “${esc(perdido.join(', '))}”. Escríbemelo de otra forma.`, `I didn’t get this part: “${esc(perdido.join(', '))}”. Try saying it another way.`)) + res : res;
       }
+      const varios = [...new Set(t.split(/ (?:y|and|o|or) /).map(z => platoEn(' ' + z + ' ')).filter(Boolean))]; if (varios.length > 1) return fichas(varios);
       return fichas([...new Set(L.length ? L.map(x => x.d) : [dx])]);
     }
     if (dx) return p(dx.ing.length ? tx('Mira lo que trae:', 'Here’s what’s in it:') : tx('Estos son los precios:', 'Here are the prices:')) + ficha(dx);
@@ -214,7 +215,7 @@ window.Asistente = (() => {
     });
   }
   try { const v = sessionStorage.getItem(KEY); if (v) { log.innerHTML = v; sitio.scrollTop = sitio.scrollHeight; } } catch (e) {}
-  inp.placeholder = tx('Ej. una hawaiana medium y dos cocas en lata', 'E.g. a medium hawaiana and two Coke cans');
+  inp.placeholder = matchMedia('(max-width: 560px)').matches ? tx('Ej. una hawaiana medium', 'E.g. a medium hawaiana') : tx('Ej. una hawaiana medium y dos cocas en lata', 'E.g. a medium hawaiana and two Coke cans');
   empezo(); cargar().catch(() => {});
   if (matchMedia('(hover: hover)').matches) inp.focus({ preventScroll: true });
   $('.chat__inicio').insertAdjacentHTML('beforeend', INICIO());

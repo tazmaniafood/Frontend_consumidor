@@ -47,5 +47,5 @@ html:has(.chat) { height: 100%; overflow: hidden; }
 @media (min-width: 720px) {
   .chat__el:has(.chat__ficha + .chat__ficha) { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; } .chat__el:has(.chat__ficha + .chat__ficha) > :not(.chat__ficha) { grid-column: 1 / -1; } .chat__ficha { align-content: space-between; } .chat__ficha:only-of-type { max-width: 460px; }
 }
-@media (max-width: 560px) { .chat__cab { gap: 0.55rem; } .chat__cab > img { width: 44px; height: 44px; } .chat__cab h1 { font-size: 1.2rem; } .chat__cab p { font-size: 0.85rem; } .chat__cab .btn-texto { font-size: 0.85rem; } .chat__el > p, .chat__yo { font-size: 1.05rem; } .chat__chip { min-height: 46px; } }
+@media (max-width: 560px) { .chat__cab { gap: 0.55rem; } .chat__cab > img { width: 44px; height: 44px; } .chat__cab h1 { font-size: 1.2rem; } .chat__cab p { font-size: 0.85rem; } .charlando .chat__cab p { display: none; } .chat__cab .btn-texto { font-size: 0.85rem; } .chat__el > p, .chat__yo { font-size: 1.05rem; } .chat__chip { min-height: 46px; } }
 @media (prefers-reduced-motion: reduce) { .chat__piensa i { animation: none; } }
