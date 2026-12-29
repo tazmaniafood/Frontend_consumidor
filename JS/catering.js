@@ -1,4 +1,4 @@
-/* Catering: las puertas de ocasiones, el papel que se llena y el movimiento. También arma el mensaje de cotización y lo manda por WhatsApp (en español, como los pedidos).
+/* Catering: las puertas de ocasiones, el resumen de la cotización y el movimiento. También arma el mensaje de cotización y lo manda por WhatsApp (en español, como los pedidos).
    Usa el número y el formato de celular de JS/checkout.js. No promete precios ni cupos. */
 (() => {
   const f = document.getElementById('ctForm'); if (!f || !window.Checkout) return;
@@ -10,12 +10,12 @@
   const gente = () => { $('ctGente').textContent = f.gente.value === f.gente.max ? f.gente.max + '+' : f.gente.value; }; gente();
   f.addEventListener('click', e => { const b = e.target.closest('[data-g]'); if (!b) return; f.gente.value = +f.gente.value + +b.dataset.g; gente(); papel(); });
 
-  /* el papel: cada dato se escribe apenas la persona lo da */
-  const EN = { 'Cumpleaños': 'Birthday', 'Oficina': 'Office', 'Matrimonio': 'Wedding', 'Otra fiesta': 'Another party', 'Bebidas': 'Drinks' }, dice = s => en ? EN[s] || s : s;
+  /* el resumen: una frase que se completa con cada dato */
+  const EN = { 'Cumpleaños': 'Birthday', 'Oficina': 'Office event', 'Matrimonio': 'Wedding', 'Otro evento': 'Event' };
   const dias = (l, o) => { const d = new Date(v('fecha') + 'T12:00'); return isNaN(d) ? '' : d.toLocaleDateString(l, o); };
   function papel() {
-    const D = { tipo: dice(f.tipo.value), gente: $('ctGente').textContent, fecha: v('fecha') && dias(en ? 'en-US' : 'es', { weekday: 'short', day: 'numeric', month: 'long' }), ciudad: v('ciudad'), comida: comidas().map(dice).join(', ') };
-    for (const k in D) { const e = f.querySelector(`[data-res="${k}"]`), t = D[k] || '—'; if (e.textContent === t) continue; e.textContent = t; if (k !== 'gente' && k !== 'ciudad') { e.classList.remove('nuevo'); void e.offsetWidth; e.classList.add('nuevo'); } }
+    const t = f.tipo.value, dia = v('fecha') && dias(en ? 'en-US' : 'es', { day: 'numeric', month: 'long' });
+    $('ctResumen').textContent = (t ? (en ? EN[t] : t) : tx('Evento', 'Event')) + tx(' para ', ' for ') + $('ctGente').textContent + (dia ? tx(', el ', ', ') + dia : '') + (v('ciudad') ? tx(' en ', ' in ') + v('ciudad') : '');
   }
   const REGLAS = {
     tipo: () => f.tipo.value ? '' : tx('Escoge qué celebran', 'Choose the occasion'),
@@ -41,7 +41,7 @@
     gsap.to('.ct-portada video', { yPercent: 9, ease: 'none', scrollTrigger: { trigger: '.ct-portada', start: 'top top', end: 'bottom top', scrub: true } });
     const lema = [...document.querySelectorAll('[data-palabras]')].find(p => p.offsetParent);
     if (lema) { const t = lema.textContent; lema.setAttribute('aria-label', t); lema.innerHTML = t.split(' ').map(w => `<span aria-hidden="true">${w}</span>`).join(' '); gsap.fromTo(lema.children, { opacity: 0.18 }, { opacity: 1, ease: 'none', stagger: 0.5, scrollTrigger: { trigger: lema, start: 'top 82%', end: 'bottom 48%', scrub: 0.4 } }); }
-    document.querySelectorAll('.ct-cab, .bandeja, .ct-campos fieldset, .ct-ocasiones ul, .ct-papel').forEach(e => gsap.from(e, { y: 46, opacity: 0, duration: 1.05, ease: 'expo.out', clearProps: 'transform,opacity', scrollTrigger: { trigger: e, start: 'top 90%', once: true } }));
+    document.querySelectorAll('.ct-cab, .bandeja, #ctForm, .ct-ocasiones ul').forEach(e => gsap.from(e, { y: 46, opacity: 0, duration: 1.05, ease: 'expo.out', clearProps: 'transform,opacity', scrollTrigger: { trigger: e, start: 'top 90%', once: true } }));
   }
 
   f.addEventListener('submit', e => {
