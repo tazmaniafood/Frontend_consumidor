@@ -1,7 +1,7 @@
 /* =====================================================================
    Pa'l Filo · Botones (todas las páginas, se carga de último)
    Hay dos, y no más:
-     PRINCIPAL  .btn--primario, .btn--whatsapp, .flecha, el pedido con algo adentro.
+     PRINCIPAL  .btn--primario, .flecha, el pedido con algo adentro.
                 Una tecla gruesa: tiene canto y se hunde al tocarla.
      SECUNDARIO .btn--secundario, .flecha--sobria. Solo línea y letra. No se mueve.
    ===================================================================== */
@@ -9,15 +9,14 @@
 .btn:hover { box-shadow: none; }
 
 /* ---------- Principal ---------- */
-.btn--primario, .btn--whatsapp, .flecha, .carrito-btn.lleno {
+.btn--primario, .flecha, .carrito-btn.lleno {
   --canto: 6px; --cc: #C46F00;
   position: relative; border: 0; border-radius: 14px; margin-bottom: var(--canto); background: linear-gradient(#FFC93A, var(--mango) 55%);
   box-shadow: 0 var(--canto) 0 var(--cc); color: var(--noche); transition: translate 0.12s var(--ease), box-shadow 0.12s var(--ease), filter 0.15s;
 }
-.btn--whatsapp { --cc: #2F9E24; background: linear-gradient(#9BFF8E, var(--lima) 55%); }
-:is(.btn--primario, .btn--whatsapp, .flecha, .carrito-btn.lleno):hover, .noche :is(.btn--primario, .btn--whatsapp):hover { translate: 0 -2px; filter: brightness(1.05); box-shadow: 0 calc(var(--canto) + 2px) 0 var(--cc); }
-:is(.btn--primario, .btn--whatsapp, .flecha, .carrito-btn.lleno):active, .noche :is(.btn--primario, .btn--whatsapp):active { translate: 0 calc(var(--canto) - 1px); box-shadow: 0 1px 0 var(--cc); }
-.noche :is(.btn--primario, .btn--whatsapp) { box-shadow: 0 var(--canto) 0 var(--cc); }
+:is(.btn--primario, .flecha, .carrito-btn.lleno):hover, .noche :is(.btn--primario):hover { translate: 0 -2px; filter: brightness(1.05); box-shadow: 0 calc(var(--canto) + 2px) 0 var(--cc); }
+:is(.btn--primario, .flecha, .carrito-btn.lleno):active, .noche :is(.btn--primario):active { translate: 0 calc(var(--canto) - 1px); box-shadow: 0 1px 0 var(--cc); }
+.noche :is(.btn--primario) { box-shadow: 0 var(--canto) 0 var(--cc); }
 .flecha { padding: 0.35rem 1.6rem 0.25rem; } .flecha::before { content: none; }
 
 /* ---------- Secundario: sobrio y quieto ---------- */

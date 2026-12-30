@@ -1,12 +1,13 @@
 /* Terminar el pedido (todas las páginas). Se abre desde el carrito con Checkout.open(cart).
-   1. ¿Cómo lo recibes?  2. Tus datos  3. ¿Cómo pagas?  y arma el mensaje de WhatsApp.
-   - Los datos se guardan en este celular mientras se escriben (si la persona quiere) y la
+   A dónde va, cómo se paga y listo: el pedido entra al panel (POST /api/pedidos).
+   - Solo a domicilio: no hay local.
+   - Los datos se guardan en este dispositivo mientras se escriben (si la persona quiere) y la
      próxima vez salen ya puestos, resumidos en una línea con "Cambiar".
-   - Cada campo avisa lo suyo al salir de él; los nombres de autocomplete dejan que el
-     teléfono llene nombre, celular y dirección de una.
-   - El sitio no cobra en línea: con Stripe, el negocio manda el link de pago por WhatsApp. */
+   - Si algo falla se dice y el pedido no se pierde. Cada pedido lleva una clave: reintentar no lo repite.
+   - Con tarjeta, el negocio manda el link de pago de Stripe al celular del cliente.
+   Checkout.mandar(ruta, datos) también lo usan catering y el asistente. */
 window.Checkout = (() => {
-  const WA = '16506830906', KEY = 'palfilo-cliente';
+  const KEY = 'palfilo-cliente';
   const en = document.documentElement.lang === 'en', tx = (es, i) => en ? i : es, fmt = n => '$' + n.toFixed(2);
   const STRIPE = new URL('../IMG/Pagos/stripe.png?v=50', document.currentScript.src).href;
   let mem = {}; try { mem = JSON.parse(localStorage.getItem(KEY) || localStorage.getItem('taz-cliente') || '{}') || {}; } catch (e) {}
@@ -17,42 +18,36 @@ window.Checkout = (() => {
   const opc = (g, v, t, s, logo = '') => `<label class="ck-op"><input type="radio" name="${g}" value="${v}">${logo}<span><b>${t}</b><small>${s}</small></span></label>`;
   const opcional = `<i>${tx('opcional', 'optional')}</i>`;
   const dlg = document.createElement('dialog'); dlg.className = 'ck'; dlg.setAttribute('aria-labelledby', 'ckT');
+  const ICO = { efectivo: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="26" height="16" rx="3"/><circle cx="16" cy="16" r="3.6"/><path d="M8 13v6M24 13v6"/></svg>', stripe: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="26" height="18" rx="3"/><path d="M3 13h26M8 20h5"/></svg>' };
   dlg.innerHTML = `
 <form class="ck-f" novalidate>
-  <div class="ck-h"><button type="button" class="ck-volver" data-ck="close"><span aria-hidden="true">‹</span> ${tx('Mi pedido', 'My order')}</button><h2 id="ckT" class="plana">${tx('Ya casi comes', 'Almost there')}</h2></div>
+  <div class="ck-h"><h2 id="ckT" class="plana">${tx('Tu pedido va para…', 'Your order goes to…')}</h2><button type="button" class="ck-x" data-ck="close" aria-label="${tx('Volver a mi pedido', 'Back to my order')}"></button></div>
   <div class="ck-b">
     <p class="ck-aviso" id="ckCerrado" hidden></p>
-    <fieldset data-paso="entrega"><legend>${tx('¿Cómo lo recibes?', 'How do you want it?')}</legend>
-      <div class="ck-ops">${opc('entrega', 'domicilio', tx('A domicilio', 'Delivery'), tx('Te lo llevamos', 'We bring it to you'))}${opc('entrega', 'local', tx('Yo lo recojo', 'Pickup'), tx('Te damos la dirección por WhatsApp', 'We send you the address on WhatsApp'))}</div>
-      <p class="ck-mal" id="ck-entrega-e" hidden></p>
-    </fieldset>
-    <fieldset data-paso="datos"><legend>${tx('Tus datos', 'Your details')}</legend>
+    <fieldset data-paso="datos"><legend class="sr">${tx('A dónde lo llevamos', 'Where to')}</legend>
       <div class="ck-resumen" id="ckResumen" hidden><p></p><button type="button" class="btn-texto" data-ck="cambiar">${tx('Cambiar', 'Change')}</button></div>
       <div class="ck-campos" id="ckCampos">
         ${campo('nombre', tx('Nombre', 'Name'), 'autocomplete="name" autocapitalize="words" enterkeyhint="next"')}
         ${campo('cel', tx('Celular', 'Phone'), 'type="tel" inputmode="tel" autocomplete="tel" placeholder="(650) 555-0123" enterkeyhint="next"')}
-        <div class="ck-dir" id="ckDir" hidden>
-          ${campo('calle', tx('Calle y número', 'Street address'), 'autocomplete="address-line1" enterkeyhint="next"', ' ancho')}
-          ${campo('apto', tx('Apto', 'Apt') + ' ' + opcional, 'autocomplete="address-line2" enterkeyhint="next"')}
-          ${campo('ciudad', tx('Ciudad', 'City'), 'autocomplete="address-level2" enterkeyhint="next"')}
-          ${campo('zip', 'ZIP', 'inputmode="numeric" autocomplete="postal-code" maxlength="5" enterkeyhint="next"')}
-          ${campo('ref', tx('Indicaciones', 'Directions') + ' ' + opcional, `placeholder="${tx('Ej. portón azul, timbre 4', 'E.g. blue gate, bell 4')}" enterkeyhint="done"`, ' ancho')}
-        </div>
-        <label class="ck-check"><input type="checkbox" name="recordar" checked><span>${tx('Recordar mis datos en este dispositivo', 'Remember my details on this device')}</span></label>
+        ${campo('calle', tx('Calle y número', 'Street address'), 'autocomplete="address-line1" enterkeyhint="next"', ' largo')}
+        ${campo('apto', tx('Apto', 'Apt') + ' ' + opcional, 'autocomplete="address-line2" enterkeyhint="next"')}
+        ${campo('ciudad', tx('Ciudad', 'City'), 'autocomplete="address-level2" enterkeyhint="next"')}
+        ${campo('zip', 'ZIP', 'inputmode="numeric" autocomplete="postal-code" maxlength="5" enterkeyhint="next"')}
+        ${campo('ref', tx('Cómo llegar', 'Directions') + ' ' + opcional, `placeholder="${tx('Ej. portón azul, timbre 4', 'E.g. blue gate, bell 4')}" enterkeyhint="done"`, ' ancho')}
+        <label class="ck-check"><input type="checkbox" name="recordar" checked><span>${tx('Recordar mis datos', 'Remember my details')}</span></label>
       </div>
     </fieldset>
     <fieldset data-paso="pago"><legend>${tx('¿Cómo pagas?', 'How will you pay?')}</legend>
-      <div class="ck-ops">${opc('pago', 'efectivo', tx('Efectivo', 'Cash'), tx('Pagas al recibir', 'Pay when you get it'))}${opc('pago', 'stripe', tx('Tarjeta', 'Card'), tx('Link de pago por WhatsApp. También Apple Pay y Google Pay', 'Payment link on WhatsApp. Apple Pay and Google Pay too'), `<img class="ck-logo" src="${STRIPE}" alt="Stripe">`)}</div>
+      <div class="ck-ops">${opc('pago', 'efectivo', tx('Efectivo', 'Cash'), tx('Cuando te llegue', 'When it arrives'), ICO.efectivo)}${opc('pago', 'stripe', tx('Tarjeta', 'Card'), tx('Te mandamos el link de pago al celular', 'We text you a payment link'), ICO.stripe)}</div>
       <p class="ck-mal" id="ck-pago-e" hidden></p>
     </fieldset>
-    <fieldset><div class="ck-in"><label for="ck-nota">${tx('¿Algo para la cocina?', 'Anything for the kitchen?')} ${opcional}</label><textarea id="ck-nota" name="nota" rows="2" maxlength="200" placeholder="${tx('Ej. sin cebolla, soy alérgico al camarón', 'E.g. no onion, I’m allergic to shrimp')}"></textarea></div></fieldset>
+    <details class="ck-nota"><summary>${tx('Dejarle una nota a la cocina', 'Leave the kitchen a note')}</summary><div class="ck-in"><label class="sr" for="ck-nota">${tx('Nota para la cocina', 'Note for the kitchen')}</label><textarea id="ck-nota" name="nota" rows="2" maxlength="200" placeholder="${tx('Ej. sin cebolla, soy alérgico al camarón', 'E.g. no onion, I’m allergic to shrimp')}"></textarea></div></details>
   </div>
-  <div class="ck-pie"><div class="ck-tot"><small id="ckN"></small><b id="ckTot" class="plana">$0.00</b></div><button type="submit" class="btn btn--whatsapp ck-go">${tx('Enviar por WhatsApp', 'Send on WhatsApp')}</button></div>
+  <div class="ck-pie"><p class="ck-mal" id="ckFallo" role="alert" hidden></p><button type="submit" class="btn btn--primario ck-go"><span id="ckVa">${tx('Pedir', 'Place order')}</span><b id="ckTot">$0.00</b></button></div>
 </form>
-<div class="ck-listo" id="ckListo" hidden tabindex="-1"><h2 class="plana">${tx('Falta un toque', 'One more tap')}</h2><p>${tx('Tu pedido quedó escrito en WhatsApp. Dale enviar allá y te respondemos para confirmarlo.', 'Your order is written out in WhatsApp. Hit send there and we’ll reply to confirm.')}</p>
-  <button type="button" class="btn btn--primario btn--grande" data-ck="enviado">${tx('Ya lo envié', 'I sent it')}</button><a class="btn btn--secundario" id="ckOtra" target="_blank" rel="noopener">${tx('Abrir WhatsApp otra vez', 'Open WhatsApp again')}</a><button type="button" class="btn-texto" data-ck="corregir">${tx('Corregir algo', 'Fix something')}</button></div>`;
+<div class="ck-listo" id="ckListo" hidden tabindex="-1"><p class="ck-num letrero" id="ckNum"></p><h2 class="plana" id="ckGracias"></h2><p id="ckSigue"></p><button type="button" class="btn btn--primario btn--grande" data-ck="fin">${tx('Listo', 'Done')}</button></div>`;
   document.body.append(dlg);
-  const f = dlg.querySelector('form'), $ = s => dlg.querySelector(s), v = k => f[k].value.trim(), dom = () => f.entrega.value === 'domicilio';
+  const f = dlg.querySelector('form'), $ = s => dlg.querySelector(s), v = k => f[k].value.trim();
 
   /* (650) 555-0123 mientras se escribe; con + adelante se deja como la persona lo ponga */
   const digitos = s => { let d = s.replace(/\D/g, ''); if (d.length === 11 && d[0] === '1') d = d.slice(1); return d; };
@@ -60,10 +55,9 @@ window.Checkout = (() => {
   const REGLAS = {
     nombre: () => v('nombre') ? '' : tx('Escribe tu nombre', 'Enter your name'),
     cel: () => { const s = v('cel'), n = digitos(s).length; return !s ? tx('Escribe tu celular', 'Enter your phone number') : (s.startsWith('+') && !/^\+1/.test(s) ? n >= 8 : n === 10) ? '' : tx('Deben ser 10 números. Si no es de EE. UU., empieza con +', 'It should have 10 digits. Outside the US, start with +'); },
-    calle: () => !dom() || /\S{1,}.*\d|\d.*\S/.test(v('calle')) ? '' : v('calle') ? tx('Falta el número de la casa', 'The house number is missing') : tx('Escribe la calle y el número', 'Enter the street and number'),
-    ciudad: () => !dom() || v('ciudad') ? '' : tx('Escribe la ciudad', 'Enter the city'),
-    zip: () => !dom() || /^\d{5}$/.test(v('zip')) ? '' : tx('Son 5 números', '5 digits'),
-    entrega: () => f.entrega.value ? '' : tx('Escoge cómo lo recibes', 'Choose delivery or pickup'),
+    calle: () => /\S{1,}.*\d|\d.*\S/.test(v('calle')) ? '' : v('calle') ? tx('Falta el número de la casa', 'The house number is missing') : tx('Escribe la calle y el número', 'Enter the street and number'),
+    ciudad: () => v('ciudad') ? '' : tx('Escribe la ciudad', 'Enter the city'),
+    zip: () => /^\d{5}$/.test(v('zip')) ? '' : tx('Son 5 números', '5 digits'),
     pago: () => f.pago.value ? '' : tx('Escoge cómo pagas', 'Choose how you’ll pay'),
   };
   function revisar(k, callado) {
@@ -76,15 +70,14 @@ window.Checkout = (() => {
   function guardar() {
     try {
       if (!f.recordar.checked) { localStorage.removeItem(KEY); localStorage.removeItem('taz-cliente'); return; }
-      const o = {}; DATOS.forEach(k => { o[k] = v(k); }); o.entrega = f.entrega.value; o.pago = f.pago.value; localStorage.setItem(KEY, JSON.stringify(o));
+      const o = {}; DATOS.forEach(k => { o[k] = v(k); }); o.pago = f.pago.value; localStorage.setItem(KEY, JSON.stringify(o));
     } catch (e) {}
   }
   let abierto = false; /* los campos se abren si falta algo o si la persona toca "Cambiar" */
   function sync() {
-    $('#ckDir').hidden = !dom();
     const lleno = ['nombre', 'cel', 'calle', 'ciudad', 'zip'].every(k => revisar(k, true)); if (!lleno) abierto = true;
     $('#ckCampos').hidden = !abierto; $('#ckResumen').hidden = abierto;
-    $('#ckResumen p').textContent = [v('nombre') + ' · ' + v('cel'), dom() ? [v('calle'), v('apto'), v('ciudad'), v('zip')].filter(Boolean).join(', ') : ''].filter(Boolean).join('\n');
+    $('#ckResumen p').textContent = [v('nombre') + ' · ' + v('cel'), [v('calle'), v('apto'), v('ciudad'), v('zip')].filter(Boolean).join(', ')].filter(Boolean).join('\n');
   }
   f.addEventListener('input', e => {
     const i = e.target;
@@ -94,7 +87,7 @@ window.Checkout = (() => {
     guardar();
   });
   f.addEventListener('focusout', e => { const k = e.target.name; if (k === 'cel') f.cel.value = bonito(v('cel')); if (REGLAS[k] && e.target.id && v(k)) revisar(k); });
-  f.addEventListener('change', e => { const k = e.target.name; if (k === 'entrega' || k === 'pago') { revisar(k); sync(); } guardar(); });
+  f.addEventListener('change', e => { const k = e.target.name; if (k === 'pago') revisar(k); guardar(); });
   /* Enter pasa al campo siguiente en vez de enviar a medias */
   f.addEventListener('keydown', e => {
     if (e.key !== 'Enter' || e.target.tagName !== 'INPUT' || !e.target.id) return; e.preventDefault();
@@ -106,34 +99,54 @@ window.Checkout = (() => {
     const a = e.target.closest('[data-ck]')?.dataset.ck; if (!a) return;
     if (a === 'close') dlg.close();
     if (a === 'cambiar') { abierto = true; sync(); f.nombre.focus(); }
-    if (a === 'corregir') vista(false);
-    if (a === 'enviado') { f.nota.value = ''; Cart.vaciar(); dlg.close(); Cart.abrir(false); }
+    if (a === 'fin') dlg.close();
   });
   dlg.addEventListener('close', () => document.documentElement.classList.remove('ck-open'));
 
-  f.addEventListener('submit', e => {
-    e.preventDefault();
-    const mal = ['entrega', 'nombre', 'cel', 'calle', 'ciudad', 'zip', 'pago'].filter(k => !revisar(k));
-    if (mal.length) { const k = mal[0], i = $('#ck-' + k) || f.querySelector(`[name="${k}"]`); sync(); i.focus({ preventScroll: true }); i.closest('.ck-in, fieldset').scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); return; }
-    guardar();
-    const tot = cart.reduce((t, i) => t + i.q * i.unit, 0);
-    const msg = ['Hola Pa\'l Filo, quiero hacer este pedido:', ...cart.map(i => `${i.q}x ${i.name} (${i.lines.join('; ')}) - ${fmt(i.q * i.unit)}`), 'Total: ' + fmt(tot),
-      ...(v('nota') ? ['', 'Para la cocina: ' + v('nota')] : []), '', 'Nombre: ' + v('nombre'), 'Celular: ' + v('cel'),
-      'Pago: ' + (f.pago.value === 'stripe' ? 'Stripe (tarjeta / Apple Pay / Google Pay). Envíenme el link de pago' : 'Efectivo'), dom() ? 'Entrega: A domicilio' : 'Entrega: Yo lo recojo',
-      ...(dom() ? ['Dirección: ' + [v('calle'), v('apto') && 'Apto ' + v('apto').replace(/^(apto|apt)\.?\s*/i, ''), v('ciudad'), v('zip')].filter(Boolean).join(', ') + (v('ref') ? ' (' + v('ref') + ')' : '')] : []),
-      ...(en ? ['Idioma: inglés'] : [])].join('\n');
-    const url = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg); $('#ckOtra').href = url;
-    window.open(url, '_blank', 'noopener'); vista(true);
+  /* ---------- Lo que viaja al panel ---------- */
+  const API = /(^|\.)palfilo\.com$|^localhost$|^127\./.test(location.hostname) ? '/api' : ''; /* en GitHub Pages no hay servidor */
+  const nuevaClave = () => crypto.randomUUID?.() || '10000000-1000-4000-8000-100000000000'.replace(/[018]/g, c => (+c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> +c / 4).toString(16));
+  const SINRED = tx('No pudimos mandarlo. Revisa tu conexión e intenta otra vez: aquí no se borra nada.', 'We couldn’t send it. Check your connection and try again: nothing here gets lost.');
+  async function mandar(ruta, datos) {
+    if (!API) throw new Error(tx('Esta es la página de prueba. Los pedidos se hacen en palfilo.com.', 'This is the test site. Order at palfilo.com.'));
+    const corte = new AbortController(), t = setTimeout(() => corte.abort(), 15000); let r;
+    try { r = await fetch(API + ruta, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...datos, idioma: en ? 'en' : 'es' }), signal: corte.signal }); } catch (e) { throw new Error(SINRED); } finally { clearTimeout(t); }
+    if (r.status === 429) throw new Error(tx('Van muchos intentos seguidos. Espera unos minutos.', 'Too many tries in a row. Wait a few minutes.'));
+    if (!r.ok) throw new Error(r.status === 400 ? tx('Algo del pedido no quedó bien. Revisa tus datos.', 'Something isn’t right. Check your details.') : SINRED);
+    return r.json();
+  }
+  let clave = nuevaClave(), firma = '', yendo = false;
+  const fallo = m => { const p = $('#ckFallo'); p.textContent = m; p.hidden = !m; };
+  f.addEventListener('submit', async e => {
+    e.preventDefault(); if (yendo) return;
+    const mal = ['nombre', 'cel', 'calle', 'ciudad', 'zip', 'pago'].filter(k => !revisar(k));
+    if (mal.length) { const k = mal[0], i = $('#ck-' + k) || f.querySelector(`[name="${k}"]`); if (k !== 'pago') { abierto = true; sync(); } i.focus({ preventScroll: true }); i.closest('.ck-in, fieldset').scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); return; }
+    guardar(); fallo('');
+    const cerrado = document.documentElement.dataset.abierto === 'no';
+    const datos = { nombre: v('nombre'), celular: v('cel'), pago: f.pago.value,
+      direccion: [v('calle'), v('apto') && 'Apto ' + v('apto').replace(/^(apto|apt)\.?\s*/i, ''), v('ciudad'), v('zip')].filter(Boolean).join(', ') + (v('ref') ? ' (' + v('ref') + ')' : ''),
+      nota: [v('nota'), cerrado && 'Pidió con el negocio cerrado: es para cuando abran.'].filter(Boolean).join(' · '),
+      items: cart.map(i => ({ q: i.q, n: i.name, d: i.lines.filter(l => !/^(Bebida|Sin extras)$/.test(l)).join(' · '), p: i.unit })) };
+    /* si cambió algo es otro pedido; si es el mismo, la misma clave: no se repite */
+    const esta = JSON.stringify(datos); if (esta !== firma) { firma = esta; clave = nuevaClave(); }
+    yendo = true; const go = $('.ck-go'), va = $('#ckVa').textContent; go.disabled = true; $('#ckVa').textContent = tx('Mandando…', 'Sending…');
+    try {
+      const r = await mandar('/pedidos', { ...datos, clave }); firma = '';
+      $('#ckNum').textContent = '#' + r.numero; $('#ckGracias').textContent = tx('Pedido recibido, ', 'Got it, ') + v('nombre').split(' ')[0];
+      $('#ckSigue').textContent = (cerrado ? tx('Lo preparamos apenas abramos. ', 'We’ll make it as soon as we open. ') : '') + (f.pago.value === 'stripe' ? tx('Te mandamos el link de pago al ', 'We’ll text the payment link to ') + v('cel') + '.' : tx('Ten listos ', 'Have ') + fmt(r.total) + tx(' en efectivo. Si necesitamos algo, te buscamos al ', ' ready in cash. If we need anything, we’ll reach you at ') + v('cel') + '.');
+      f.nota.value = ''; Cart.vaciar(); Cart.abrir(false); vista(true);
+    } catch (x) { fallo(x.message); }
+    yendo = false; go.disabled = false; $('#ckVa').textContent = va;
   });
 
   let puesto = false;
-  return { WA, bonito, digitos, open(c) {
+  return { mandar, nuevaClave, bonito, digitos, open(c) {
     cart = c; if (!cart.length) return;
-    if (!puesto) { puesto = true; DATOS.forEach(k => { if (mem[k]) f[k].value = mem[k]; }); if (mem.cel) f.cel.value = bonito(mem.cel); ['entrega', 'pago'].forEach(k => { if (mem[k]) f[k].value = mem[k]; }); }
+    if (!puesto) { puesto = true; DATOS.forEach(k => { if (mem[k]) f[k].value = mem[k]; }); if (mem.cel) f.cel.value = bonito(mem.cel); if (mem.pago) f.pago.value = mem.pago; }
     abierto = false; vista(false);
-    const n = cart.reduce((t, i) => t + i.q, 0); $('#ckN').textContent = n === 1 ? tx('1 producto', '1 item') : n + tx(' productos', ' items');
+    fallo('');
     $('#ckTot').textContent = fmt(cart.reduce((t, i) => t + i.q * i.unit, 0));
-    const h = document.querySelector('[data-horario]'), cerrado = document.documentElement.dataset.abierto === 'no'; $('#ckCerrado').hidden = !cerrado; if (cerrado && h) $('#ckCerrado').textContent = h.textContent + '. ' + tx('Puedes dejar tu pedido escrito y te respondemos al abrir.', 'You can leave your order and we’ll reply when we open.');
+    const h = document.querySelector('[data-horario]'), cerrado = document.documentElement.dataset.abierto === 'no'; $('#ckCerrado').hidden = !cerrado; if (cerrado && h) $('#ckCerrado').textContent = h.textContent.replace(' ', ': ') + '. ' + tx('Si pides ahora, lo preparamos al abrir.', 'Order now and we’ll make it when we open.');
     dlg.querySelectorAll('.ck-mal').forEach(p => { p.hidden = true; }); dlg.querySelectorAll('.mal').forEach(x => x.classList.remove('mal'));
     sync(); dlg.showModal(); document.documentElement.classList.add('ck-open'); $('.ck-b').scrollTop = 0;
   } };

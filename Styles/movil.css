@@ -1,0 +1,92 @@
+/* =====================================================================
+   Pa'l Filo · Celular (todas las páginas, se carga de último)
+   La página usaba en el teléfono la misma letra grande del computador y cabía poco.
+   Aquí se baja la base y se acomoda cada pantalla para que se vea más y se baje menos.
+   Lo que se toca sigue midiendo 40 px o más, y los campos 16 px (si no, el iPhone acerca).
+   ===================================================================== */
+@media (max-width: 720px) {
+  html { font-size: 15px; scroll-padding-top: 100px; }
+
+  /* ---------- cabecera ---------- */
+  .carpa__fila { padding-top: 6px; } .carpa .sello { width: 40px; height: 40px; }
+  .carpa .menu { gap: 1.3rem; } .carpa .menu a { min-height: 40px; font-size: 1.06rem; }
+  .carpa .idioma button { font-size: 0.95rem; }
+
+  /* ---------- armar el plato ---------- */
+  .armador { padding-top: 0.6rem; } .armador .step { padding: 0.9rem 0.75rem; border-radius: 16px; } .armador .steps, .armador__grid { gap: 0.8rem; }
+  .armador .step > h3 { font-size: 1.35rem; margin-bottom: 0.7rem; align-items: center; } .armador .step > h3 > i { width: 25px; height: 25px; font-size: 0.95rem; }
+  .armador .vista { padding: 0.75rem; gap: 0.6rem; } .armador .vista h1 { font-size: 1.5rem; margin: 0; }
+  .armador .vista .stage { width: min(56vw, 230px); max-width: none; margin-inline: auto; } .armador--iso .vista .escena.stage { width: min(64vw, 260px); }
+  .armador .vista__resumen { min-height: 1.3em; font-size: 0.95rem; margin: 0; }
+  /* el total ya está en el botón de abajo */
+  .armador .vista__total { display: none; }
+  .armador .tamanos { gap: 0.35rem; } .armador .bordes__label { font-size: 0.92rem; }
+  .armador .seg .op { min-height: 42px; padding-block: 0.45rem; } .armador .seg .op b { font-size: 1.02rem; }
+  .armador .sabores { gap: 0.5rem; } .armador .sab { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "i b" "i s"; align-items: center; justify-items: start; column-gap: 0.6rem; row-gap: 0; min-height: 52px; padding: 0.45rem 0.7rem; text-align: left; } .armador .sab .ico { grid-area: i; width: 26px; height: 26px; margin: 0; } .armador .sab b { grid-area: b; align-self: end; font-size: 0.98rem; line-height: 1.1; white-space: nowrap; } .armador .sab small { grid-area: s; align-self: start; font-size: 0.86rem; }
+  .armador .bordes { gap: 0.35rem; } .armador .bordes__ops { gap: 0.5rem; }
+  .armador .bordes .op, .armador .bordes .op:has(.pr:empty) { grid-template-columns: 26px minmax(0, 1fr); grid-template-areas: "em tx" "em pr"; align-content: center; justify-items: start; column-gap: 0.45rem; row-gap: 0; min-height: 50px; padding: 0.35rem 0.5rem; text-align: left; } .armador .bordes .op:has(.pr:empty) { grid-template-areas: "em tx"; }
+  .armador .bordes .op em { width: 26px; height: 26px; border-width: 2px; font-size: 13px; } .armador .bordes .op .tx b { font-size: 0.93rem; overflow-wrap: normal; } .armador .bordes .op .pr { margin: 0; font-size: 0.82rem; }
+  /* especialidades: dos y media a la vista */
+  .armador .opts-base { grid-auto-columns: 37%; gap: 0.55rem; margin-top: -6px; padding: 8px 12px 0.6rem 2px; }
+  .armador .opts-base .op:not(.cartel) { padding: 0.7rem 0.4rem 0.3rem; border-radius: 14px; } .armador .opts-base .op:not(.cartel) em { width: 74px; height: 74px; margin-bottom: 0.35rem; box-shadow: none; }
+  .armador .opts-base .op:not(.cartel) .tx b { font-size: 1.02rem; } .armador .opts-base .op .pr { padding: 0.2rem 0.6rem; font-size: 0.98rem; } .armador .opts-base .ver { min-height: 38px; font-size: 0.88rem; }
+  .armador .opts-base .lleva { gap: 0.2rem; } .armador .opts-base .lleva i { padding: 0.15rem 0.4rem; font-size: 0.82rem; }
+  .armador--iso .opts-base { grid-auto-columns: 45%; }
+  .armador--iso .opts-base > .op:only-child { padding: 0.7rem; }
+  .armador .op.cartel { padding: 0.7rem 0.8rem; } .armador .op.cartel em { width: 60px; height: 60px; margin: 0; }
+  .armador .cats { gap: 0.5rem; } .armador .cat { min-height: 58px; padding: 0.45rem 0.8rem; } .armador .cat-em { width: 36px; height: 36px; font-size: 19px; } .armador .cat-tx b { font-size: 1.08rem; } .armador .cat-tx small { font-size: 0.88rem; }
+  .armador .salsas__grupo { margin-block: 0.7rem 0.45rem; font-size: 0.98rem; }
+  .armador .opts.opts-ex { grid-auto-columns: 104px; gap: 0.5rem; padding-block: 2px; }
+  .armador .opts-ex .op { padding: 0.55rem 0.35rem; } .armador .opts-ex .op em { width: 44px; height: 44px; } .armador .opts-ex .op .tx b { font-size: 0.93rem; line-height: 1.15; } .armador .opts-ex .op .pr { font-size: 0.86rem; }
+  .pista-desliza { margin: 0 2px 0 0; font-size: 0.85rem; }
+  .armador .add, .add { padding-block: 0.6rem calc(0.5rem + env(safe-area-inset-bottom, 0px)); } .add .btn { min-height: 48px; font-size: 1.08rem; }
+
+  /* ---------- bebidas: las tres casi en una pantalla ---------- */
+  .bebidas { padding-block: 0.9rem 1.5rem; } .bebidas__cab { gap: 0.3rem; margin-bottom: 0.8rem; } .bebidas__cab h1 { font-size: 1.9rem; } .bebidas__cab .cenefa { display: none; } .bebidas__cab p { font-size: 1rem; }
+  .bgrid { gap: 0.7rem; }
+  .bb { grid-template-columns: 108px minmax(0, 1fr); grid-template-areas: "foto info" "foto tams" "foto buy"; align-content: center; column-gap: 0.85rem; row-gap: 0.55rem; padding: 0.7rem; border-radius: 16px; }
+  .bb .marco { grid-area: foto; width: 108px; height: 100%; min-height: 158px; aspect-ratio: auto; } .bb .info { grid-area: info; } .bb .tams { grid-area: tams; } .bb .buy { grid-area: buy; }
+  .bb .info h2 { font-size: 1.35rem; } .bb .info p { font-size: 0.9rem; } .bb .info .pr { padding: 0; border: 0; background: none; font-size: 1.25rem; }
+  /* en el marco angosto va solo la botella escogida; las otras dos esperan afuera */
+  .bb .ronda { inset: 8% 0; } .bb .ronda .beb { left: 50%; margin-left: 0; translate: -50% 0; } .bb .ronda [data-pos="-1"], .bb .ronda [data-pos="1"] { opacity: 0; pointer-events: none; } .bb .ronda [data-pos="-1"] { --x: -40%; } .bb .ronda [data-pos="1"] { --x: 40%; }
+  .bb .tams .tam { padding: 0.38rem 0.2rem; } .bb .tams .tam b { font-size: 0.93rem; } .bb .tams .tam small { font-size: 0.78rem; }
+  .bb .buy { gap: 0.5rem; align-items: flex-start; } .bb .buy .contador { align-self: center; padding: 2px; } .bb .buy .contador button { width: 32px; height: 32px; } .bb .buy .contador .qn { min-width: 1.4rem; } .bb .buy .btn { min-height: 40px; padding: 0.5rem; font-size: 0.93rem; --canto: 4px; }
+
+  /* ---------- pedido ---------- */
+  .cajon__cab { padding-block: 0.6rem; } .cajon__pie .btn { min-height: 50px; } .cajon__pie .btn-texto { min-height: 36px; }
+
+  /* ---------- pie ---------- */
+  .pie { margin-top: 1.5rem; } .pie__logo { width: 170px; } .pie { padding-top: 1.6rem; }
+
+  /* ---------- catering ---------- */
+  .ct-portada { min-height: 74svh; } .ct-portada h1 { font-size: min(11vw, 3.2rem); }
+  .ct-cab h2, .ct-cab .titulo { font-size: 1.75rem; } [data-palabras] { font-size: 1.3rem; }
+  #ctForm .ct-datos { grid-template-columns: 1fr 1fr; gap: 0.75rem; } #ctForm .ct-datos .ck-in { grid-column: auto; } #ctForm .ct-datos .ck-in.ancho { grid-column: 1 / -1; }
+}
+
+/* ---------- landing ---------- */
+@media (max-width: 720px) {
+  .inicio { --barra: 92px; }
+  .inicio .titulo { font-size: 1.9rem; }
+  .inicio .portada__bajada { font-size: 1.2rem; } .inicio .portada__btn { min-height: 54px; padding: 0.35rem 1.7rem 0.25rem; font-size: 1.3rem; } .inicio .portada { --pie: calc(clamp(1.4rem, 4svh, 2.4rem) + 8.4rem); }
+
+  /* top 5: el primero acostado como los demás, un poco más alto */
+  .inicio .top5 { gap: 0.8rem; padding-block: 1.8rem; } .inicio .top5__cab .titulo { font-size: 3rem; } .inicio .top5__cab p { max-width: 16ch; font-size: 1rem; }
+  .inicio .top5__lista { gap: 6px; }
+  .inicio .puesto { min-height: 104px; padding: 0.6rem 116px 0.6rem 62px; gap: 0.1rem; } .inicio .puesto__n { font-size: 5rem; } .inicio .puesto__foto { width: 116px; right: -8px; } .inicio .puesto__nombre { font-size: 1.25rem; } .inicio .puesto__que { font-size: 0.93rem; } .inicio .puesto__precio .letrero { font-size: 1.55rem; }
+  .inicio li:first-child .puesto { min-height: 176px; align-content: center; padding: 0.9rem 46% 0.9rem 1.1rem; } .inicio li:first-child .puesto__n { left: 0; top: 50%; translate: 0 -50%; font-size: 13rem; } .inicio li:first-child .puesto__foto { top: 50%; right: -14px; translate: 0 -50%; width: 52%; max-width: 230px; } .inicio li:first-child .puesto__nombre { font-size: 1.9rem; } .inicio li:first-child .puesto__que { font-size: 1rem; } .inicio li:first-child .puesto__precio { position: static; } .inicio li:first-child .puesto__precio .letrero { font-size: 2.3rem; } .inicio li:first-child .puesto__tx { padding: 0; }
+
+  .inicio .tablero__pregunta { font-size: 1.35rem; } .inicio .combo__nombre { font-size: 1.05rem; } .inicio .combo__detalle p { font-size: 1.05rem; } .inicio .costo, .inicio .combo__precio .letrero { font-size: 2rem; } .inicio .combo__pide .flecha { min-height: 46px; font-size: 1.15rem; }
+
+  /* el menú: cuatro en cuadrícula, se ve completo de una */
+  .inicio .mostrador { padding: 1.6rem 1rem; gap: 1rem; } .inicio .mostrador__lista { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.7rem; }
+  .inicio .plato { grid-template-columns: minmax(0, 1fr); grid-template-rows: 132px auto; align-content: start; gap: 0.4rem; height: 100%; padding: 0.6rem 0.6rem 0.8rem; border-radius: 14px; background: rgb(13 9 25 / 0.62); text-align: center; } .inicio .plato__foto { width: 100%; height: 132px; display: grid; place-items: center; } .inicio .plato__foto > * { max-height: 132px; width: auto; height: 100%; margin: auto; object-fit: contain; }
+  .inicio .plato .plato__tx { justify-items: center; align-content: start; gap: 0.2rem; } .inicio .plato__nombre { font-size: 1.12rem; } .inicio .plato__desc { font-size: 0.9rem; line-height: 1.25; } .inicio .plato__precio .letrero { font-size: 1.45rem; }
+
+  .inicio .conocenos { padding-block: 1.6rem; } .inicio .mosaico { gap: 0.55rem; margin-top: 0.9rem; grid-auto-rows: minmax(36vw, auto); }
+  .inicio .tesela { padding: 0.8rem; } .inicio .tesela--lema, .inicio .tesela--calle, .inicio .tesela--dice, .inicio .tesela--ven { min-height: 0; grid-row: auto; } .inicio .tesela--lema .plana { font-size: 1.5rem; } .inicio .tesela .tesela__grande { font-size: 1.12rem; }
+  .inicio .t-bocado { grid-column: auto; grid-row: span 2; } .inicio :is(.video, .reel) h3, .inicio .t-bocado h3 { font-size: 1.12rem; }
+  .inicio .t-salsa { grid-column: 1 / -1; }
+  .inicio .fiesta { min-height: 60svh; padding: 2rem 1rem; } .inicio .fiesta p { font-size: 1.05rem; } .inicio .fiesta .flecha { min-height: 46px; font-size: 1.1rem; }
+  .barra-pulgar .btn { min-height: 48px; }
+}

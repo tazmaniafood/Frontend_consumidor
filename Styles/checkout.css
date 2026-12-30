@@ -1,49 +1,47 @@
-/* Pa'l Filo · Terminar el pedido. En celular ocupa toda la pantalla; en computador es una
-   ventana. Letra grande, un campo por idea y el total siempre a la vista (JS/checkout.js). */
+/* Pa'l Filo · Terminar el pedido. En celular ocupa la pantalla y cabe casi sin bajar; en computador
+   es una ventana. Dirección, pago y un solo botón con el total adentro (JS/checkout.js).
+   Los campos (.ck-in) también los usa el formulario de catering. */
 @layer components {
   html.ck-open { overflow: hidden; }
-  .ck { width: min(620px, calc(100% - 24px)); max-height: calc(100dvh - 24px); margin: auto; padding: 0; border: 1.5px solid var(--linea-fuerte); border-radius: var(--r-4); background: var(--sup-1); color: var(--crema); overflow: hidden; }
+  .ck { width: min(560px, calc(100% - 24px)); max-height: calc(100dvh - 24px); margin: auto; padding: 0; border: 1px solid var(--linea-fuerte); border-radius: 20px; background: var(--sup-1); color: var(--crema); overflow: hidden; }
   .ck [hidden] { display: none !important; }
-  .ck::backdrop { background: rgb(13 9 25 / 0.82); }
+  .ck::backdrop { background: rgb(13 9 25 / 0.78); }
   .ck[open] { animation: ck-abre 0.28s var(--ease); }
   @keyframes ck-abre { from { transform: translateY(24px); opacity: 0; } }
-  .ck-f { display: flex; flex-direction: column; max-height: calc(100dvh - 27px); }
-  .ck-h { display: grid; gap: 0.2rem; justify-items: start; padding: var(--e-4) var(--e-5) var(--e-3); border-bottom: 1px solid var(--linea); }
-  .ck-h h2 { font-size: var(--t-3); }
-  .ck-volver { min-height: 36px; padding: 0; border: 0; background: none; color: var(--texto-2); font: 800 1rem/1 var(--f-texto); cursor: pointer; } .ck-volver:hover { color: var(--mango); }
-  .ck-b { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: var(--e-5); display: grid; gap: var(--e-6); }
-  .ck-b fieldset { min-width: 0; }
-  .ck-b legend { margin-bottom: var(--e-3); font: 900 1.25rem/1.2 var(--f-texto); }
-  .ck-ops { display: grid; grid-template-columns: 1fr 1fr; gap: var(--e-3); }
-  .ck-op { position: relative; display: flex; align-items: center; gap: var(--e-3); min-height: 84px; padding: var(--e-3) var(--e-4); border: 2px solid var(--linea-fuerte); border-radius: var(--r-3); background: var(--noche); cursor: pointer; }
-  .ck-op:hover { border-color: var(--crema); } .ck-op input { position: absolute; opacity: 0; pointer-events: none; }
-  .ck-op:has(input:checked) { border-color: var(--mango); background: color-mix(in srgb, var(--mango) 14%, var(--noche)); } .ck-op:has(input:checked) b { color: var(--mango); }
-  .ck-op:has(input:focus-visible) { outline: 3px solid var(--crema); outline-offset: 2px; }
-  .ck-op span { display: grid; gap: 3px; } .ck-op b { font-weight: 900; font-size: 1.12rem; line-height: 1.2; } .ck-op small { color: var(--texto-2); font-size: 0.92rem; line-height: 1.3; }
-  .ck-logo { order: 2; margin-left: auto; height: 24px; width: auto; padding: 3px 6px; border-radius: 6px; background: var(--crema); }
-  fieldset.mal .ck-op { border-color: var(--tomate); }
-  .ck-campos { display: grid; grid-template-columns: 1fr 1fr; gap: var(--e-4) var(--e-3); }
-  .ck-dir { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1.5fr 1fr; gap: var(--e-4) var(--e-3); } .ck-dir .ancho, .ck-check { grid-column: 1 / -1; }
-  .ck-in { min-width: 0; display: grid; align-content: start; gap: 0.4rem; }
-  .ck-in label { font-weight: 900; font-size: 1.02rem; } .ck-in label i { font-style: normal; font-weight: 600; font-size: 0.92rem; color: var(--texto-2); }
-  .ck-in :is(input, textarea) { width: 100%; min-height: 54px; padding: 0.7rem 0.9rem; border: 2px solid var(--linea-fuerte); border-radius: 10px; background: var(--noche); color: var(--crema); font: 700 1.1rem/1.3 var(--f-texto); } .ck-in textarea { resize: vertical; min-height: 76px; }
+  .ck-f { display: flex; flex-direction: column; max-height: calc(100dvh - 26px); }
+  .ck-h { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.9rem 0.8rem 0.7rem 1.3rem; }
+  .ck-h h2 { font-size: 1.5rem; line-height: 1.1; }
+  .ck-x { position: relative; flex: none; width: 44px; height: 44px; border: 0; border-radius: 12px; background: none; } .ck-x::before, .ck-x::after { content: ""; position: absolute; left: 13px; right: 13px; top: 50%; height: 3px; border-radius: 3px; background: currentColor; rotate: 45deg; } .ck-x::after { rotate: -45deg; } .ck-x:hover { background: var(--sup-3); }
+  .ck-b { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0.3rem 1.3rem 1.2rem; display: grid; align-content: start; gap: 1.3rem; }
+  .ck-b fieldset { min-width: 0; } .ck-b legend:not(.sr) { margin-bottom: 0.6rem; font: 900 1.12rem/1.2 var(--f-texto); }
+  .ck-campos { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.75rem 0.7rem; }
+  .ck-campos .ck-in { grid-column: span 3; } .ck-campos .ck-in.largo, .ck-campos .ck-in:has(#ck-ciudad) { grid-column: span 4; } .ck-campos .ck-in:is(:has(#ck-apto), :has(#ck-zip)) { grid-column: span 2; } .ck-campos :is(.ancho, .ck-check) { grid-column: 1 / -1; }
+  .ck-in { min-width: 0; display: grid; align-content: start; gap: 0.25rem; }
+  .ck-in label { overflow: hidden; font-weight: 800; font-size: 0.95rem; white-space: nowrap; text-overflow: ellipsis; } .ck-in label i { font-style: normal; font-weight: 600; font-size: 0.86rem; color: var(--texto-2); }
+  /* 16 px de verdad: con menos, el iPhone acerca la pantalla al escribir */
+  .ck-in :is(input, textarea) { width: 100%; min-height: 48px; padding: 0.55rem 0.8rem; border: 1.5px solid var(--linea-fuerte); border-radius: 10px; background: var(--noche); color: var(--crema); font: 700 max(16px, 1rem)/1.3 var(--f-texto); } .ck-in textarea { display: block; resize: vertical; min-height: 64px; }
   .ck-in ::placeholder { color: var(--texto-3); font-weight: 600; opacity: 1; }
   .ck-in :is(input, textarea):focus { outline: none; border-color: var(--mango); box-shadow: 0 0 0 3px rgb(255 183 0 / 0.25); }
   .ck-in input:autofill { -webkit-text-fill-color: var(--crema); box-shadow: 0 0 0 60px var(--noche) inset; caret-color: var(--crema); }
   .ck-in.mal input { border-color: var(--tomate); }
-  .ck-mal { margin-top: 0.1rem; color: #FF8A97; font-weight: 800; font-size: 0.95rem; line-height: 1.3; } fieldset > .ck-mal { margin-top: 0.6rem; }
-  .ck-check { display: flex; align-items: center; gap: 0.7rem; min-height: 44px; font-weight: 700; cursor: pointer; } .ck-check input { width: 24px; height: 24px; accent-color: var(--mango); }
-  .ck-resumen { display: flex; align-items: center; justify-content: space-between; gap: var(--e-4); padding: var(--e-4); border: 2px solid var(--linea-fuerte); border-radius: var(--r-3); background: var(--noche); } .ck-resumen p { white-space: pre-line; font-weight: 800; line-height: 1.45; overflow-wrap: anywhere; }
-  .ck-aviso { padding: var(--e-3) var(--e-4); border-radius: var(--r-2); background: var(--sup-3); font-weight: 700; line-height: 1.4; }
-  .ck-pie { display: flex; align-items: center; gap: var(--e-5); padding: var(--e-4) var(--e-5) calc(var(--e-4) + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--linea); }
-  .ck-tot small { display: block; color: var(--texto-2); font-weight: 700; font-size: 0.95rem; } .ck-tot b { font-size: 1.9rem; font-weight: 400; font-variant-numeric: tabular-nums; }
-  .ck-go { flex: 1; min-height: 60px; }
-  .ck-listo { display: grid; gap: var(--e-4); padding: var(--e-7) var(--e-5); text-align: center; outline: none; } .ck-listo h2 { font-size: var(--t-4); } .ck-listo p { margin-bottom: var(--e-3); font-weight: 700; font-size: 1.12rem; line-height: 1.45; } .ck-listo .btn-texto { justify-self: center; }
+  .ck-mal { color: #FF8A97; font-weight: 800; font-size: 0.92rem; line-height: 1.3; } fieldset > .ck-mal { margin-top: 0.5rem; }
+  .ck-check { display: flex; align-items: center; gap: 0.6rem; min-height: 36px; font-weight: 700; font-size: 0.98rem; cursor: pointer; } .ck-check input { width: 21px; height: 21px; accent-color: var(--mango); }
+  .ck-resumen { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.8rem 1rem; border-radius: 12px; background: var(--noche); } .ck-resumen p { white-space: pre-line; font-weight: 800; line-height: 1.4; overflow-wrap: anywhere; }
+  /* cómo se paga: dos renglones grandes con su punto, se leen de una */
+  .ck-ops { display: grid; border: 1.5px solid var(--linea-fuerte); border-radius: 14px; overflow: hidden; background: var(--noche); }
+  .ck-op { position: relative; display: grid; grid-template-columns: 32px minmax(0, 1fr) 22px; align-items: center; gap: 0.8rem; min-height: 62px; padding: 0.55rem 1rem; cursor: pointer; } .ck-op + .ck-op { border-top: 1px solid var(--linea); }
+  .ck-op::after { content: ""; width: 22px; height: 22px; border: 2px solid var(--linea-fuerte); border-radius: 50%; } .ck-op input { position: absolute; opacity: 0; pointer-events: none; }
+  .ck-op svg { width: 32px; height: 32px; color: var(--texto-2); } .ck-op span { display: grid; gap: 1px; } .ck-op b { font-weight: 900; font-size: 1.05rem; } .ck-op small { color: var(--texto-2); font-size: 0.92rem; line-height: 1.25; }
+  .ck-op:hover { background: var(--sup-2); } .ck-op:has(input:checked) { background: color-mix(in srgb, var(--mango) 13%, var(--noche)); } .ck-op:has(input:checked) svg { color: var(--mango); } .ck-op:has(input:checked)::after { border: 7px solid var(--mango); }
+  .ck-op:has(input:focus-visible) { outline: 3px solid var(--crema); outline-offset: -3px; } fieldset.mal .ck-ops { border-color: var(--tomate); }
+  .ck-nota summary { width: max-content; min-height: 40px; display: flex; align-items: center; gap: 0.5rem; font-weight: 800; cursor: pointer; list-style: none; color: var(--mango); } .ck-nota summary::-webkit-details-marker { display: none; } .ck-nota summary::before { content: "+"; font: 400 1.4rem/1 var(--f-letrero); } .ck-nota[open] summary::before { content: "–"; }
+  .ck-aviso { padding: 0.6rem 0.9rem; border-radius: 10px; background: var(--sup-3); font-weight: 700; line-height: 1.35; }
+  .ck-pie { display: grid; gap: 0.5rem; padding: 0.8rem 1.3rem calc(0.8rem + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--linea); }
+  .ck-go { justify-content: space-between; min-height: 54px; padding-inline: 1.3rem; font-size: 1.15rem; } .ck-go b { font-weight: 400; font-size: 1.3rem; font-variant-numeric: tabular-nums; }
+  .ck-listo { display: grid; justify-items: center; gap: 0.6rem; padding: 2.4rem 1.4rem 1.4rem; text-align: center; outline: none; } .ck-num { --n: var(--mango); font-size: 4.4rem; line-height: 1; } .ck-listo h2 { font-size: 1.6rem; } .ck-listo p:not(.ck-num) { max-width: 34ch; margin-bottom: 0.8rem; font-weight: 700; line-height: 1.45; text-wrap: pretty; } .ck-listo .btn { width: 100%; }
   @media (max-width: 600px) {
     .ck { width: 100%; max-width: none; height: 100dvh; max-height: none; border: 0; border-radius: 0; } .ck-f { height: 100dvh; max-height: none; }
-    .ck-h, .ck-pie { padding-inline: var(--e-4); } .ck-b { padding: var(--e-5) var(--e-4); }
-    .ck-op { flex-wrap: wrap; align-content: center; padding: var(--e-3); } .ck-logo { order: 0; margin: 0; }
-    .ck-campos { grid-template-columns: 1fr; } .ck-dir { grid-template-columns: 1fr 1fr; } .ck-dir .ck-in:has(#ck-ciudad) { grid-column: 1 / -1; order: 1; } .ck-dir .ck-in:has(#ck-zip) { order: 0; } .ck-dir .ck-in:has(#ck-ref) { order: 2; }
-    .ck-go { padding-inline: 0.8rem; } .ck-pie { gap: var(--e-4); }
+    .ck:has(.ck-listo:not([hidden])) { height: auto; margin: auto 0 0; border-radius: 20px 20px 0 0; }
+    .ck-h { padding-left: 1rem; } .ck-b { padding-inline: 1rem; } .ck-pie { padding-inline: 1rem; }
   }
 }

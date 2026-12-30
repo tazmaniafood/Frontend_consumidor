@@ -81,3 +81,5 @@
   }
   @media (max-width: 560px) { .ct-hoja { padding: 1.1rem 1rem; } .ct-chips { grid-template-columns: 1fr 1fr; } .ct-chip > span { display: flex; align-items: center; justify-content: flex-start; gap: 0.6rem; min-height: 60px; padding: 0 0.8rem; font-size: 0.98rem; } .ct-chip svg { flex: none; width: 28px; height: 28px; } .ct-datos { grid-template-columns: minmax(0, 1fr); gap: 0.9rem; } .ct-pie { padding-inline: 1rem; } }
 }
+
+.ct-gracias { padding: 2rem 1.4rem; border-radius: 18px; background: var(--sup-1); text-align: center; outline: none; } .ct-gracias h3 { font-size: 1.8rem; margin-bottom: 0.5rem; } .ct-gracias p { max-width: 44ch; margin-inline: auto; font-weight: 700; line-height: 1.45; }

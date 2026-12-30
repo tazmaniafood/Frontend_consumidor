@@ -1,5 +1,5 @@
-/* Catering: las puertas de ocasiones, el resumen de la cotización y el movimiento. También arma el mensaje de cotización y lo manda por WhatsApp (en español, como los pedidos).
-   Usa el número y el formato de celular de JS/checkout.js. No promete precios ni cupos. */
+/* Catering: las puertas de ocasiones, el resumen de la cotización y el movimiento. La cotización llega al panel, en Mensajes (POST /api/mensajes).
+   Usa el envío y el formato de celular de JS/checkout.js. No promete precios ni cupos. */
 (() => {
   const f = document.getElementById('ctForm'); if (!f || !window.Checkout) return;
   const en = document.documentElement.lang === 'en', tx = (es, i) => en ? i : es, $ = s => document.getElementById(s), quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -44,13 +44,17 @@
     document.querySelectorAll('.ct-cab, #ctForm, .ct-ocasiones ul, .mesa').forEach(e => gsap.from(e, { y: 46, opacity: 0, duration: 1.05, ease: 'expo.out', clearProps: 'transform,opacity', scrollTrigger: { trigger: e, start: 'top 90%', once: true } }));
   }
 
-  f.addEventListener('submit', e => {
-    e.preventDefault();
+  let clave = Checkout.nuevaClave(), yendo = false;
+  f.addEventListener('submit', async e => {
+    e.preventDefault(); if (yendo) return;
     const mal = Object.keys(REGLAS).filter(k => !revisar(k));
     if (mal.length) { const i = $('ct-' + mal[0]) || f.querySelector(`[name="${mal[0]}"]`); i.focus({ preventScroll: true }); i.closest('.ck-in, fieldset').scrollIntoView({ block: 'center', behavior: quieto ? 'auto' : 'smooth' }); return; }
-    const dia = dias('es', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-    const msg = ['Hola Pa\'l Filo, quiero cotizar un catering:', 'Evento: ' + f.tipo.value, 'Personas: ' + $('ctGente').textContent, 'Fecha: ' + dia, 'Ciudad: ' + v('ciudad'), 'Comida: la hablamos por aquí', ...(v('nota') ? ['Notas: ' + v('nota')] : []), '', 'Nombre: ' + v('nombre'), 'Celular: ' + v('cel'), ...(en ? ['Idioma: inglés'] : [])].join('\n');
-    const url = 'https://wa.me/' + Checkout.WA + '?text=' + encodeURIComponent(msg);
-    $('ctListo').hidden = false; $('ctListo').querySelector('a').href = url; window.open(url, '_blank', 'noopener');
+    const b = f.querySelector('[type="submit"]'), aviso = $('ctMal'); yendo = b.disabled = true; aviso.hidden = true;
+    try {
+      await Checkout.mandar('/mensajes', { clave, tipo: 'catering', nombre: v('nombre'), celular: v('cel'), datos: { evento: f.tipo.value, personas: +f.gente.value, fecha: v('fecha'), ciudad: v('ciudad'), nota: v('nota') } });
+      $('ctGraciasTx').textContent = $('ctResumen').textContent + '. ' + tx('Te contactamos al ', 'We’ll reach you at ') + v('cel') + tx(' con el menú y el precio.', ' with the menu and the price.');
+      f.hidden = true; $('ctGracias').hidden = false; $('ctGracias').focus({ preventScroll: true }); $('ctGracias').scrollIntoView({ block: 'center', behavior: quieto ? 'auto' : 'smooth' });
+    } catch (x) { aviso.textContent = x.message; aviso.hidden = false; }
+    yendo = b.disabled = false;
   });
 })();

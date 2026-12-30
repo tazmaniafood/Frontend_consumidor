@@ -3,7 +3,7 @@
    escribe (español o inglés), recomienda, resuelve dudas, arma el pedido y lo termina.
    - El menú y los precios NO están aquí: los lee de Pages/*.html e index.html al abrir,
      así siempre dice lo mismo que la tienda.
-   - Lo que no sabe con certeza (zonas, costo del domicilio, alergias) lo manda a WhatsApp.
+   - Lo que no sabe con certeza (zonas, costo del domicilio, alergias) se lo pasa al equipo: la pregunta llega al panel.
    - El carrito y el formulario son los mismos de la tienda (JS/cart.js y JS/checkout.js).
    - La charla sigue viva al recargar (sessionStorage) y se borra al cerrar la pestaña.
    Para enseñarle algo nuevo: agrega una línea en SABE (pregunta → respuesta). */
@@ -20,7 +20,7 @@ window.Asistente = (() => {
   function cargar() {
     return pidiendo ||= Promise.all(['Pages/pizza.html', 'Pages/salchipapas.html', 'Pages/mazorcada.html', 'Pages/bebidas.html', 'index.html'].map(pagina)).then(([pz, sa, mz, be, ini]) => {
       const abs = s => new URL(s, raiz + 'Pages/').href, ing = o => [...o.querySelectorAll('.lleva i')].map(i => i.textContent);
-      const tams = [...pz.querySelectorAll('[data-g="size"] b, [data-g="size"]')].filter(e => e.dataset.g).map(e => (e.querySelector('b') || e).textContent.trim());
+      const tams = [...pz.querySelectorAll('[data-g="size"] b, [data-g="size"]')].filter(e => e.dataset.g).sort((a, b) => a.dataset.i - b.dataset.i).map(e => (e.querySelector('b') || e).textContent.trim());
       const pizzas = [...pz.querySelectorAll('[data-g="base"]')].map(o => { const n = o.querySelector('b').textContent, libre = !!o.dataset.custom; return { tipo: 'pizza', libre, n: libre ? n : 'Pizza ' + n, corto: n, ing: ing(o), foto: abs(o.dataset.img), op: o.dataset.pz.split(',').map((p, i) => ({ l: tams[i], p: +p, linea: libre ? [tams[i], 'Solo masa y queso'] : [tams[i], n] })) }; });
       const plato = (d, pag) => [...d.querySelectorAll('[data-g="base"]')].map(o => ({ tipo: 'plato', n: o.dataset.name, corto: o.querySelector('b').textContent, ing: ing(o), foto: o.dataset.img, op: [{ l: '', p: +o.dataset.p, linea: ['Sin extras'] }] }));
       const extras = [...pz.querySelectorAll('[data-g="ex"]')].map(o => [o.querySelector('b').textContent, +o.dataset.p]), salsas = [...sa.querySelectorAll('[data-g="sa"]')].map(o => [o.querySelector('b').textContent, +o.dataset.p]);
@@ -34,7 +34,8 @@ window.Asistente = (() => {
   /* ---------- 2. Lo que se pinta ---------- */
   const chip = (t, d) => `<button type="button" class="chat__chip" data-di="${esc(d || t)}">${esc(t)}</button>`, chips = L => `<div class="chat__chips">${L.map(x => Array.isArray(x) ? chip(...x) : chip(x)).join('')}</div>`;
   const p = t => `<p>${t}</p>`, ir = (t, u) => `<a class="chat__ir" href="${TIENDA + u}" target="_blank" rel="noopener">${esc(t)}</a>`;
-  const wa = (t, msg) => `<a class="chat__ir chat__wa" target="_blank" rel="noopener" href="https://wa.me/${Checkout.WA}?text=${encodeURIComponent(msg)}">${esc(t)}</a>`;
+  /* para lo que tiene que contestar una persona: deja la pregunta y el celular, y llega al panel */
+  const deja = (msg = '') => `<form class="chat__deja"><label>${tx('Tu pregunta', 'Your question')}<textarea name="pregunta" rows="2" maxlength="480">${esc(msg)}</textarea></label><label>${tx('Tu celular', 'Your phone')}<input name="cel" type="tel" inputmode="tel" autocomplete="tel" placeholder="(650) 555-0123"></label><p class="chat__mal" role="alert" hidden></p><button type="submit">${tx('Enviar al equipo', 'Send to the team')}</button></form>`;
   const boton = (d, o, solo) => `<button type="button" data-meter='${esc(JSON.stringify({ name: o.n || d.n, lines: o.linea, unit: o.p })).replace(/'/g, '&#39;')}'>${o.l && !solo ? `<span>${esc(o.l.replace('Personal (lata)', tx('Lata', 'Can')))}</span> ` : `<span>${tx('Agregar', 'Add')}</span> `}<b>${fmt(o.p)}</b></button>`;
   const ficha = d => `<article class="chat__ficha${d.ancha ? ' ancha' : ''}">${d.lata ? `<i class="${d.lata}"></i>` : `<img src="${esc(d.foto)}" alt="" loading="lazy" onerror="this.src='${raiz}IMG/Pizzas/base-queso.webp?v=82'">`}<div><h3 lang="es">${esc(d.tipo === 'combo' ? d.corto : d.n)}</h3>${d.ing.length ? `<p>${esc(d.ing.join(', '))}</p>` : ''}</div><div class="chat__op">${d.op.map(o => boton(d, o)).join('')}</div></article>`;
   const fichas = L => L.map(ficha).join('');
@@ -93,24 +94,23 @@ window.Asistente = (() => {
   }
 
   const abierto = () => document.documentElement.dataset.abierto === 'si', horario = () => document.querySelector('[data-horario]')?.textContent.trim().replace(/^(Cerrado|Closed) /, '$1: ') || '';
-  const PORWA = tx('Preguntar por WhatsApp', 'Ask on WhatsApp');
 
   /* ---------- 4. Lo que sabe: [cómo lo preguntan, qué responde] ----------
      Se revisa de arriba a abajo y gana la primera que encaje. */
   const SABE = [
     [/ (hamburguesas?|burgu?ers?|perros?|hot ?dogs?|empanadas?|arepas?|alitas|wings|tacos?) /, () => p(tx('Eso no lo vendemos. Lo nuestro es salchicosteña, pizza y mazorcada.', 'We don’t sell that. We do salchicosteñas, pizza and mazorcada.')) + chips([['Salchicosteñas'], ['Pizza'], ['Mazorcada']])],
-    [/ (alergi\w*|allerg\w*|celiac\w*|gluten|lactosa|lactose|intoleran\w*|mani|nuts?) /, () => p(tx('Con alergias no me la juego: eso te lo confirma la cocina antes de pedir. Escríbenos qué no puedes comer.', 'I don’t guess with allergies: the kitchen should confirm before you order. Tell us what you can’t eat.')) + wa(PORWA, tx('Hola Pa’l Filo, tengo una alergia y quiero saber qué puedo pedir: ', 'Hi Pa’l Filo, I have an allergy and want to know what I can order: '))],
-    [/ (estado de mi pedido|donde (esta|viene|va) mi pedido|mi pedido no llega|se esta demorando|demorado|where is my order|wheres my order|my order is late|order status|cancelar|cancel|devolucion|refund|reembolso|queja|complaint) /, () => p(tx('Eso lo mira una persona del equipo. Escríbenos con el nombre del pedido y te respondemos.', 'Someone on the team will check that. Message us with the name on the order.')) + wa(tx('Escribir por WhatsApp', 'Message us on WhatsApp'), tx('Hola Pa’l Filo, pregunto por mi pedido a nombre de ', 'Hi Pa’l Filo, I’m asking about my order under the name '))],
-    [/ (persona real|humano|una persona|alguien|asesor|whatsapp|whats|telefono|numero de|llamar|llamo|human|real person|someone|agent|phone|call) /, () => p(tx('Claro. Por WhatsApp te atiende la gente de Pa’l Filo.', 'Sure. The Pa’l Filo crew answers on WhatsApp.') + (abierto() ? '' : ' ' + esc(horario()) + '.')) + wa(tx('Abrir WhatsApp', 'Open WhatsApp'), tx('Hola Pa’l Filo, tengo una pregunta: ', 'Hi Pa’l Filo, I have a question: '))],
+    [/ (alergi\w*|allerg\w*|celiac\w*|gluten|lactosa|lactose|intoleran\w*|mani|nuts?) /, () => p(tx('Con alergias no me la juego: eso te lo confirma la cocina antes de pedir. Cuéntales qué no puedes comer.', 'I don’t guess with allergies: the kitchen should confirm before you order. Tell them what you can’t eat.')) + deja(tx('Tengo alergia a ', 'I’m allergic to '))],
+    [/ (estado de mi pedido|donde (esta|viene|va) mi pedido|mi pedido no llega|se esta demorando|demorado|where is my order|wheres my order|my order is late|order status|cancelar|cancel|devolucion|refund|reembolso|queja|complaint) /, () => p(tx('Eso lo mira una persona del equipo. Déjales el número del pedido y te contestan al celular.', 'Someone on the team will check that. Leave your order number and they’ll get back to you.')) + deja(tx('Pregunto por mi pedido #', 'I’m asking about my order #'))],
+    [/ (persona real|humano|una persona|alguien|asesor|whatsapp|telefono|numero de|llamar|llamo|human|real person|someone|agent|phone|call) /, () => p(tx('Claro. Deja tu pregunta y te contesta la gente de Pa’l Filo.', 'Sure. Leave your question and the Pa’l Filo crew will get back to you.') + (abierto() ? '' : ' ' + esc(horario()) + '.')) + deja()],
     [/ (catering|evento|eventos|cumpleanos|boda|matrimonio|oficina|event|events|birthday|wedding|office party) /, () => p(tx('Para eventos hacemos catering: bandejas llenas y la gente sirviéndose. Se cotiza según tu fecha y cuántos son.', 'We cater events: full trays and everybody helping themselves. We quote it by date and head count.')) + ir(tx('Ver catering', 'See catering'), 'Pages/catering.html')],
-    [/ (horario|horarios|a que hora|que hora|abren|abiertos?|abierta|cierran|cerrados?|atienden|que dias|hours|open|close|closed|closing|what time) /, () => p(tx('Atendemos de miércoles a domingo, de 6 a 11 pm, hora de San José. ', 'We’re open Wednesday to Sunday, 6 to 11 pm, San José time. ') + '<b>' + esc(horario()) + '</b>.') + (abierto() ? '' : p(tx('Igual puedes dejar tu pedido armado y te respondemos al abrir.', 'You can still leave your order and we’ll reply when we open.')))],
-    [/ (pagar|pago|pagos|tarjeta|efectivo|apple pay|google pay|zelle|venmo|cash|card|pay|payment) /, t => hay(t, / (quiero pagar|ir a pagar|ya quiero pagar) /) ? termina() : p(tx('En efectivo al recibir, o con tarjeta, Apple Pay o Google Pay con un link seguro que te mandamos por WhatsApp.', 'Cash when you get it, or card, Apple Pay or Google Pay through a secure link we send on WhatsApp.')) + (hay(t, / (zelle|venmo) /) ? p(tx('Zelle y Venmo no aparecen entre los pagos de la página; pregúntanos por WhatsApp.', 'Zelle and Venmo aren’t listed on our site; ask us on WhatsApp.')) + wa(PORWA, tx('Hola Pa’l Filo, ¿reciben Zelle o Venmo?', 'Hi Pa’l Filo, do you take Zelle or Venmo?')) : '')],
-    [/ (recoger|recojo|recogerlo|direccion|ubicacion|ubicados|donde (quedan|estan|es)|local|pickup|pick up|address|location|where are you|where) /, () => p(tx('Estamos en San José, California. Si lo recoges tú, escoge “Yo lo recojo” al terminar y te damos la dirección por WhatsApp.', 'We’re in San José, California. For pickup, choose “Pickup” at checkout and we’ll send you the address on WhatsApp.')) + chips([[tx('¿Y a domicilio?', 'What about delivery?')]])],
-    [/ (domicilios?|entregan?|llevan|envios?|envian|delivery|deliver|entrega|zona|zonas|cuanto (se )?demoran?|how long) /, () => p(tx('Sí llevamos a domicilio. El costo, la zona y la demora te los confirma el equipo por WhatsApp según tu dirección.', 'Yes, we deliver. The team confirms cost, area and time on WhatsApp, based on your address.')) + wa(tx('Preguntar por mi zona', 'Ask about my area'), tx('Hola Pa’l Filo, ¿llevan a esta dirección? ', 'Hi Pa’l Filo, do you deliver to this address? '))],
+    [/ (horario|horarios|a que hora|que hora|abren|abiertos?|abierta|cierran|cerrados?|atienden|que dias|hours|open|close|closed|closing|what time) /, () => p(tx('Atendemos de miércoles a domingo, de 6 a 11 pm, hora de San José. ', 'We’re open Wednesday to Sunday, 6 to 11 pm, San José time. ') + '<b>' + esc(horario()) + '</b>.') + (abierto() ? '' : p(tx('Igual puedes pedir ahora y lo preparamos al abrir.', 'You can still order now and we’ll make it when we open.')))],
+    [/ (pagar|pago|pagos|tarjeta|efectivo|apple pay|google pay|zelle|venmo|cash|card|pay|payment) /, t => hay(t, / (quiero pagar|ir a pagar|ya quiero pagar) /) ? termina() : p(tx('En efectivo al recibir, o con tarjeta, Apple Pay o Google Pay con un link seguro que te mandamos al celular.', 'Cash when you get it, or card, Apple Pay or Google Pay through a secure link we text you.')) + (hay(t, / (zelle|venmo) /) ? p(tx('Zelle y Venmo no aparecen entre los pagos de la página. Si quieres, pregúntale al equipo.', 'Zelle and Venmo aren’t listed on our site. You can ask the team.')) + deja(tx('¿Reciben Zelle o Venmo?', 'Do you take Zelle or Venmo?')) : '')],
+    [/ (recoger|recojo|recogerlo|direccion|ubicacion|ubicados|donde (quedan|estan|es)|local|pickup|pick up|address|location|where are you|where) /, () => p(tx('No tenemos local: cocinamos en San José, California, y te lo llevamos a la puerta.', 'We don’t have a storefront: we cook in San José, California, and bring it to your door.')) + chips([[tx('¿Y a domicilio?', 'What about delivery?')]])],
+    [/ (domicilios?|entregan?|llevan|envios?|envian|delivery|deliver|entrega|zona|zonas|cuanto (se )?demoran?|how long) /, () => p(tx('Sí llevamos a domicilio. El costo, la zona y la demora te los confirma el equipo según tu dirección.', 'Yes, we deliver. The team confirms cost, area and time based on your address.')) + deja(tx('¿Llevan a esta dirección? ', 'Do you deliver to this address? '))],
     [/ (vegetarian\w*|vegan\w*|sin carne|no meat|meatless) /, t => { const d = menu.pizzas.find(x => x.libre), v = menu.extras.filter(([n]) => /champi|piña|maíz|cebolla|pimentón|tomate|jalapeño/i.test(n)); return p(tx('Las de la casa todas llevan carne. La tuya es la pizza a tu gusto: masa y queso, y le pones ', 'All the house dishes have meat. Go for the build-your-own pizza: dough and cheese, then add ') + `<span>${esc(v.map(x => x[0]).join(', '))}</span>.` + (hay(t, / vegan/) ? ' ' + tx('Eso sí: lleva queso, vegana no es.', 'It does have cheese, so it isn’t vegan.') : '')) + p(tx('Se hace en la misma cocina donde se prepara carne.', 'It’s made in the same kitchen where we cook meat.')) + p(tx(`Empieza en ${fmt(d.op[0].p)}. Escríbeme, por ejemplo: “pizza a mi gusto medium con champiñones y tomate”.`, `It starts at ${fmt(d.op[0].p)}. Write, for example: “build my own medium pizza with mushrooms and tomato”.`)); }],
     [/ (salsas?|sauces?) /, () => p(tx('La salsa va aparte. Las que hay: ', 'Sauce comes on the side. We have: ') + `<span lang="es">${esc(menu.salsas.map(s => s[0].replace(/^Salsa (de )?/, '')).join(', '))}</span>. ` + tx(`Extra vale ${fmt(menu.salsas[0][1])} cada una.`, `Extra is ${fmt(menu.salsas[0][1])} each.`))],
     [/ (toppings?|extras?|ingredientes|ponerle|agregarle) /, () => p(tx('Estos son los extras y lo que vale cada uno:', 'Here are the extras and their prices:')) + `<ul class="chat__lista">${menu.extras.map(([n, v]) => `<li><span>${esc(n)}</span><b>${fmt(v)}</b></li>`).join('')}</ul>` + p(tx('Pídelo todo en una frase. Por ejemplo: “hawaiana medium con queso extra, sin jamón”.', 'Order it in one line. For example: “medium hawaiana with extra cheese, no ham”.'))],
-    [/ (tamanos?|que tan grande|sizes?|how big|pulgadas|inches|porciones|slices) /, () => p(tx('Las pizzas vienen en Personal, Medium y Familiar. Las pulgadas exactas pregúntalas por WhatsApp.', 'Pizzas come in Personal, Medium and Familiar (family). Ask us on WhatsApp for the exact inches.')) + wa(PORWA, tx('Hola Pa’l Filo, ¿de cuántas pulgadas son las pizzas?', 'Hi Pa’l Filo, how many inches are the pizzas?'))],
+    [/ (tamanos?|que tan grande|sizes?|how big|pulgadas|inches|porciones|slices) /, () => p(tx('Las pizzas vienen en Personal, Medium y Familiar. Las pulgadas exactas te las dice el equipo.', 'Pizzas come in Personal, Medium and Familiar (family). The team can tell you the exact inches.')) + deja(tx('¿De cuántas pulgadas son las pizzas?', 'How many inches are the pizzas?'))],
     [/ (terminar|terminar pedido|finalizar|ya quiero pagar|ir a pagar|eso es todo|nada mas|seria todo|finish my order|finish|checkout|thats all|thats it) /, () => termina()],
     [/ (ver mi pedido|mi pedido|carrito|view my order|my order|my cart|cart) /, () => miPedido()],
     [/ (que es|que son|que significa|que quiere decir|whats? (is|are)?|what does|meaning) (el |la |los |las |un |una |a |an |the )?(filo) /, () => p(tx('<b>Filo</b> es hambre, pero de la brava. “Tengo un filo” es que te comes lo que sea.', '<b>Filo</b> is hunger, the serious kind. “Tengo filo” means you could eat anything.'))],
@@ -119,7 +119,7 @@ window.Asistente = (() => {
   ];
   const contar = () => +(document.getElementById('cnt')?.textContent || 0);
   const luego = f => setTimeout(f, quieto ? 0 : 350), abrePedido = () => luego(() => Cart.abrir(true));
-  function termina() { if (!contar()) return miPedido(); luego(() => document.getElementById('send').click()); return p(tx('Dale. Dime cómo lo recibes y cómo pagas.', 'Great. Tell us how you want it and how you’ll pay.')) + chips([[tx('Ver mi pedido', 'View my order')], [tx('Terminar pedido', 'Finish my order')]]); }
+  function termina() { if (!contar()) return miPedido(); luego(() => document.getElementById('send').click()); return p(tx('Dale. Dime a dónde te lo llevamos y cómo pagas.', 'Great. Tell us where to bring it and how you’ll pay.')) + chips([[tx('Ver mi pedido', 'View my order')], [tx('Terminar pedido', 'Finish my order')]]); }
   function miPedido() { if (!contar()) return p(tx('Todavía no llevas nada. ¿Te recomiendo algo?', 'Nothing in there yet. Want a suggestion?')) + INICIO(); abrePedido(); return p(tx('Aquí está tu pedido.', 'Here’s your order.')); }
   const INICIO = () => chips([[tx('¿Qué me recomiendas?', 'What’s good here?')], [tx('Salchicosteñas', 'Salchicosteñas')], ['Pizza'], ['Combos'], [tx('¿Están abiertos?', 'Are you open?')], [tx('¿Llevan a domicilio?', 'Do you deliver?')]]);
   const CUANTOS = () => p(tx('Depende del filo que tengas. ¿Cuántos son?', 'Depends how hungry you are. How many of you?')) + chips([[tx('Yo solo', 'Just me')], [tx('Somos dos', 'Two of us')], [tx('Somos cuatro', 'Four of us')], [tx('Lo más lleno', 'The most loaded')]]);
@@ -193,7 +193,7 @@ window.Asistente = (() => {
     if (hay(t, / (mas llen\w*|mas grande|harto|cule filo|mucho filo|mucha hambre|loaded|starving|hungry) /)) return p(tx('Entonces La Rebosá o La 4K: las dos más llenas de la casa.', 'Then La Rebosá or La 4K: the two most loaded in the house.')) + fichas([menu.salchis[1], menu.pizzas.find(x => /4k/i.test(x.n))]);
     if (hay(t, / (recomiend\w*|recomendacion|sugier\w*|que pido|no se que|que es lo mejor|mas vendid\w*|recommend\w*|suggest\w*|whats good|best|popular|hambre|filo|ayuda|help) /)) return CUANTOS();
     if (hay(t, / (precios?|cuanto|vale|cuesta|how much|prices?) /)) return p(tx(`Salchicosteñas desde ${fmt(menu.salchis[0].op[0].p)}, pizza desde ${fmt(Math.min(...menu.pizzas.filter(d => !d.libre).map(d => d.op[0].p)))}, mazorcada ${fmt(menu.mazorcas[0].op[0].p)} y bebidas desde ${fmt(menu.bebidas[0].op[0].p)}.`, `Salchicosteñas from ${fmt(menu.salchis[0].op[0].p)}, pizza from ${fmt(Math.min(...menu.pizzas.filter(d => !d.libre).map(d => d.op[0].p)))}, mazorcada ${fmt(menu.mazorcas[0].op[0].p)} and drinks from ${fmt(menu.bebidas[0].op[0].p)}.`)) + chips([['Combos'], ['Salchicosteñas'], ['Pizza']]);
-    return p(tx('Esa no me la sé. Te la responde el equipo por WhatsApp, o te ayudo con esto:', 'I don’t know that one. The team can answer on WhatsApp, or I can help with these:')) + wa(PORWA, 'Hola Pa’l Filo: ' + texto) + INICIO();
+    return p(tx('Esa no me la sé. Déjasela al equipo, o te ayudo con lo de abajo.', 'I don’t know that one. Leave it with the team, or I can help with the options below.')) + deja(texto) + INICIO();
   }
 
   /* ---------- 5. La charla ---------- */
@@ -201,7 +201,7 @@ window.Asistente = (() => {
   const log = $('#charla'), f = $('#escribe'), inp = $('#mensaje'), sitio = $('.chat__sitio');
   const guarda = () => { try { sessionStorage.setItem(KEY, log.innerHTML.slice(-90000)); } catch (e) {} };
   const baja = el => sitio.scrollTo({ top: el ? el.offsetTop - 18 : sitio.scrollHeight, behavior: quieto ? 'auto' : 'smooth' });
-  /* Como en WhatsApp: los textos seguidos van en un globo, cada plato en el suyo, la hora adentro
+  /* Como en cualquier chat: los textos seguidos van en un globo, cada plato en el suyo, la hora adentro
      y las respuestas rápidas por fuera. Lo que escribe la persona lleva los dos chulitos. */
   const hora = () => new Date().toLocaleTimeString(en ? 'en-US' : 'es-CO', { hour: 'numeric', minute: '2-digit' });
   const CHULOS = '<svg viewBox="0 0 20 12" aria-hidden="true"><path d="M1.5 6.5 5 10 12 2M8.5 9 9.5 10 17 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -221,6 +221,15 @@ window.Asistente = (() => {
     log.innerHTML = `<p class="chat__dia">${tx('Hoy', 'Today')}</p>`;
     globo('el', p(tx('¡Epa, mi llave! <b>¿De qué tienes filo?</b>', '¡Epa, mi llave! <b>¿De qué tienes filo?</b> That’s “what are you hungry for?”')) + p(tx('Escríbeme como le escribirías a un amigo. Te ayudo a escoger y a pedir.', 'Text me like you’d text a friend: I’ll help you choose and order.')) + INICIO());
   }
+  log.addEventListener('submit', async e => {
+    const g = e.target.closest('.chat__deja'); if (!g) return; e.preventDefault(); if (g.dataset.va) return;
+    const cel = g.cel.value.trim(), q = g.pregunta.value.trim(), m = g.querySelector('.chat__mal'), n = Checkout.digitos(cel).length, mal = t => { m.textContent = t; m.hidden = !t; };
+    if (q.length < 4) { mal(tx('Escribe tu pregunta', 'Write your question')); return g.pregunta.focus(); }
+    if (!(/^\+(?!1)/.test(cel) ? n >= 8 : n === 10)) { mal(tx('Escribe tu celular, con los 10 números', 'Enter your phone, all 10 digits')); return g.cel.focus(); }
+    g.dataset.va = 1; mal('');
+    try { await Checkout.mandar('/mensajes', { clave: g.dataset.clave ||= Checkout.nuevaClave(), tipo: 'pregunta', celular: cel, datos: { pregunta: q } }); const ok = document.createElement('p'); ok.className = 'chat__dejado'; ok.textContent = tx('Enviado. Te contestan al ', 'Sent. They’ll get back to you at ') + cel + '.'; g.replaceWith(ok); guarda(); } catch (x) { delete g.dataset.va; mal(x.message); }
+  });
+  log.addEventListener('input', e => { if (e.target.name === 'cel' && e.target.selectionStart === e.target.value.length && e.inputType !== 'deleteContentBackward') e.target.value = Checkout.bonito(e.target.value); });
   let turno = Promise.resolve();
   function dice(texto) {
     texto = texto.trim(); if (!texto) return turno;
@@ -228,7 +237,7 @@ window.Asistente = (() => {
     const yo = globo('yo', texto); baja();
     return turno = turno.then(async () => {
       const w = globo('el', '<span class="chat__piensa"><i></i><i></i><i></i></span>'); w.setAttribute('aria-hidden', 'true'); escribiendo(true); baja();
-      let r; try { await Promise.all([cargar(), new Promise(ok => setTimeout(ok, quieto ? 0 : 420))]); r = responde(texto); } catch (e) { r = p(tx('No pude leer el menú: revisa tu conexión y vuelve a escribirme.', 'I couldn’t load the menu: check your connection and try again.')) + wa(PORWA, 'Hola Pa’l Filo: ' + texto); }
+      let r; try { await Promise.all([cargar(), new Promise(ok => setTimeout(ok, quieto ? 0 : 420))]); r = responde(texto); } catch (e) { r = p(tx('No pude leer el menú: revisa tu conexión y vuelve a escribirme.', 'I couldn’t load the menu: check your connection and try again.')); }
       w.remove(); escribiendo(false); yo.classList.add('leido'); globo('el', r); baja(yo); guarda();
     });
   }
@@ -241,7 +250,7 @@ window.Asistente = (() => {
   /* ---- El teclado ----
      El chat ocupa justo lo que se ve de la pantalla (visualViewport), en todos los teléfonos:
      Android encoge la página, iPhone la empuja hacia arriba (offsetTop) y otros solo la tapan.
-     Como en WhatsApp, la charla no pierde el final cuando el teclado sube o baja. */
+     La charla no pierde el final cuando el teclado sube o baja. */
   const vv = window.visualViewport, raizEl = document.documentElement;
   let alFinal = true, alto = 0, cuadro = 0, lleno = 0, ancho = 0;
   sitio.addEventListener('scroll', () => { if (sitio.clientHeight === alto) alFinal = sitio.scrollHeight - sitio.scrollTop - alto < 90; }, { passive: true });

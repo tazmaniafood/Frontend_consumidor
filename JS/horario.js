@@ -1,7 +1,6 @@
 /* Horario de Pa'l Filo: miércoles a domingo, de 6 a 11 pm, hora de San José (California).
    - Llena los avisos [data-horario] con "Abierto hasta las 11 pm" o cuándo abrimos.
-   - Si está cerrado, saca una vez por visita el cartel de Cerrado / Closed con las redes
-     y el botón Explorar.
+   - Si está cerrado, saca una vez por visita el cartel: cuándo abrimos, cuánto falta y los días.
    Para probar: ?abierto=1 o ?cerrado=1 en la dirección. */
 (() => {
   const HORARIO = { dias: [3, 4, 5, 6, 0], abre: 18, cierra: 23, zona: 'America/Los_Angeles' };
@@ -66,16 +65,22 @@
   const dlg = document.createElement('dialog');
   dlg.className = 'cartel-cerrado';
   dlg.setAttribute('aria-labelledby', 'cartel-titulo');
+  /* cuánto falta para abrir, contado en la hora de San José */
+  const faltan = () => {
+    const p = new Intl.DateTimeFormat('en-US', { timeZone: HORARIO.zona, hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(new Date()), m = +p.find(x => x.type === 'minute').value, { dia, hora } = ahora();
+    let d = 0; while (!HORARIO.dias.includes((dia + d) % 7) || (d === 0 && hora >= HORARIO.abre)) d++;
+    const t = d * 1440 + HORARIO.abre * 60 - hora * 60 - m, D = Math.floor(t / 1440), H = Math.floor(t % 1440 / 60), M = t % 60;
+    return D ? (en ? `${D} d ${H} h` : `${D} d ${H} h`) : H ? `${H} h ${M} min` : `${M} min`;
+  };
+  const LETRAS = en ? ['S', 'M', 'T', 'W', 'T', 'F', 'S'] : ['D', 'L', 'M', 'M', 'J', 'V', 'S'];
   dlg.innerHTML = `
-    <div class="cartel-cerrado__letrero">
-      <h2 class="letrero" id="cartel-titulo">${en ? 'Closed' : 'Cerrado'}</h2>
-      <p class="cartel-cerrado__cuando plana">${en ? 'We open ' : 'Abrimos '}${e.cuando}</p>
-      <p class="cartel-cerrado__horario">${en ? 'Wednesday to Sunday, 6 to 11 pm (San José time). You can look around the menu and order when we open.' : 'Miércoles a domingo, de 6 a 11 pm (hora de San José). Mientras tanto, mira el menú y antójate.'}</p>
-      <ul class="cartel-cerrado__redes">
-        <li><a class="btn btn--secundario btn--chico" href="${IG}" target="_blank" rel="noopener"><img src="${raiz}IMG/Redes/instagram.png" alt="" width="22" height="22">Instagram</a></li>
-        <li><a class="btn btn--secundario btn--chico" href="${FB}" target="_blank" rel="noopener"><img src="${raiz}IMG/Redes/facebook.png" alt="" width="22" height="22">Facebook</a></li>
-      </ul>
-      <button class="btn btn--primario btn--grande cartel-cerrado__ir" type="button" data-action="explorar" autofocus>${en ? 'Explore the menu' : 'Explorar el menú'}</button>
+    <div class="cartel-cerrado__hoja">
+      <p class="cartel-cerrado__ya"><i aria-hidden="true"></i>${en ? 'We’re closed right now' : 'Ahora estamos cerrados'}</p>
+      <h2 class="letrero" id="cartel-titulo">${en ? 'We open ' : 'Abrimos '}<span>${e.cuando}</span></h2>
+      <p class="cartel-cerrado__faltan">${en ? 'That’s in ' : 'Faltan '}<b>${faltan()}</b></p>
+      <div class="cartel-cerrado__semana" role="img" aria-label="${en ? 'Open Wednesday to Sunday, 6 to 11 pm, San José time' : 'Abierto de miércoles a domingo, de 6 a 11 pm, hora de San José'}">${[1, 2, 3, 4, 5, 6, 0].map(d => `<span class="${HORARIO.dias.includes(d) ? 'abre' : ''}${d === hoy ? ' hoy' : ''}">${LETRAS[d]}</span>`).join('')}<small>6 – 11 pm</small></div>
+      <button class="btn btn--primario cartel-cerrado__ir" type="button" data-action="explorar" autofocus>${en ? 'See the menu' : 'Ver el menú'}</button>
+      <p class="cartel-cerrado__redes">${en ? 'Find us on' : 'Búscanos en'} <a href="${IG}" target="_blank" rel="noopener">Instagram</a> ${en ? 'and' : 'y'} <a href="${FB}" target="_blank" rel="noopener">Facebook</a></p>
     </div>`;
   document.body.append(dlg);
   dlg.addEventListener('click', ev => {

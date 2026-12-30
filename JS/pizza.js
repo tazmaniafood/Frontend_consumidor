@@ -21,9 +21,12 @@ $$('.op[data-g]').forEach(el=>{
     p:+d.p||0,pz:d.pz?d.pz.split(',').map(Number):null,img:d.img||'',tp:(d.tp||'').split(' ').filter(Boolean),custom:d.custom==='1',layer:d.layer||'',escala:d.escala||'',ok:false});
 });
 
+/* en la página van de la más grande a la más chica; los precios (data-pz) van por data-i */
+G.size.sort((a,b)=>a.el.dataset.i-b.el.dataset.i);
+
 const part=(base,edge=0)=>({base,ex:[],edge});
 const copy=p=>({base:p.base,ex:[...p.ex],edge:p.edge});
-const fresh=()=>({size:0,n:1,act:0,parts:[part(0)],sa:[],q:1});
+const fresh=()=>({size:2,n:1,act:0,parts:[part(0)],sa:[],q:1});
 /* salsas extra: van para toda la pizza (no por mitad) */
 const saSum=()=>s.sa.reduce((t,i)=>t+G.sa[i].p,0);
 const saLine=()=>s.sa.length?['Salsas: '+Uds.names(s.sa,G.sa).join(', ')]:[];

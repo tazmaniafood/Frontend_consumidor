@@ -1,13 +1,13 @@
 /* =====================================================================
    Pa'l Filo · Mi Llave, el asistente (asistente.html, asst.palfilo.com)
    Un chat a pantalla completa y nada más: arriba la marca y el pedido, en la mitad la
-   charla y abajo donde se escribe. Se lee como WhatsApp: papel de colgadura con
+   charla y abajo donde se escribe. Se lee como un chat del teléfono: papel de colgadura con
    figuras, globos con la hora, los dos chulitos y respuestas rápidas. Lo de la persona va en uva.
    ===================================================================== */
 html:has(.chat) { height: 100%; overflow: hidden; overscroll-behavior: none; }
 /* --alto y --sube los pone JS/asistente.js con lo que de verdad se ve (sin el teclado) */
 .chat { --col: 860px; --de-el: #221A34; --de-yo: #4E0E93; position: fixed; inset: var(--sube, 0px) 0 auto; display: grid; grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr); width: 100%; min-height: 0; height: var(--alto, 100dvh); margin: 0; overflow: hidden; background: var(--noche); color: var(--crema); }
-/* el papel de colgadura de WhatsApp, con las figuras de la Costa del pie de la tienda.
+/* el papel de colgadura, con las figuras de la Costa del pie de la tienda.
    Alto fijo: no se corre cuando sale el teclado */
 .chat::before { content: ""; position: absolute; z-index: 0; inset: 0 0 auto; height: 100lvh; background: url("../IMG/Marca/fondo-chat.svg") 50% 0 / 330px; opacity: 0.2; pointer-events: none; }
 .chat > :is(header, main, form) { position: relative; z-index: 1; }
@@ -39,8 +39,7 @@ html:has(.chat) { height: 100%; overflow: hidden; overscroll-behavior: none; }
 .chat__chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.1rem; }
 .chat__chip { min-height: 44px; padding: 0 0.95rem; border: 0; border-radius: 12px; background: var(--de-el); color: var(--mango); font: 800 1rem/1.1 var(--f-texto); cursor: pointer; } .chat__chip:hover { background: var(--mango); color: var(--noche); }
 .chat__ir { display: inline-flex; align-items: center; min-height: 44px; color: var(--mango); font-weight: 800; text-underline-offset: 4px; }
-.chat__globo > .chat__ir { display: flex; margin-top: 0.4rem; } .chat__globo > .chat__wa { justify-content: center; }
-.chat__wa { padding: 0 1.1rem; border-radius: 10px; background: var(--lima); color: var(--noche); text-decoration: none; }
+.chat__globo > .chat__ir { display: flex; margin-top: 0.4rem; } 
 
 .chat__ficha { display: grid; grid-template-columns: 78px minmax(0, 1fr); gap: 0.2rem 0.85rem; align-items: center; width: 100%; padding: 0.75rem; border-radius: 12px; background: var(--de-el); }
 .chat__ficha > img { width: 78px; height: 78px; object-fit: contain; } .chat__ficha > .beb { height: 78px; justify-self: center; }
@@ -66,3 +65,11 @@ html:has(.chat) { height: 100%; overflow: hidden; overscroll-behavior: none; }
 @media (max-width: 560px) { .chat__cab .largo { display: none; } .chat__cab .corto { display: inline; } .chat__cab { gap: 0.4rem; min-height: 62px; } .chat__cab > img { width: 42px; height: 42px; } .chat__cab h1 { font-size: 1.12rem; } .chat__cab p { font-size: 0.78rem; } .chat__cab .idioma { gap: 0; } .chat__nueva { width: 38px; } .chat .chat__cab .carrito-btn.lleno { height: 42px; padding: 0 0.5rem 0 0.35rem; } }
 @media (max-width: 380px) { .chat__cab { padding-inline: 0.5rem; gap: 0.25rem; } .chat__cab > img { width: 38px; height: 38px; } .chat__cab h1 { font-size: 1.05rem; } .chat__nueva { width: 32px; } .chat__cab .idioma button { padding-inline: 0.3rem; min-width: 0; } }
 @media (prefers-reduced-motion: reduce) { .chat__piensa i { animation: none; } }
+
+/* ---------- Dejarle la pregunta al equipo ---------- */
+.chat__deja { display: grid; gap: 0.6rem; width: min(100%, 420px); margin-top: 0.6rem; }
+.chat__deja label { display: grid; gap: 0.25rem; font-weight: 800; font-size: 0.95rem; }
+.chat__deja :is(input, textarea) { width: 100%; min-height: 44px; padding: 0.55rem 0.7rem; border: 1.5px solid var(--linea-fuerte); border-radius: 10px; background: var(--noche); color: var(--crema); font: 700 16px/1.3 var(--f-texto); resize: none; }
+.chat__deja :is(input, textarea):focus { outline: none; border-color: var(--mango); }
+.chat__deja button { min-height: 44px; border: 0; border-radius: 10px; background: var(--mango); color: var(--noche); font: 400 1.05rem/1 var(--f-letrero); cursor: pointer; } .chat__deja[data-va] button { opacity: 0.6; }
+.chat__mal { color: #FF8A97; font-weight: 800; } .chat__dejado { color: var(--lima); font-weight: 800; }
