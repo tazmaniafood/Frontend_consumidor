@@ -57,6 +57,14 @@
     corriendo = tl.tweenTo(sig, { duration: lejos ? PASO * 0.45 : PASO, ease: 'none', onComplete() { corriendo = null; actual = sig; avanzar(); } });
   }
   const saltarA = k => { corriendo?.kill(); corriendo = null; actual = meta = k; tl.time(k); pintar(); Combos.marca(k); };
+  if (matchMedia('(max-width: 720px)').matches) {
+    /* En celular la página baja libre: los combos se pasan de lado con el dedo o tocando el nombre */
+    const pasa = k => { meta = gsap.utils.clamp(0, N - 1, k); avanzar(); };
+    let x0 = 0, yy = 0;
+    marco.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; yy = e.touches[0].clientY; }, { passive: true });
+    marco.addEventListener('touchend', e => { const t = e.changedTouches[0], dx = x0 - t.clientX; if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(yy - t.clientY) * 1.4) pasa(meta + Math.sign(dx)); }, { passive: true });
+    pintar(); Combos.alTocar = pasa; window.PaloFilo = { sirve: saltarA };
+  } else {
   const st = ScrollTrigger.create({
     trigger: vit, start: () => 'top ' + $('.carpa').offsetHeight, end: () => '+=' + (vit.offsetHeight - marco.offsetHeight),
   });
@@ -123,6 +131,7 @@
   Combos.alTocar = k => { enlace = performance.now(); meta = k; scrollTo({ top: sitio(k), behavior: 'instant' }); yAntes = scrollY; avanzar(); };
   /* para abrir un combo directo desde un enlace o una prueba: PaloFilo.sirve(0, 1 o 2) */
   window.PaloFilo = { sirve: k => { enlace = performance.now(); saltarA(k); scrollTo({ top: sitio(k), behavior: 'instant' }); yAntes = scrollY; } };
+  }
   /* las fotos se descargan y decodifican antes de que toquen */
   new IntersectionObserver(([e], o) => { if (!e.isIntersecting) return; o.disconnect(); $$('.afiche__foto img', vit).forEach(im => { im.loading = 'eager'; im.decode?.().catch(() => {}); }); }, { rootMargin: '150% 0px' }).observe(vit);
   /* mientras se ven los afiches, cada uno trae su botón: la barra del pulgar se esconde */

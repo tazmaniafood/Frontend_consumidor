@@ -25,7 +25,7 @@
   };
   const revisar = k => { const m = REGLAS[k](), p = $('ct-' + k + '-e'), i = $('ct-' + k); p.textContent = m; p.hidden = !m; if (i) { i.setAttribute('aria-invalid', !!m); i.closest('.ck-in').classList.toggle('mal', !!m); } return !m; };
 
-  f.ciudad.placeholder = 'San José'; f.nombre.placeholder = tx('¿Cómo te llamas?', 'What’s your name?'); f.nota.placeholder = tx('Hora, lugar, alergias…', 'Time, place, allergies…');
+  f.ciudad.placeholder = 'San José'; f.nombre.placeholder = tx('Tu nombre', 'Your name'); f.nota.placeholder = tx('Hora, lugar, alergias…', 'Time, place, allergies…');
   papel();
   f.addEventListener('input', e => { const i = e.target; if (i.name === 'gente') gente(); papel(); if (i.name === 'cel' && i.selectionStart === i.value.length && e.inputType !== 'deleteContentBackward') i.value = Checkout.bonito(i.value); if (REGLAS[i.name] && !$('ct-' + i.name + '-e').hidden) revisar(i.name); });
   f.addEventListener('focusout', e => { if ($('ct-' + e.target.name) && REGLAS[e.target.name] && e.target.value) revisar(e.target.name); });
