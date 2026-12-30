@@ -197,36 +197,78 @@ window.Asistente = (() => {
   }
 
   /* ---------- 5. La charla ---------- */
-  const KEY = 'palfilo-charla-' + (en ? 'en' : 'es'), $ = q => document.querySelector(q);
-  const log = $('#charla'), f = $('#escribe'), inp = f.querySelector('input'), sitio = $('.chat__sitio');
+  const KEY = 'palfilo-chat-' + (en ? 'en' : 'es'), $ = q => document.querySelector(q);
+  const log = $('#charla'), f = $('#escribe'), inp = $('#mensaje'), sitio = $('.chat__sitio');
   const guarda = () => { try { sessionStorage.setItem(KEY, log.innerHTML.slice(-90000)); } catch (e) {} };
   const baja = el => sitio.scrollTo({ top: el ? el.offsetTop - 18 : sitio.scrollHeight, behavior: quieto ? 'auto' : 'smooth' });
-  const empezo = () => document.body.classList.toggle('charlando', log.children.length > 0);
-  function globo(quien, html) { const d = document.createElement('div'); d.className = 'chat__' + quien; if (quien === 'yo') d.textContent = html; else d.innerHTML = html; log.append(d); empezo(); return d; }
+  /* Como en WhatsApp: los textos seguidos van en un globo, cada plato en el suyo, la hora adentro
+     y las respuestas rápidas por fuera. Lo que escribe la persona lleva los dos chulitos. */
+  const hora = () => new Date().toLocaleTimeString(en ? 'en-US' : 'es-CO', { hour: 'numeric', minute: '2-digit' });
+  const CHULOS = '<svg viewBox="0 0 20 12" aria-hidden="true"><path d="M1.5 6.5 5 10 12 2M8.5 9 9.5 10 17 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const sello = () => `<time class="chat__hora">${hora()}</time>`;
+  function globo(quien, html) {
+    const d = document.createElement('div'); d.className = 'chat__' + quien;
+    if (quien === 'yo') { d.textContent = html; d.insertAdjacentHTML('beforeend', `<span class="chat__hora">${hora()}${CHULOS}</span>`); }
+    else {
+      d.innerHTML = html; let g = null;
+      [...d.children].forEach(x => { if (x.matches('.chat__ficha, .chat__chips')) { g = null; return; } if (!g) { g = document.createElement('div'); g.className = 'chat__globo'; x.before(g); } g.append(x); });
+      const gs = d.querySelectorAll('.chat__globo'); if (gs.length && !d.querySelector('.chat__piensa')) gs[gs.length - 1].insertAdjacentHTML('beforeend', sello());
+    }
+    log.append(d); return d;
+  }
+  const estado = $('#estado'), ESTADO = estado.innerHTML, escribiendo = si => { estado.classList.toggle('va', si); if (si) estado.textContent = tx('escribiendo…', 'typing…'); else estado.innerHTML = ESTADO; };
+  function saluda() {
+    log.innerHTML = `<p class="chat__dia">${tx('Hoy', 'Today')}</p>`;
+    globo('el', p(tx('¡Epa, mi llave! <b>¿De qué tienes filo?</b>', '¡Epa, mi llave! <b>¿De qué tienes filo?</b> That’s “what are you hungry for?”')) + p(tx('Escríbeme como le escribirías a un amigo. Te ayudo a escoger y a pedir.', 'Text me like you’d text a friend: I’ll help you choose and order.')) + INICIO());
+  }
   let turno = Promise.resolve();
   function dice(texto) {
     texto = texto.trim(); if (!texto) return turno;
     log.querySelectorAll('.chat__chips').forEach(c => c.remove());
     const yo = globo('yo', texto); baja();
     return turno = turno.then(async () => {
-      const w = globo('el', '<span class="chat__piensa"><i></i><i></i><i></i></span>'); w.setAttribute('aria-hidden', 'true'); baja();
+      const w = globo('el', '<span class="chat__piensa"><i></i><i></i><i></i></span>'); w.setAttribute('aria-hidden', 'true'); escribiendo(true); baja();
       let r; try { await Promise.all([cargar(), new Promise(ok => setTimeout(ok, quieto ? 0 : 420))]); r = responde(texto); } catch (e) { r = p(tx('No pude leer el menú: revisa tu conexión y vuelve a escribirme.', 'I couldn’t load the menu: check your connection and try again.')) + wa(PORWA, 'Hola Pa’l Filo: ' + texto); }
-      w.remove(); globo('el', r); baja(yo); guarda();
+      w.remove(); escribiendo(false); yo.classList.add('leido'); globo('el', r); baja(yo); guarda();
     });
   }
-  try { const v = sessionStorage.getItem(KEY); if (v) { log.innerHTML = v; sitio.scrollTop = sitio.scrollHeight; } } catch (e) {}
+  try { const v = sessionStorage.getItem(KEY); if (v) log.innerHTML = v; } catch (e) {}
+  if (!log.children.length) saluda();
+  sitio.scrollTop = sitio.scrollHeight;
   inp.placeholder = matchMedia('(max-width: 560px)').matches ? tx('Ej. una hawaiana medium', 'E.g. a medium hawaiana') : tx('Ej. una hawaiana medium y dos cocas en lata', 'E.g. a medium hawaiana and two Coke cans');
-  empezo(); cargar().catch(() => {});
+  cargar().catch(() => {});
   if (matchMedia('(hover: hover)').matches) inp.focus({ preventScroll: true });
-  $('.chat__inicio').insertAdjacentHTML('beforeend', INICIO());
+  /* ---- El teclado ----
+     El chat ocupa justo lo que se ve de la pantalla (visualViewport), en todos los teléfonos:
+     Android encoge la página, iPhone la empuja hacia arriba (offsetTop) y otros solo la tapan.
+     Como en WhatsApp, la charla no pierde el final cuando el teclado sube o baja. */
+  const vv = window.visualViewport, raizEl = document.documentElement;
+  let alFinal = true, alto = 0, cuadro = 0, lleno = 0, ancho = 0;
+  sitio.addEventListener('scroll', () => { if (sitio.clientHeight === alto) alFinal = sitio.scrollHeight - sitio.scrollTop - alto < 90; }, { passive: true });
+  function ajusta() {
+    cuadro = 0;
+    if (vv.scale > 1.05 || document.activeElement?.closest('#cart, dialog')) return; // zoom con los dedos o llenando los datos del pedido: no se toca
+    raizEl.style.setProperty('--alto', vv.height + 'px'); raizEl.style.setProperty('--sube', Math.max(0, vv.offsetTop) + 'px');
+    if (innerWidth !== ancho) { ancho = innerWidth; lleno = 0; } lleno = Math.max(lleno, vv.height); // el alto sin teclado, en esta orientación
+    document.body.classList.toggle('teclado', lleno - vv.height > 140);
+    const antes = alto; alto = sitio.clientHeight;
+    if (alFinal) sitio.scrollTop = sitio.scrollHeight; else if (antes) sitio.scrollTop += antes - alto;
+  }
+  const pide = () => { if (!cuadro) cuadro = requestAnimationFrame(ajusta); };
+  if (vv) { vv.addEventListener('resize', pide); vv.addEventListener('scroll', pide); }
+  addEventListener('resize', () => vv && pide()); inp.addEventListener('focus', () => { [60, 250, 500].forEach(t => setTimeout(() => vv && pide(), t)); }); inp.addEventListener('blur', () => setTimeout(() => vv && pide(), 60));
+  if (vv) ajusta();
 
-  /* en el celular la página se encoge con el teclado, así la caja de escribir nunca queda tapada */
-  const vv = window.visualViewport, ajusta = () => { document.body.style.height = vv.height + 'px'; scrollTo(0, 0); if (document.activeElement === inp) baja(); };
-  if (vv && matchMedia('(hover: none)').matches) vv.addEventListener('resize', ajusta);
+  /* la caja crece con el texto; Enter manda y Shift+Enter baja de línea */
+  const crece = () => { inp.style.height = 'auto'; inp.style.height = Math.min(inp.scrollHeight, 132) + 'px'; f.classList.toggle('con', !!inp.value.trim()); if (alFinal) sitio.scrollTop = sitio.scrollHeight; };
+  inp.addEventListener('input', crece);
+  inp.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); f.requestSubmit(); } });
+  f.querySelector('button').addEventListener('pointerdown', e => e.preventDefault()); // mandar no cierra el teclado
+  f.querySelector('button').addEventListener('mousedown', e => e.preventDefault());
 
-  f.addEventListener('submit', e => { e.preventDefault(); const t = inp.value; inp.value = ''; dice(t); });
+  f.addEventListener('submit', e => { e.preventDefault(); const t = inp.value; inp.value = ''; crece(); alFinal = true; dice(t); });
   document.addEventListener('click', e => {
-    if (e.target.closest('[data-nueva]')) { log.replaceChildren(); espera = null; cola = []; empezo(); try { sessionStorage.removeItem(KEY); } catch (x) {} return inp.focus(); }
+    if (e.target.closest('[data-nueva]')) { saluda(); espera = null; cola = []; sitio.scrollTop = 0; try { sessionStorage.removeItem(KEY); } catch (x) {} return inp.focus(); }
     const c = e.target.closest('[data-di]'); if (c) return void dice(c.dataset.di);
     const m = e.target.closest('[data-meter]'); if (m) { Cart.add({ ...JSON.parse(m.dataset.meter), q: 1 }); m.classList.add('va'); setTimeout(() => m.classList.remove('va'), 1400); log.querySelectorAll('.chat__chips').forEach(x => x.remove()); globo('el', p(tx('Listo, va en tu pedido.', 'Done, it’s in your order.')) + SEGUIR()); baja(); guarda(); }
   });
