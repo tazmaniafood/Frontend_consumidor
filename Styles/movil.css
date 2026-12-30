@@ -48,7 +48,7 @@
   .bb .marco { grid-area: foto; width: 108px; height: 100%; min-height: 158px; aspect-ratio: auto; } .bb .info { grid-area: info; } .bb .tams { grid-area: tams; } .bb .buy { grid-area: buy; }
   .bb .info h2 { font-size: 1.35rem; } .bb .info p { font-size: 0.9rem; } .bb .info .pr { padding: 0; border: 0; background: none; font-size: 1.25rem; }
   /* en el marco angosto va solo la botella escogida; las otras dos esperan afuera */
-  .bb .ronda { inset: 8% 0; } .bb .ronda .beb { left: 50%; margin-left: 0; translate: -50% 0; } .bb .ronda [data-pos="-1"], .bb .ronda [data-pos="1"] { opacity: 0; pointer-events: none; } .bb .ronda [data-pos="-1"] { --x: -40%; } .bb .ronda [data-pos="1"] { --x: 40%; }
+  .bb .ronda { inset: 8% 0; } .bb .ronda .beb { left: 50%; } .bb .ronda [data-pos="-1"], .bb .ronda [data-pos="1"] { opacity: 0; pointer-events: none; } .bb .ronda [data-pos="-1"] { --x: -40%; } .bb .ronda [data-pos="1"] { --x: 40%; }
   .bb .tams .tam { padding: 0.38rem 0.1rem; } .bb .tams .tam:first-child { flex: 1.35; } .bb .tams .tam b { font-size: 0.92rem; } .bb .tams .tam small { font-size: 0.78rem; }
   .bb .buy { gap: 0.5rem; align-items: flex-start; } .bb .buy .contador { align-self: center; padding: 2px; } .bb .buy .contador button { width: 32px; height: 32px; } .bb .buy .contador .qn { min-width: 1.4rem; } .bb .buy .btn { align-items: center; min-height: 40px; padding: 0.15rem 0.4rem 0; font-size: 0.95rem; line-height: 1; --canto: 4px; }
 
