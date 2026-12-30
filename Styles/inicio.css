@@ -54,6 +54,8 @@
      Como los avisos pintados de los puestos de la Costa: una tablita uva con el precio,
      medio torcida, y al lado la flecha mango que se toca. */
   .tablas { display: inline-flex; align-items: center; gap: 0.7rem; }
+  .costo { position: relative; z-index: 1; flex: none; display: inline-flex; align-items: flex-start; gap: 0.05em; padding: 0.4em 0.5em 0.28em; rotate: -4deg; border-radius: 5px; background: var(--uva); color: var(--mango); font: 400 clamp(2.1rem, 1.5rem + 1.3vw, 3rem)/1 var(--f-letrero); box-shadow: inset 0 0 0 4px var(--uva), inset 0 0 0 6px rgb(255 241 220 / 0.9), 0 8px 16px rgb(5 3 10 / 0.5); }
+  .costo small { margin-top: 0.1em; font-size: 0.52em; }
   .flecha { --p: 24px; position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; min-height: 62px; padding: 0.25rem calc(var(--p) + 1rem) 0.05rem 1.4rem; border: 0; background: none; color: var(--noche); font: 400 clamp(1.3rem, 1.1rem + 0.45vw, 1.65rem)/1 var(--f-letrero); text-transform: uppercase; letter-spacing: 0.02em; text-decoration: none; white-space: nowrap; cursor: pointer; }
   .flecha::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 6px 0 0 6px; background: var(--fondo, var(--mango-deg)); clip-path: polygon(0 0, calc(100% - var(--p)) 0, 100% 50%, calc(100% - var(--p)) 100%, 0 100%); transform-origin: 0 50%; transition: transform 0.25s var(--rebote), filter 0.2s; }
   .flecha:hover::before { transform: scaleX(1.06); filter: brightness(1.08); } .flecha:active::before { transform: scaleX(0.97); }
@@ -80,19 +82,10 @@
   .combo__detalle > div { min-height: 0; overflow: hidden; }
   .combo.on .combo__detalle { grid-template-rows: 1fr; visibility: visible; opacity: 1; }
   .combo__detalle p { padding-top: 0.35rem; font-weight: 800; font-size: clamp(1.15rem, 0.95rem + 0.6vw, 1.5rem); line-height: 1.4; }
-  .combo__pide { display: flex; align-items: flex-end; gap: clamp(1.4rem, 2.4vw, 2.4rem); padding: 1.3rem 0.6rem 1rem 0; } .combo__pide .flecha { min-height: 66px; padding-inline: 2rem; }
-  .combo__pide { align-items: center; }
-
-  /* ---------- El precio: estallido de cartulina ----------
-     Como los que pegan las tiendas de barrio, recortado a mano. Va pegado sobre la comida, medio
-     torcido y siempre en rojo: donde hay uno, hay un precio. --s es el tamaño. */
-  .sol { --s: clamp(92px, 7.6vw, 128px); display: grid; place-content: center; justify-items: center; gap: 0.05em; width: var(--s); height: var(--s); padding: 0.1em 0 0; rotate: -9deg; background: var(--sol) center / contain no-repeat; color: var(--crema); font: 400 calc(var(--s) * 0.36)/0.86 var(--f-letrero); text-align: center; white-space: nowrap; transition: rotate 0.45s var(--rebote), scale 0.45s var(--rebote); }
-  .sol b { display: flex; align-items: flex-start; font-weight: 400; } .sol i { margin-top: 0.08em; font-style: normal; font-size: 0.52em; line-height: 1; } .sol small { font: 900 calc(var(--s) * 0.142)/1 var(--f-texto); }
-  .sol:has(b > i + i) { font-size: calc(var(--s) * 0.33); }
-  .sol--g.sol--g { --s: clamp(124px, 10.5vw, 172px); padding: 0.1em 0 0; font: 400 calc(var(--s) * 0.36)/0.86 var(--f-letrero); } .sol--g.sol--g:has(b > i + i) { font-size: calc(var(--s) * 0.33); }
-  .puesto__foto .sol { position: absolute; right: -3%; bottom: -5%; } li:first-child .puesto__foto .sol { --s: clamp(104px, 9.2vw, 158px); }
-  .plato__foto .sol { position: absolute; z-index: 2; right: 0; bottom: 0; border-radius: 0; filter: drop-shadow(0 8px 8px rgb(5 3 10 / 0.55)); }
-  :is(.puesto, .plato):is(:hover, :focus-visible) .sol { rotate: 7deg; scale: 1.1; }
+  .combo__pide { display: flex; align-items: center; gap: clamp(1.4rem, 2.4vw, 2.4rem); padding: 1.3rem 0.6rem 1rem 0; } .combo__pide .flecha { min-height: 66px; padding-inline: 2rem; }
+  /* un solo precio por todo lo que se ve en la foto */
+  .combo__precio.combo__precio { display: grid; gap: 0.3rem; padding: 0; line-height: 1; } .combo__todo { font: 800 1.05rem/1 var(--f-texto); }
+  .combo__precio b { display: flex; align-items: flex-start; color: var(--lima); text-shadow: none; -webkit-text-stroke: 0; font-size: clamp(3.2rem, 2.2rem + 2.4vw, 5rem); line-height: 0.9; } .combo__precio small { margin: 0.1em 0.04em 0; font-size: 0.46em; line-height: 1; }
   .con-escenas .vitrina { height: calc(var(--alto) * 2.4); }
   .con-escenas .vitrina__marco { position: sticky; top: var(--barra); height: var(--alto); contain: strict; }
 
@@ -123,6 +116,7 @@
   .puesto__foto img { display: block; width: 100%; height: 100%; object-fit: contain; transition: transform 0.6s var(--rebote); }
   .puesto__tx { display: grid; gap: 0.3rem; } .puesto__nombre { font-size: clamp(1.4rem, 1.95vw, 2.4rem); line-height: 0.98; text-wrap: balance; } li:first-child .puesto__nombre { font-size: clamp(1.9rem, 2.9vw, 3.6rem); }
   .puesto__que { font: 800 clamp(1rem, 1.05vw, 1.2rem)/1.3 var(--f-texto); text-wrap: pretty; }
+  .puesto__precio { margin-top: 0.2rem; font-size: clamp(1.5rem, 1.9vw, 2.3rem); } .puesto__precio small { font-size: 0.6em; } li:not(:first-child) .puesto__precio { color: var(--lima); } li:first-child .puesto__precio { justify-self: start; padding: 0.2em 0.42em 0.1em; border-radius: 0.2em; background: var(--noche); color: var(--lima); line-height: 1; } li:first-child .puesto__precio { font-size: clamp(2rem, 2.8vw, 3.4rem); }
   .puesto:hover::before { transform: scaleY(1.035); } .puesto:hover .puesto__foto img { transform: translateY(-5%) rotate(-4deg) scale(1.05); }
   .puesto:focus-visible { outline: 3px solid var(--crema); outline-offset: 4px; border-radius: 8px; }
 
@@ -145,6 +139,7 @@
   .plato__tx { display: grid; justify-items: center; align-content: start; gap: 0.5rem; }
   .plato__nombre { font-size: clamp(1.7rem, 2.35vw, 2.9rem); white-space: nowrap; transition: color 0.2s; }
   .plato__desc { max-width: 23ch; min-height: 2.7em; font-weight: 700; line-height: 1.35; }
+  .plato__precio { font-size: 1.5rem; color: var(--lima); } /* el lima es el color de los precios: ni títulos ni nombres lo usan */
   .plato:hover .plato__foto::before, .plato:focus-visible .plato__foto::before { opacity: 1; }
   .plato:hover .plato__foto > img, .plato:hover .servida { transform: scale(1.06); }
   .plato:hover .trio .beb { transform: translateY(-5%); }
@@ -203,16 +198,16 @@
     .tablero__lista { grid-template-columns: auto auto auto; justify-content: space-between; }
     .combo__nombre { padding: 0.7rem 0; font-size: min(4.75vw, 2.8rem); letter-spacing: 0; } .combo.on .combo__nombre { box-shadow: inset 0 -4px 0 var(--mango); }
     .combo__detalle { position: absolute; left: 0; right: 0; bottom: max(1.4rem, 3svh); grid-template-rows: 1fr; text-align: center; transition: opacity 0.3s, visibility 0.3s; }
-    .combo__detalle p { font-size: 1.2rem; } .combo__pide { justify-content: center; gap: 1.1rem; padding: 0.2rem 0 0; } .sol--g.sol--g { --s: min(32vw, 150px); } .plato__foto .sol { --s: min(23vw, 124px); }
-    .flecha { font-size: 1.4rem; }
+    .combo__detalle p { font-size: 1.2rem; } .combo__pide { justify-content: center; padding: 0.7rem 0 0; }
+    .costo { font-size: 2.3rem; } .flecha { font-size: 1.4rem; }
 
     /* celular: la tarima se acuesta. Cada cartel es más corto que el de arriba y el plato se sale por la punta */
     .top5 { padding-inline: var(--e-4); display: grid; gap: 1.6rem; overflow: hidden; } .top5__cab { position: static; align-items: end; gap: 1rem; } .top5__cab .titulo { width: auto; font-size: min(19vw, 8rem); text-align: left; white-space: nowrap; } .top5__cab p { width: auto; max-width: 11ch; font-size: 1.15rem; }
     .top5__lista { height: auto; grid-template-columns: minmax(0, 1fr); gap: 8px; } .top5__lista > li:nth-child(n) { order: 0; } .top5__lista > li:nth-child(2) { margin-right: 4%; } .top5__lista > li:nth-child(3) { margin-right: 8%; } .top5__lista > li:nth-child(4) { margin-right: 12%; } .top5__lista > li:nth-child(5) { margin-right: 16%; }
     .puesto { height: auto; min-height: 148px; align-content: center; gap: 0.25rem; padding: 0.9rem min(33vw, 200px) 0.9rem min(21vw, 130px); } .puesto::before { border-radius: 8px; transform-origin: 0 50%; } .puesto:hover::before { transform: none; }
     .puesto__n { left: 0.08em; right: auto; top: 50%; translate: 0 -46%; font-size: min(30vw, 190px); } .puesto__foto { left: auto; right: -5vw; bottom: auto; top: 50%; translate: 0 -50%; width: min(38vw, 230px); }
-    .puesto__nombre { font-size: min(6.1vw, 2.4rem); } .puesto__que { font-size: 1rem; line-height: 1.25; } .puesto__foto .sol { --s: min(22vw, 124px); right: auto; left: -8%; bottom: -7%; }
-    li:first-child .puesto { min-height: min(108vw, 640px); align-content: end; padding: 0 1.2rem 1.3rem; } li:first-child .puesto__n { left: 0.05em; top: 0.04em; translate: none; font-size: min(74vw, 460px); } li:first-child .puesto__foto { left: auto; bottom: auto; right: 0; top: 3%; translate: none; width: min(74vw, 440px); } li:first-child .puesto__nombre { font-size: min(11vw, 4.4rem); } li:first-child .puesto__que { font-size: 1.1rem; } li:first-child .puesto__foto .sol { --s: min(31vw, 190px); left: auto; right: 1%; bottom: -3%; } li:first-child .puesto__tx { padding-right: 18%; }
+    .puesto__nombre { font-size: min(6.1vw, 2.4rem); } .puesto__que { font-size: 1rem; line-height: 1.25; } .puesto__precio { font-size: 1.4rem; }
+    li:first-child .puesto { min-height: min(108vw, 640px); align-content: end; padding: 0 1.2rem 1.3rem; } li:first-child .puesto__n { left: 0.05em; top: 0.04em; translate: none; font-size: min(74vw, 460px); } li:first-child .puesto__foto { left: auto; bottom: auto; right: 0; top: 3%; translate: none; width: min(74vw, 440px); } li:first-child .puesto__nombre { font-size: min(11vw, 4.4rem); } li:first-child .puesto__que { font-size: 1.1rem; } li:first-child .puesto__precio { position: absolute; right: 1.2rem; bottom: 1.2rem; font-size: 2.5rem; } li:first-child .puesto__tx { padding-right: 5.5rem; }
     .combo__nombre small { display: none; } .tablero__pregunta small { display: block; } .inicio .glosa { text-align: center; }
     .fiesta { align-items: end; min-height: 86svh; padding: 3rem var(--e-4) 3.4rem; } .fiesta::after { background: linear-gradient(var(--noche), transparent 16%, transparent 34%, rgb(13 9 25 / 0.94) 78%, var(--noche)); }
 
