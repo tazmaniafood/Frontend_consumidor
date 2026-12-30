@@ -31,11 +31,25 @@
   .ocasion__tx p { font-weight: 700; font-size: clamp(1.05rem, 0.95rem + 0.3vw, 1.25rem); line-height: 1.35; } .ocasion__ir { display: inline-block; padding: 0.3rem 0; color: var(--crema); font-weight: 900; font-size: 1.1rem; text-decoration: underline; text-decoration-color: var(--mango); text-decoration-thickness: 3px; text-underline-offset: 7px; } .ocasion__ir:hover { color: var(--mango); }
   .ocasion :focus-visible { outline: 3px solid var(--crema); outline-offset: -5px; }
 
-  /* la mesa: renglones de carta, con el plato asomándose en la línea */
-  .bandeja { position: relative; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) clamp(130px, 13vw, 220px); align-items: center; gap: 1rem clamp(1.5rem, 4vw, 5rem); min-height: clamp(120px, 11vw, 180px); border-top: 1.5px solid var(--linea); } .bandeja:last-child { border-bottom: 1.5px solid var(--linea); }
-  .bandeja h3 { font-weight: 400; font-size: clamp(1.8rem, 1rem + 2.9vw, 4rem); transition: translate 0.45s var(--ease), color 0.25s; } .bandeja p { max-width: 34ch; font-weight: 700; font-size: clamp(1.05rem, 0.95rem + 0.35vw, 1.3rem); line-height: 1.45; color: var(--texto-2); text-wrap: pretty; }
-  .bandeja > img { justify-self: end; width: 100%; height: auto; aspect-ratio: 1; margin-block: -1.4rem; object-fit: contain; transition: transform 0.6s var(--rebote); } .bandeja:hover h3 { translate: 0.5rem 0; color: var(--mango); } .bandeja:hover > img { transform: scale(1.14) rotate(-3deg); }
-  .ct-trio { display: flex; justify-content: center; align-items: end; } .ct-trio .beb { flex: none; width: 34%; margin-inline: -2.5%; } .ct-trio .beb:nth-child(2) { z-index: 1; scale: 1.08; transform-origin: 50% 100%; } .bandeja .ct-trio { justify-self: end; width: 86%; }
+  /* la mesa: cuatro ventanas de casa costeña. Los postigos se abren al llegar (JS/catering.js quita
+     .cerrada) y el plato se asoma por encima del alféizar. Tocar una la pone en la cotización.
+     --c es el color de la madera. */
+  .ventanas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 2.4rem); }
+  .ventana button { display: grid; justify-items: center; align-content: start; width: 100%; height: 100%; padding: 0; border: 0; background: none; color: var(--crema); text-align: center; cursor: pointer; }
+  .ventana__marco { --arco: 50% 50% 0 0 / 36% 36% 0 0; position: relative; display: block; width: 66%; height: clamp(270px, 46svh, 440px); margin-bottom: clamp(2.4rem, 5svh, 3.4rem); perspective: 1100px; }
+  .ventana__hueco { position: absolute; inset: 0; border: clamp(7px, 0.7vw, 11px) solid var(--c); border-bottom: 0; border-radius: var(--arco); background: radial-gradient(130% 62% at 50% 96%, #FFB545, #C2571A 34%, #4A1A2C 66%, #1C0D26); box-shadow: inset 0 0 0 3px rgb(13 9 25 / 0.55), inset 0 26px 40px rgb(13 9 25 / 0.6); filter: brightness(0.82); transition: filter 0.4s; }
+  /* el alféizar */
+  .ventana__marco::after { content: ""; position: absolute; left: -7%; right: -7%; bottom: -14px; height: 18px; border-radius: 4px; background: var(--c); box-shadow: inset 0 -6px 0 rgb(13 9 25 / 0.32), 0 12px 16px rgb(5 3 10 / 0.5); }
+  .postigo { position: absolute; top: 0; bottom: 4px; left: 0; width: 50%; border: clamp(6px, 0.6vw, 9px) solid color-mix(in srgb, var(--c) 86%, var(--noche)); border-radius: 100% 0 0 0 / 36% 0 0 0; background: repeating-linear-gradient(color-mix(in srgb, var(--c) 74%, var(--noche)) 0 9px, color-mix(in srgb, var(--c) 46%, var(--noche)) 9px 13px); transform-origin: 0 50%; transform: rotateY(-116deg); transition: transform 1.15s cubic-bezier(0.3, 1.25, 0.5, 1) var(--d, 0s); }
+  .postigo--d { left: 50%; border-radius: 0 100% 0 0 / 0 36% 0 0; transform-origin: 100% 50%; transform: rotateY(116deg); }
+  .ventana__plato { position: absolute; z-index: 2; left: 50%; bottom: -8%; width: 128%; translate: -50% 0; filter: drop-shadow(0 16px 12px rgb(5 3 10 / 0.6)); transition: transform 0.6s var(--rebote) , opacity 0.5s; transition-delay: calc(var(--d, 0s) + 0.35s); } .ventana__plato > img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; } .ventana__plato > .ct-trio { width: 100%; }
+  .ventana.cerrada .postigo { transform: rotateY(0); } .ventana.cerrada .ventana__plato { transform: translateY(14%) scale(0.72); opacity: 0; }
+  .ventana__n { font-size: clamp(1.5rem, 2.25vw, 2.9rem); line-height: 1; white-space: nowrap; } .ventana__que { max-width: 27ch; margin-top: 0.6rem; font: 700 clamp(1rem, 0.92rem + 0.2vw, 1.15rem)/1.4 var(--f-texto); color: var(--texto-2); text-wrap: balance; }
+  .ventana__pon { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 40px; margin-top: 0.5rem; font: 900 1.05rem/1.2 var(--f-texto); } .si-no { text-decoration: underline; text-decoration-color: var(--mango); text-decoration-thickness: 3px; text-underline-offset: 6px; }
+  .ventana .si-va, .ventana [aria-pressed="true"] .si-no { display: none; } .ventana [aria-pressed="true"] .si-va { display: inline; color: var(--mango); } .ventana [aria-pressed="true"] .si-va::before { content: "✓ "; }
+  .ventana button:is(:hover, :focus-visible, [aria-pressed="true"]) .ventana__hueco { filter: brightness(1.12); } .ventana button:is(:hover, :focus-visible) .ventana__plato { transform: translateY(-4%) scale(1.07); transition-delay: 0s; }
+  .ventana button:focus-visible { outline: 3px solid var(--crema); outline-offset: 10px; border-radius: 10px; }
+  .ct-trio { display: flex; justify-content: center; align-items: end; } .ct-trio .beb { flex: none; width: 34%; margin-inline: -2.5%; } .ct-trio .beb:nth-child(2) { z-index: 1; scale: 1.08; transform-origin: 50% 100%; }
 
   /* cotización: una sola hoja que cabe en la pantalla. Izquierda, el evento; derecha, los datos;
      abajo, el resumen en una frase y el botón */
@@ -59,7 +73,7 @@
     .catering { --barra: 111px; --aire: clamp(3.2rem, 8svh, 4.5rem); }
     .ct-portada::after { background: linear-gradient(to top, var(--noche), rgb(13 9 25 / 0.82) 40%, transparent 78%); } .ct-portada__tx { flex-direction: column; align-items: start; } .ct-portada__tx > div { flex: none; } .ct-portada h1 { font-size: min(14.6vw, 6.6rem); }
     .ct-ocasiones ul { flex-direction: column; height: auto; } .ocasion { flex: none; height: 92px; transition: height 0.7s var(--ease); } .ocasion.on { height: min(112vw, 560px); } .ocasion__n { bottom: 50%; translate: 0 50%; } .ocasion.on .ocasion__n { bottom: 1.1rem; translate: 0 -8.2rem; font-size: 2.3rem; } .ocasion__tx { width: auto; right: 1.1rem; height: 7.4rem; }
-    .bandeja { grid-template-columns: minmax(0, 1fr) 34vw; gap: 0.4rem 1rem; padding-block: 1.2rem; align-items: center; } .bandeja h3 { align-self: end; font-size: min(7.4vw, 3rem); } .bandeja p { align-self: start; } .bandeja > :last-child { grid-area: 1 / 2 / span 2; margin-block: 0; }
+    .ventanas { grid-template-columns: 1fr 1fr; gap: 2.6rem 0.8rem; } .ventana__marco { width: 68%; height: clamp(180px, 50vw, 380px); margin-bottom: 2rem; } .postigo { background-size: auto; } .ventana__n { font-size: min(5.6vw, 2.6rem); } .ventana__que { font-size: 1rem; }
     .ct-hoja, .ct-pie { grid-template-columns: minmax(0, 1fr); } .ct-pie .btn { width: 100%; }
   }
   @media (max-width: 560px) { .ct-hoja { padding: 1.1rem 1rem; } #ctForm .ct-datos input { padding-inline: 0.55rem; font-size: 0.92rem; } .ct-comidas { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); } .ct-comida { grid-template-columns: 44px minmax(0, 1fr); gap: 0.5rem; min-height: 60px; padding-inline: 0.35rem; } .ct-comida :is(img, .ct-trio) { width: 44px; } .ct-comida img { height: 44px; } .ct-comida b { font-size: 0.88rem; } .ct-pie { padding-inline: 1rem; } }

@@ -34,6 +34,17 @@
   puertas.forEach(p => { p.querySelector('button').addEventListener('click', () => abrir(p)); if (matchMedia('(hover: hover) and (min-width: 900px)').matches) p.addEventListener('pointerenter', () => abrir(p)); });
   document.querySelectorAll('[data-elige]').forEach(a => a.addEventListener('click', () => { f.tipo.value = a.dataset.elige; revisar('tipo'); papel(); }));
 
+  /* ventanas: tocar una la pone en la cotización (o la quita); el formulario y la ventana van juntos */
+  const vs = [...document.querySelectorAll('.ventana')], boton = v => v.querySelector('button'), casilla = v => f.querySelector(`[name="comida"][value="${boton(v).dataset.plato}"]`);
+  const marcar = () => vs.forEach(v => boton(v).setAttribute('aria-pressed', casilla(v).checked)); marcar();
+  vs.forEach(v => boton(v).addEventListener('click', () => { const c = casilla(v); c.checked = !c.checked; c.dispatchEvent(new Event('input', { bubbles: true })); }));
+  f.addEventListener('input', e => { if (e.target.name === 'comida') marcar(); });
+  if (!quieto && 'IntersectionObserver' in window) {
+    vs.forEach((v, i) => { v.classList.add('cerrada'); v.style.setProperty('--d', (innerWidth < 900 ? i % 2 : i) * 0.14 + 's'); });
+    const ojo = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; const v = e.target.closest('.ventana'); v.classList.remove('cerrada'); setTimeout(() => v.style.removeProperty('--d'), 1900); ojo.unobserve(e.target); }), { threshold: 0.35 });
+    vs.forEach(v => ojo.observe(v.querySelector('.ventana__marco')));
+  }
+
   /* movimiento */
   if (!quieto && window.gsap && window.ScrollTrigger) {
     gsap.registerPlugin(ScrollTrigger);
@@ -41,7 +52,7 @@
     gsap.to('.ct-portada video', { yPercent: 9, ease: 'none', scrollTrigger: { trigger: '.ct-portada', start: 'top top', end: 'bottom top', scrub: true } });
     const lema = [...document.querySelectorAll('[data-palabras]')].find(p => p.offsetParent);
     if (lema) { const t = lema.textContent; lema.setAttribute('aria-label', t); lema.innerHTML = t.split(' ').map(w => `<span aria-hidden="true">${w}</span>`).join(' '); gsap.fromTo(lema.children, { opacity: 0.18 }, { opacity: 1, ease: 'none', stagger: 0.5, scrollTrigger: { trigger: lema, start: 'top 82%', end: 'bottom 48%', scrub: 0.4 } }); }
-    document.querySelectorAll('.ct-cab, .bandeja, #ctForm, .ct-ocasiones ul').forEach(e => gsap.from(e, { y: 46, opacity: 0, duration: 1.05, ease: 'expo.out', clearProps: 'transform,opacity', scrollTrigger: { trigger: e, start: 'top 90%', once: true } }));
+    document.querySelectorAll('.ct-cab, #ctForm, .ct-ocasiones ul').forEach(e => gsap.from(e, { y: 46, opacity: 0, duration: 1.05, ease: 'expo.out', clearProps: 'transform,opacity', scrollTrigger: { trigger: e, start: 'top 90%', once: true } }));
   }
 
   f.addEventListener('submit', e => {
