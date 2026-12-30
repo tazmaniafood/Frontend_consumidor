@@ -41,7 +41,7 @@
   .ck-listo { display: grid; justify-items: center; gap: 0.6rem; padding: 2.4rem 1.4rem 1.4rem; text-align: center; outline: none; } .ck-num { --n: var(--mango); font-size: 4.4rem; line-height: 1; } .ck-listo h2 { font-size: 1.6rem; } .ck-listo p:not(.ck-num) { max-width: 34ch; margin-bottom: 0.8rem; font-weight: 700; line-height: 1.45; text-wrap: pretty; } .ck-listo .btn { width: 100%; }
   @media (max-width: 600px) {
     .ck { width: 100%; max-width: none; height: 100dvh; max-height: none; border: 0; border-radius: 0; } .ck-f { height: 100dvh; max-height: none; }
-    .ck:has(.ck-listo:not([hidden])) { height: auto; margin: auto 0 0; border-radius: 20px 20px 0 0; }
+    .ck:has(.ck-listo:not([hidden])) { height: fit-content; margin: auto 0 0; border-radius: 20px 20px 0 0; }
     .ck-h { padding-left: 1rem; } .ck-b { padding-inline: 1rem; } .ck-pie { padding-inline: 1rem; }
   }
 }

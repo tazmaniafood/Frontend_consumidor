@@ -50,7 +50,7 @@
   /* en el marco angosto va solo la botella escogida; las otras dos esperan afuera */
   .bb .ronda { inset: 8% 0; } .bb .ronda .beb { left: 50%; margin-left: 0; translate: -50% 0; } .bb .ronda [data-pos="-1"], .bb .ronda [data-pos="1"] { opacity: 0; pointer-events: none; } .bb .ronda [data-pos="-1"] { --x: -40%; } .bb .ronda [data-pos="1"] { --x: 40%; }
   .bb .tams .tam { padding: 0.38rem 0.1rem; } .bb .tams .tam:first-child { flex: 1.35; } .bb .tams .tam b { font-size: 0.92rem; } .bb .tams .tam small { font-size: 0.78rem; }
-  .bb .buy { gap: 0.5rem; align-items: flex-start; } .bb .buy .contador { align-self: center; padding: 2px; } .bb .buy .contador button { width: 32px; height: 32px; } .bb .buy .contador .qn { min-width: 1.4rem; } .bb .buy .btn { min-height: 40px; padding: 0.15rem 0.4rem 0; font-size: 0.95rem; line-height: 1; --canto: 4px; }
+  .bb .buy { gap: 0.5rem; align-items: flex-start; } .bb .buy .contador { align-self: center; padding: 2px; } .bb .buy .contador button { width: 32px; height: 32px; } .bb .buy .contador .qn { min-width: 1.4rem; } .bb .buy .btn { align-items: center; min-height: 40px; padding: 0.15rem 0.4rem 0; font-size: 0.95rem; line-height: 1; --canto: 4px; }
 
   /* ---------- pedido ---------- */
   .cajon__cab { padding-block: 0.6rem; } .cajon__pie .btn { min-height: 50px; } .cajon__pie .btn-texto { min-height: 36px; }
@@ -61,7 +61,7 @@
   /* ---------- catering ---------- */
   .ct-portada { min-height: 74svh; } .ct-portada h1 { font-size: min(11vw, 3.2rem); }
   .ct-cab h2, .ct-cab .titulo { font-size: 1.75rem; } [data-palabras] { font-size: 1.3rem; }
-  #ctForm .ct-datos { grid-template-columns: 1fr 1fr; gap: 0.75rem; } #ctForm .ct-datos .ck-in { grid-column: auto; gap: 0.3rem; } #ctForm .ct-datos :is(input, textarea) { min-height: 50px; padding: 0.6rem 0.4rem 0.6rem 2.35rem; background-position: 0.65rem 50%; background-size: 20px; } #ctForm .ct-datos textarea { min-height: 76px; background-position: 0.65rem 0.8rem; } #ctForm .ct-datos .ck-in.ancho { grid-column: 1 / -1; }
+  #ctForm .ct-datos { grid-template-columns: 1fr 1fr; gap: 0.75rem; } #ctForm .ct-datos .ck-in { grid-column: auto; gap: 0.3rem; } #ctForm .ct-datos :is(input, textarea) { min-height: 50px; padding: 0.6rem 0.3rem 0.6rem 2.15rem; background-position: 0.55rem 50%; background-size: 19px; letter-spacing: -0.01em; } #ctForm .ct-datos textarea { min-height: 76px; background-position: 0.65rem 0.8rem; } #ctForm .ct-datos .ck-in.ancho { grid-column: 1 / -1; }
 }
 
 /* ---------- landing ---------- */
@@ -82,7 +82,7 @@
   /* el menú: cuatro en cuadrícula, se ve completo de una */
   .inicio .mostrador { padding: 1.6rem 1rem; gap: 1rem; } .inicio .mostrador__lista { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.7rem; }
   .inicio .plato { grid-template-columns: minmax(0, 1fr); grid-template-rows: 132px auto; align-content: start; gap: 0.4rem; height: 100%; padding: 0.6rem 0.6rem 0.8rem; border-radius: 14px; background: rgb(13 9 25 / 0.62); text-align: center; } .inicio .plato__foto { width: 100%; height: 132px; display: grid; place-items: center; } .inicio .plato__foto > * { max-height: 132px; width: auto; height: 100%; margin: auto; object-fit: contain; }
-  .inicio .plato .trio { inset: 0; height: 100%; } .inicio .plato .trio .beb { width: auto; height: 96%; margin-inline: -3%; }
+  .inicio .plato .trio { inset: 0; height: 100%; } .inicio .plato .trio .beb { width: auto; height: 86%; margin-inline: -2%; } .inicio .plato .trio .beb:nth-child(2) { transform: none; }
   .inicio .plato .plato__tx { justify-items: center; align-content: start; gap: 0.2rem; } .inicio .plato__nombre { font-size: 1.12rem; } .inicio .plato__desc { font-size: 0.9rem; line-height: 1.25; } .inicio .plato__precio .letrero { font-size: 1.45rem; }
 
   .inicio .conocenos { padding-block: 1.6rem; } .inicio .mosaico { gap: 0.55rem; margin-top: 0.9rem; grid-auto-rows: minmax(36vw, auto); }
