@@ -29,18 +29,10 @@
   papel();
   f.addEventListener('input', e => { const i = e.target; if (i.name === 'gente') gente(); papel(); if (i.name === 'cel' && i.selectionStart === i.value.length && e.inputType !== 'deleteContentBackward') i.value = Checkout.bonito(i.value); if (REGLAS[i.name] && !$('ct-' + i.name + '-e').hidden) revisar(i.name); });
   f.addEventListener('focusout', e => { if ($('ct-' + e.target.name) && REGLAS[e.target.name] && e.target.value) revisar(e.target.name); });
-  /* ocasiones: una puerta abierta a la vez; "Cotizar" deja la ocasión marcada en el formulario */
-  const puertas = [...document.querySelectorAll('.ocasion')], abrir = p => puertas.forEach(x => { x.classList.toggle('on', x === p); x.querySelector('button').setAttribute('aria-expanded', x === p); });
-  puertas.forEach(p => { p.querySelector('button').addEventListener('click', () => abrir(p)); if (matchMedia('(hover: hover) and (min-width: 900px)').matches) p.addEventListener('pointerenter', () => abrir(p)); });
+  /* ocasiones y platos: una ventana abierta a la vez en cada grupo; "Cotizar" deja la ocasión marcada en el formulario */
+  const conMouse = matchMedia('(hover: hover) and (min-width: 900px)').matches;
+  ['.ocasion', '.servido'].forEach(q => { const g = [...document.querySelectorAll(q)], abrir = p => g.forEach(x => { x.classList.toggle('on', x === p); x.querySelector('button').setAttribute('aria-expanded', x === p); }); g.forEach(p => { p.querySelector('button').addEventListener('click', () => abrir(p)); if (conMouse) p.addEventListener('pointerenter', () => abrir(p)); }); });
   document.querySelectorAll('[data-elige]').forEach(a => a.addEventListener('click', () => { f.tipo.value = a.dataset.elige; revisar('tipo'); papel(); }));
-
-  /* ventanas: los postigos se abren al llegar */
-  const vs = [...document.querySelectorAll('.ventana')];
-  if (!quieto && 'IntersectionObserver' in window) {
-    vs.forEach((v, i) => { v.classList.add('cerrada'); v.style.setProperty('--d', (innerWidth < 900 ? i % 2 : i) * 0.14 + 's'); });
-    const ojo = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; const v = e.target.closest('.ventana'); v.classList.remove('cerrada'); setTimeout(() => v.style.removeProperty('--d'), 1900); ojo.unobserve(e.target); }), { threshold: 0.35 });
-    vs.forEach(v => ojo.observe(v.querySelector('.ventana__marco')));
-  }
 
   /* movimiento */
   if (!quieto && window.gsap && window.ScrollTrigger) {
@@ -49,7 +41,7 @@
     gsap.to('.ct-portada video', { yPercent: 9, ease: 'none', scrollTrigger: { trigger: '.ct-portada', start: 'top top', end: 'bottom top', scrub: true } });
     const lema = [...document.querySelectorAll('[data-palabras]')].find(p => p.offsetParent);
     if (lema) { const t = lema.textContent; lema.setAttribute('aria-label', t); lema.innerHTML = t.split(' ').map(w => `<span aria-hidden="true">${w}</span>`).join(' '); gsap.fromTo(lema.children, { opacity: 0.18 }, { opacity: 1, ease: 'none', stagger: 0.5, scrollTrigger: { trigger: lema, start: 'top 82%', end: 'bottom 48%', scrub: 0.4 } }); }
-    document.querySelectorAll('.ct-cab, #ctForm, .ct-ocasiones ul').forEach(e => gsap.from(e, { y: 46, opacity: 0, duration: 1.05, ease: 'expo.out', clearProps: 'transform,opacity', scrollTrigger: { trigger: e, start: 'top 90%', once: true } }));
+    document.querySelectorAll('.ct-cab, #ctForm, .ct-ocasiones ul, .mesa').forEach(e => gsap.from(e, { y: 46, opacity: 0, duration: 1.05, ease: 'expo.out', clearProps: 'transform,opacity', scrollTrigger: { trigger: e, start: 'top 90%', once: true } }));
   }
 
   f.addEventListener('submit', e => {
