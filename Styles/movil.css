@@ -94,3 +94,15 @@
   .inicio .fiesta { padding: 1.5rem 1rem; } .inicio .fiesta .titulo { font-size: 1.6rem; } .inicio .fiesta p { font-size: 1rem; } .inicio .fiesta .flecha { min-height: 46px; padding-inline: 1rem; font-size: 1.05rem; }
   .barra-pulgar .btn { min-height: 48px; }
 }
+
+/* ---------- con el teclado arriba (JS/teclado.js) ----------
+   Las barras fijas se guardan y el formulario del pedido ocupa justo lo que queda a la vista. */
+html.con-teclado :is(.barra-pulgar, .add) { display: none !important; }
+@media (max-width: 600px), (max-height: 520px) {
+  html.con-teclado .ck { position: fixed; inset: var(--vv-top, 0px) 0 auto; height: var(--vv-alto); max-height: none; margin: 0 auto; border-radius: 0; animation: none; } html.con-teclado .ck-f { height: var(--vv-alto); max-height: none; }
+  html.con-teclado .ck-h { padding-block: 0.15rem; } html.con-teclado .ck-h h2 { font-size: 1.15rem; } html.con-teclado .ck-pie { padding-block: 0.45rem; } html.con-teclado .ck-pie > :not(.ck-go):not(.ck-mal) { display: none; } html.con-teclado .ck-go { min-height: 44px; }
+}
+/* sombras de las fotos: en celular casi no se ven sobre lo oscuro y eran lo que más frenaba el scroll */
+@media (max-width: 899px) { .inicio :is(.plato__foto > img, .servida, .trio .beb, .puesto__foto) { filter: none; } }
+/* tarjetas de especialidad en pantallas medianas: el nombre no se monta en el precio */
+@media (min-width: 900px) and (max-width: 1439px) { .armador .opts-base .op:not(.cartel) .tx b { font-size: 1.08rem; } }
