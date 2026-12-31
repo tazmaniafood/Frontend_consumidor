@@ -643,12 +643,19 @@
   .op.on .ver { color: var(--noche); }
   .lleva { grid-area: lleva; display: flex; flex-wrap: wrap; gap: 0.35rem; padding-top: 0.5rem; } .lleva[hidden] { display: none; }
   .lleva i { padding: 0.32rem 0.65rem; border-radius: 6px; background: var(--sup-3); color: var(--crema); font: 700 0.95rem/1.2 var(--f-texto); } .op.on .lleva i { background: rgb(13 9 25 / 0.14); color: var(--noche); }
-  .armador .opts-base .op--pronto { cursor: default; border-style: dashed; border-color: var(--linea-fuerte); } .armador .opts-base .op--pronto:hover { transform: none; border-color: var(--linea-fuerte); }
-  .op--pronto em img { filter: grayscale(1) brightness(0.55); } .op--pronto .tx b { color: var(--texto-2); } .op--pronto .nota { grid-area: ver; color: var(--texto-2); font-weight: 700; font-size: 1rem; }
   @media (max-width: 899px) {
     .armador .opts-base { grid-auto-columns: min(66%, 250px); }
     .armador .opts-base .op:not(.cartel) { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto auto 1fr; grid-template-areas: "em" "tx" "pr" "ver" "lleva"; justify-items: center; align-content: start; padding: 1.1rem 0.8rem 0.7rem; }
     .armador .opts-base .op:not(.cartel) em { width: 116px; height: 116px; margin-bottom: 0.4rem; } .armador .opts-base .op:not(.cartel) .pr { margin-top: 0.2rem; }
     .armador .ver { justify-self: center; min-height: 44px; } .armador .lleva { justify-content: center; align-content: start; padding-bottom: 0.4rem; }
   }
+}
+
+/* ===== v182 · salsas compactas: el pocillo y el nombre arriba, el precio y el contador en una sola línea ===== */
+@layer components {
+  .armador .opts.opts-ex.opts-sa { grid-auto-columns: 184px; gap: 0.5rem !important; padding-bottom: 0.4rem; }
+  .armador .opts.opts-ex.opts-sa .op { grid-template-columns: 34px minmax(0, 1fr); grid-template-rows: auto auto; align-items: center; justify-items: start; gap: 0.35rem 0.55rem; padding: 0.5rem 0.6rem; border-radius: 12px; text-align: left; }
+  .armador .opts.opts-ex.opts-sa .op em { width: 34px; height: 34px; } .armador .opts.opts-ex.opts-sa .op .tx b { font-size: 0.98rem; line-height: 1.1; }
+  .armador .opts.opts-ex.opts-sa .prud { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 0.4rem; } .armador .opts.opts-ex.opts-sa .prud .pr { font-size: 0.92rem; white-space: nowrap; }
+  .armador .opts.opts-ex.opts-sa .uds { flex: none; width: auto; } .armador .opts.opts-ex.opts-sa .ud { width: 32px; height: 32px; font-size: 1.1rem; } .armador .opts.opts-ex.opts-sa .udn { flex: none; min-width: 1.5rem; font-size: 1rem; }
 }

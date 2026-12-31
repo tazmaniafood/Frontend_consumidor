@@ -1,9 +1,9 @@
-/* Horario de Pa'l Filo: miércoles a domingo, de 6 a 11 pm, hora de San José (California).
+/* Horario de Pa'l Filo: todos los días, de 6 a 11 pm, hora de San José (California).
    - Llena los avisos [data-horario] con "Abierto hasta las 11 pm" o cuándo abrimos.
    - Si está cerrado, saca una vez por visita el cartel: cuándo abrimos, cuánto falta y los días.
    Para probar: ?abierto=1 o ?cerrado=1 en la dirección. */
 (() => {
-  const HORARIO = { dias: [3, 4, 5, 6, 0], abre: 18, cierra: 23, zona: 'America/Los_Angeles' };
+  const HORARIO = { dias: [0, 1, 2, 3, 4, 5, 6], abre: 18, cierra: 23, zona: 'America/Los_Angeles' };
   const IG = 'https://www.instagram.com/tazmaniafoodoficial/';
   const FB = 'https://www.facebook.com/p/Tazmania-Food-61559588588174/';
   const raiz = new URL('..', document.currentScript ? document.currentScript.src : location.href).href;
@@ -78,7 +78,7 @@
       <p class="cartel-cerrado__ya"><i aria-hidden="true"></i>${en ? 'We’re closed right now' : 'Ahora estamos cerrados'}</p>
       <h2 class="letrero" id="cartel-titulo">${en ? 'We open ' : 'Abrimos '}<span>${e.cuando}</span></h2>
       <p class="cartel-cerrado__faltan">${en ? 'That’s in ' : 'Faltan '}<b>${faltan()}</b></p>
-      <div class="cartel-cerrado__semana" role="img" aria-label="${en ? 'Open Wednesday to Sunday, 6 to 11 pm, San José time' : 'Abierto de miércoles a domingo, de 6 a 11 pm, hora de San José'}">${[1, 2, 3, 4, 5, 6, 0].map(d => `<span class="${HORARIO.dias.includes(d) ? 'abre' : ''}${d === hoy ? ' hoy' : ''}">${LETRAS[d]}</span>`).join('')}<small>6 – 11 pm</small></div>
+      <div class="cartel-cerrado__semana" role="img" aria-label="${en ? 'Open every day, 6 to 11 pm, San José time' : 'Abierto todos los días, de 6 a 11 pm, hora de San José'}">${[1, 2, 3, 4, 5, 6, 0].map(d => `<span class="${HORARIO.dias.includes(d) ? 'abre' : ''}${d === hoy ? ' hoy' : ''}">${LETRAS[d]}</span>`).join('')}<small>6 – 11 pm</small></div>
       <button class="btn btn--primario cartel-cerrado__ir" type="button" data-action="explorar" autofocus>${en ? 'See the menu' : 'Ver el menú'}</button>
       <p class="cartel-cerrado__redes">${en ? 'Find us on' : 'Búscanos en'} <a href="${IG}" target="_blank" rel="noopener">Instagram</a> ${en ? 'and' : 'y'} <a href="${FB}" target="_blank" rel="noopener">Facebook</a></p>
     </div>`;

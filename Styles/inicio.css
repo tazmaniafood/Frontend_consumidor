@@ -47,6 +47,7 @@
   /* todo sobre el mismo eje: título, comida, una frase corta y el botón */
   .portada__pie { position: absolute; left: var(--lado); right: var(--lado); bottom: clamp(1.4rem, 4.2svh, 2.8rem); display: grid; justify-items: center; gap: 1.1rem; text-align: center; }
   .portada__bajada { font-weight: 800; font-size: clamp(1.2rem, 0.9rem + 0.75vw, 1.7rem); line-height: 1.3; text-wrap: balance; }
+  .portada__pide { display: flex; justify-content: center; gap: 0.9rem; } .portada__chat { gap: 0.6rem; background: rgb(13 9 25 / 0.6); } .portada__chat svg { flex: none; translate: 0 -1px; }
   .portada__btn { flex: none; min-height: 72px; font-size: clamp(1.45rem, 1.1rem + 0.7vw, 1.9rem); }
   .noche .btn { box-shadow: none; } .noche .btn:hover { box-shadow: none; translate: 0 -2px; } .noche .btn--primario:hover { filter: brightness(1.08); }
 
@@ -169,9 +170,10 @@
   .conocenos__nota { color: var(--texto-2); font-size: 0.9rem; text-align: center; }
 
   /* ---------- Invitación al catering ---------- */
-  .fiesta { position: relative; isolation: isolate; display: grid; align-items: center; min-height: max(520px, 78svh); padding: 3rem var(--lado); overflow: hidden; }
-  .fiesta > img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 60% 70%; } .fiesta::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(var(--noche), transparent 18%, transparent 78%, var(--noche)), linear-gradient(to right, rgb(13 9 25 / 0.92), rgb(13 9 25 / 0.6) 38%, transparent 66%); }
-  .fiesta__tx { display: grid; justify-items: start; gap: 1.4rem; } .fiesta__tx p { max-width: 26ch; font-weight: 800; font-size: clamp(1.25rem, 1rem + 0.9vw, 1.9rem); line-height: 1.35; }
+  .fiesta { position: relative; isolation: isolate; display: grid; align-items: center; min-height: clamp(210px, 32svh, 320px); padding: 1.8rem var(--lado); overflow: hidden; }
+  .fiesta > img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 60% 62%; } .fiesta::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(var(--noche), transparent 18%, transparent 78%, var(--noche)), linear-gradient(rgb(13 9 25 / 0.66), rgb(13 9 25 / 0.66)); }
+  /* acostado: título, frase y botón en una sola línea */
+  .fiesta__tx { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 1rem clamp(1.4rem, 3vw, 3.5rem); } .fiesta .titulo { margin: 0; font-size: clamp(1.9rem, 3.1vw, 3.6rem); white-space: nowrap; } .fiesta__tx p { font-weight: 800; font-size: clamp(1.1rem, 0.9rem + 0.5vw, 1.45rem); line-height: 1.35; text-wrap: balance; }
   .tesela--dice { background: var(--crema); color: var(--noche); align-content: center; } .tesela--dice::after, .tesela--ven::after { display: none; }
   .tesela--dice h3 { font-size: clamp(2rem, 1.2rem + 2.2vw, 3.6rem); overflow-wrap: anywhere; }
   .tesela--dice .btn-texto { justify-self: start; color: var(--noche); font-size: 1rem; } .tesela--dice .btn-texto:hover { color: var(--uva); }
@@ -211,7 +213,7 @@
     .puesto__nombre { font-size: min(6.1vw, 2.4rem); } .puesto__que { font-size: 1rem; line-height: 1.25; } .puesto__precio .letrero { font-size: 2.1rem; }
     li:first-child .puesto { min-height: min(108vw, 640px); align-content: end; padding: 0 1.2rem 1.3rem; } li:first-child .puesto__n { left: 0.05em; top: 0.04em; translate: none; font-size: min(74vw, 460px); } li:first-child .puesto__foto { left: auto; bottom: auto; right: 0; top: 3%; translate: none; width: min(74vw, 440px); } li:first-child .puesto__nombre { font-size: min(11vw, 4.4rem); } li:first-child .puesto__que { font-size: 1.1rem; } li:first-child .puesto__precio { position: absolute; right: 1.2rem; bottom: 1.2rem; } li:first-child .puesto__precio .letrero { font-size: 3.5rem; } li:first-child .puesto__tx { padding-right: 5.5rem; }
     .combo__nombre small { display: none; } .tablero__pregunta small { display: block; } .inicio .glosa { text-align: center; }
-    .fiesta { align-items: end; min-height: 86svh; padding: 3rem var(--e-4) 3.4rem; } .fiesta::after { background: linear-gradient(var(--noche), transparent 16%, transparent 34%, rgb(13 9 25 / 0.94) 78%, var(--noche)); }
+    .fiesta { min-height: 0; padding: 2.2rem var(--e-4); } .fiesta__tx { grid-template-columns: minmax(0, 1fr) auto; gap: 0.5rem 1rem; } .fiesta__tx h2 { grid-column: 1 / -1; }
 
     /* el mostrador es una lista: plato a la izquierda, lo que trae a la derecha */
     .mostrador { padding: calc(var(--barra) + 1.2rem) var(--e-4) 2rem; gap: 1.3rem; background: linear-gradient(var(--noche), rgb(13 9 25 / 0.5) 18%, rgb(13 9 25 / 0.55) 84%, var(--noche)), var(--foto-mesa) 50% 70% / auto 150%, var(--noche); }

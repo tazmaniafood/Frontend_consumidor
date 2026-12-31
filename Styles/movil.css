@@ -37,6 +37,7 @@
   .armador .cats { gap: 0.5rem; } .armador .cat { min-height: 58px; padding: 0.45rem 0.8rem; } .armador .cat-em { width: 36px; height: 36px; font-size: 19px; } .armador .cat-tx b { font-size: 1.08rem; } .armador .cat-tx small { font-size: 0.88rem; }
   .armador .salsas__grupo { margin-block: 0.7rem 0.45rem; font-size: 0.98rem; }
   .armador .opts.opts-ex { grid-auto-columns: 104px; gap: 0.5rem; padding-block: 2px; }
+  .armador .opts.opts-ex.opts-sa { grid-auto-columns: 158px; }
   .armador .opts-ex .op { padding: 0.55rem 0.35rem; } .armador .opts-ex .op em { width: 44px; height: 44px; } .armador .opts-ex .op .tx b { font-size: 0.93rem; line-height: 1.15; } .armador .opts-ex .op .pr { font-size: 0.86rem; }
   .pista-desliza { margin: 0 2px 0 0; font-size: 0.85rem; }
   .armador .add, .add { padding-block: 0.6rem calc(0.5rem + env(safe-area-inset-bottom, 0px)); } .add .btn { min-height: 48px; font-size: 1.08rem; }
@@ -59,15 +60,16 @@
   .pie { margin-top: 1.5rem; } .pie__logo { width: 170px; } .pie { padding-top: 1.6rem; }
 
   /* ---------- catering ---------- */
-  .ct-portada { min-height: 74svh; } .ct-portada h1 { font-size: min(11vw, 3.2rem); }
+  #ctForm .ct-idea input { min-height: 50px; } .ct-portada { min-height: 74svh; } .ct-portada h1 { font-size: min(11vw, 3.2rem); }
   .ct-cab h2, .ct-cab .titulo { font-size: 1.75rem; } [data-palabras] { font-size: 1.3rem; }
-  #ctForm .ct-datos { grid-template-columns: 1fr 1fr; gap: 0.75rem; } #ctForm .ct-datos .ck-in { grid-column: auto; gap: 0.3rem; } #ctForm .ct-datos :is(input, textarea) { min-height: 50px; padding: 0.6rem 0.3rem 0.6rem 2.15rem; background-position: 0.55rem 50%; background-size: 19px; letter-spacing: -0.01em; } #ctForm .ct-datos textarea { min-height: 76px; background-position: 0.65rem 0.8rem; } #ctForm .ct-datos .ck-in.ancho { grid-column: 1 / -1; }
+  #ctForm .ct-datos { grid-template-columns: 1fr 1fr; gap: 0.75rem; } #ctForm .ct-datos .ck-in { grid-column: auto; gap: 0.3rem; } #ctForm .ct-datos :is(input, textarea, .ct-fecha) { min-height: 50px; padding: 0.6rem 0.3rem 0.6rem 2.15rem; background-position: 0.55rem 50%; background-size: 19px; letter-spacing: -0.01em; } #ctForm .ct-datos textarea { min-height: 76px; background-position: 0.65rem 0.8rem; } #ctForm .ct-datos .ck-in.ancho { grid-column: 1 / -1; }
 }
 
 /* ---------- landing ---------- */
 @media (max-width: 720px) {
   .inicio { --barra: 92px; }
   .inicio .titulo { font-size: 1.9rem; }
+  .inicio .portada__pide { gap: 0.6rem; width: 100%; } .inicio .portada__pide .portada__btn { flex: 1 1 0; max-width: 220px; padding-inline: 0.5rem; font-size: 1.12rem; white-space: nowrap; } .inicio .portada__chat svg { width: 20px; }
   .inicio .portada__bajada { font-size: 1.2rem; } .inicio .portada__btn { min-height: 54px; padding: 0.35rem 1.7rem 0.25rem; font-size: 1.3rem; } .inicio .portada { --pie: calc(clamp(1.4rem, 4svh, 2.4rem) + 8.4rem); }
 
   /* top 5: el primero acostado como los demás, un poco más alto */
@@ -89,6 +91,6 @@
   .inicio .tesela { padding: 0.8rem; } .inicio .tesela--lema, .inicio .tesela--calle, .inicio .tesela--dice, .inicio .tesela--ven { min-height: 0; grid-row: auto; } .inicio .tesela--lema .plana { font-size: 1.5rem; } .inicio .tesela .tesela__grande { font-size: 1.12rem; }
   .inicio .t-bocado { grid-column: auto; grid-row: span 2; } .inicio :is(.video, .reel) h3, .inicio .t-bocado h3 { font-size: 1.12rem; }
   .inicio .t-salsa { grid-column: 1 / -1; }
-  .inicio .fiesta { min-height: 60svh; padding: 2rem 1rem; } .inicio .fiesta p { font-size: 1.05rem; } .inicio .fiesta .flecha { min-height: 46px; font-size: 1.1rem; }
+  .inicio .fiesta { padding: 1.5rem 1rem; } .inicio .fiesta .titulo { font-size: 1.6rem; } .inicio .fiesta p { font-size: 1rem; } .inicio .fiesta .flecha { min-height: 46px; padding-inline: 1rem; font-size: 1.05rem; }
   .barra-pulgar .btn { min-height: 48px; }
 }
