@@ -47,7 +47,7 @@
 
   let puesta = '', t0 = 0, vista = true, corre = false, mx = 0, my = 0, ax = 0, ay = 0;
   function medir() {
-    const r = Math.min(devicePixelRatio || 1, PERILLAS.nitidez), w = caja.clientWidth, a = caja.clientHeight;
+    const r = Math.min(devicePixelRatio || 1, chico ? 1 : PERILLAS.nitidez), w = caja.clientWidth, a = caja.clientHeight;
     cv.width = w * r; cv.height = a * r; gl.viewport(0, 0, cv.width, cv.height);
     /* mismo encuadre que object-fit: cover y object-position */
     const ri = img.naturalWidth / img.naturalHeight, rc = w / a, ex = Math.min(1, rc / ri), ey = Math.min(1, ri / rc);
@@ -56,12 +56,16 @@
     /* de dónde sube el humo, dentro de la foto (0 a 1): centro x, y, ancho, alto */
     gl.uniform4f(U.plato, 0.5, 0.74, w < a ? 0.16 : 0.34, 0.42); gl.uniform1f(U.humo, PERILLAS.humo);
   }
+  /* en celular la calle se prende y queda como foto: dibujarla sin parar gasta batería y traba el resto */
+  const chico = matchMedia('(max-width: 899px), (pointer: coarse)').matches; let ultimo = 0;
   function cuadro(ms) {
     if (!vista || document.hidden) { corre = false; return; }
+    if (ms - ultimo < 31) return requestAnimationFrame(cuadro); ultimo = ms;
     if (!t0) t0 = ms + (document.documentElement.classList.contains('telon') ? 900 : 0);
     const s = Math.max(0, (ms - t0) / 1000); ax += (mx - ax) * 0.05; ay += (my - ay) * 0.05;
     gl.uniform1f(U.t, s % 600); gl.uniform1f(U.on, Math.min(1, s / PERILLAS.encender)); gl.uniform2f(U.mano, ax, ay); gl.uniform1f(U.lej, Math.min(1, scrollY / innerHeight));
     gl.drawArrays(gl.TRIANGLES, 0, 3); caja.classList.add('viva');
+    if (chico && s > PERILLAS.encender + 1) { corre = false; return; }
     requestAnimationFrame(cuadro);
   }
   const andar = () => { if (!corre && puesta && vista) { corre = true; requestAnimationFrame(cuadro); } };
@@ -71,7 +75,7 @@
     puesta = img.currentSrc; medir(); andar();
   }
   img.addEventListener('load', poner); if (img.complete) poner();
-  addEventListener('resize', () => { if (puesta) medir(); });
+  addEventListener('resize', () => { if (puesta) { medir(); andar(); } });
   addEventListener('visibilitychange', andar);
   if (matchMedia('(pointer: fine)').matches) addEventListener('pointermove', e => { mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5; }, { passive: true });
   cv.addEventListener('webglcontextlost', () => { caja.classList.remove('viva'); vista = false; });

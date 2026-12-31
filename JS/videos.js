@@ -11,23 +11,15 @@
   };
   document.addEventListener('click', e => { const b = e.target.closest('[data-servir]'); if (b) (Combos.alTocar || Combos.marca)(+b.dataset.servir); });
 
-  /* ---------- 2. Videos: se bajan al acercarse y solo corren mientras se ven ----------
-     data-de / data-a (segundos): varios cuadros comparten un mismo archivo y cada uno repite
-     solo su pedazo. */
+  /* ---------- 2. Videos: se bajan al acercarse y solo corren los que más se ven ----------
+     Cada cuadro tiene su propio archivo corto: así repite solo, sin saltar dentro de uno largo. */
   if (!quieto && !navigator.connection?.saveData) {
-    const ojo = new IntersectionObserver(es => es.forEach(({ target: v, isIntersecting }) => {
-      if (!isIntersecting) return v.src && v.pause();
-      if (!v.src) {
-        const de = +v.dataset.de || 0, a = +v.dataset.a || 0; v.src = v.dataset.src; if (!a) v.loop = true;
-        else {
-          v.addEventListener('loadedmetadata', () => { v.currentTime = de; });
-          const vuelve = () => { if (v.currentTime >= a || v.currentTime < de - 0.1) { v.currentTime = de; v.play().catch(() => {}); } };
-          if ('requestVideoFrameCallback' in v) { const paso = () => { vuelve(); v.requestVideoFrameCallback(paso); }; v.requestVideoFrameCallback(paso); } else v.addEventListener('timeupdate', vuelve);
-          v.addEventListener('ended', vuelve);
-        }
-      }
-      v.play().catch(() => {});
-    }), { rootMargin: '15% 0px' });
+    const TOPE = matchMedia('(max-width: 899px)').matches ? 2 : 4; /* cuántos a la vez */
+    const seVe = new Map(), reparte = () => {
+      const orden = [...seVe].filter(([, r]) => r > 0.3).sort((a, b) => b[1] - a[1]).map(([v]) => v), corren = orden.slice(0, TOPE);
+      seVe.forEach((_, v) => { if (corren.includes(v)) { if (!v.src) { v.loop = true; v.src = v.dataset.src; } if (v.paused) v.play().catch(() => {}); } else if (v.src && !v.paused) v.pause(); });
+    };
+    const ojo = new IntersectionObserver(es => { es.forEach(e => seVe.set(e.target, e.intersectionRatio)); reparte(); }, { threshold: [0, 0.31, 0.6, 0.9] });
     document.querySelectorAll('video[data-src]').forEach(v => ojo.observe(v));
   }
 })();

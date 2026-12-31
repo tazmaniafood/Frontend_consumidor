@@ -36,7 +36,7 @@
   .armador .op.cartel { padding: 0.7rem 0.8rem; } .armador .op.cartel em { width: 60px; height: 60px; margin: 0; }
   .armador .cats { gap: 0.5rem; } .armador .cat { min-height: 58px; padding: 0.45rem 0.8rem; } .armador .cat-em { width: 36px; height: 36px; font-size: 19px; } .armador .cat-tx b { font-size: 1.08rem; } .armador .cat-tx small { font-size: 0.88rem; }
   .armador .opts.opts-ex { grid-auto-columns: 104px; gap: 0.5rem; padding-block: 2px; }
-  .armador .opts.opts-ex.opts-sa { grid-auto-columns: 158px; }
+  .armador .opts.opts-ex .ud { width: 34px; height: 34px; font-size: 1.15rem; } .armador .opts.opts-ex .udn { min-width: 1rem; }
   .armador .opts-ex .op { padding: 0.55rem 0.35rem; } .armador .opts-ex .op em { width: 44px; height: 44px; } .armador .opts-ex .op .tx b { font-size: 0.93rem; line-height: 1.15; } .armador .opts-ex .op .pr { font-size: 0.86rem; }
   .pista-desliza { margin: 0 2px 0 0; font-size: 0.85rem; }
   .armador .add, .add { padding-block: 0.6rem calc(0.5rem + env(safe-area-inset-bottom, 0px)); } .add .btn { min-height: 48px; font-size: 1.08rem; }

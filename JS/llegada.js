@@ -12,12 +12,12 @@ const Llegada = (() => {
   });
   const mueve = (caja, k, o) => { const a = caja.animate(k, o); a.id = 'llegada'; return a; };
   let turno = 0;
-  return async (caja, img, src, alt) => {
+  const llega = async (caja, img, src, alt) => {
     const yo = ++turno, primera = caja.classList.contains('por-llegar'), lista = new Image();
     if (img.crossOrigin) lista.crossOrigin = img.crossOrigin; lista.src = src;
-    const espera = [Promise.race([lista.decode().catch(() => {}), new Promise(r => setTimeout(r, 6000))])];
-    if (primera) espera.push(telon()); else if (!quieto) espera.push(mueve(caja, [{ opacity: 1, scale: 1 }, { opacity: 0, scale: 0.97 }], { duration: SALE, easing: 'ease-in', fill: 'forwards' }).finished.catch(() => {}));
-    await Promise.all(espera); if (yo !== turno) return;
+    await Promise.race([lista.decode().catch(() => {}), new Promise(r => setTimeout(r, 6000))]); if (yo !== turno) return;
+    if (primera) await telon(); else if (!quieto) await mueve(caja, [{ opacity: 1, scale: 1 }, { opacity: 0, scale: 0.97 }], { duration: SALE, easing: 'ease-in', fill: 'forwards' }).finished.catch(() => {});
+    if (yo !== turno) return;
     if (img.getAttribute('src') !== src) img.src = src; img.alt = alt;
     await img.decode().catch(() => {}); if (yo !== turno) return;
     const t = getComputedStyle(caja).translate, [x, y = '0px'] = t === 'none' ? ['0px'] : t.split(' ');
@@ -25,4 +25,11 @@ const Llegada = (() => {
     caja.classList.remove('por-llegar');
     caja.getAnimations().filter(a => a.id === 'llegada' && a.effect.getTiming().fill === 'forwards').forEach(a => a.cancel());
   };
+  /* baja las demás fotos una por una, sin prisa, para que al tocarlas ya estén */
+  llega.luego = (fotos, cors) => {
+    if (navigator.connection?.saveData) return;
+    const cola = [...new Set(fotos.filter(Boolean))], otra = () => { const f = cola.shift(); if (!f) return; const im = new Image(); if (cors) im.crossOrigin = cors; im.fetchPriority = 'low'; im.onload = im.onerror = () => setTimeout(otra, 150); im.src = f; };
+    const ya = () => setTimeout(otra, 2500); document.readyState === 'complete' ? ya() : addEventListener('load', ya, { once: true });
+  };
+  return llega;
 })();

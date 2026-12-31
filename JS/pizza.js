@@ -67,14 +67,11 @@ const ico=e=>{if(e.startsWith('pz:')){const i=Piezas.icono(e.slice(3),1);i.class
 const mark=(o,v)=>{o.el.classList.toggle('on',v);o.el.setAttribute('aria-pressed',v)};
 const reduce=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* Precarga las fotos: la que exista se marca ok y aparece como miniatura en su botón */
-const thumb=src=>{const i=new Image();i.src=src;i.alt='';return i};
-G.base.forEach(o=>{
-  if(!o.img)return;
-  const im=new Image();
-  im.onload=()=>{o.ok=true;o.el.querySelector('em').replaceChildren(thumb(o.img));paint()};
-  im.src=o.img;
-});
+/* Las miniaturas ya vienen en el HTML (una sola hoja, .mini). Aquí solo se baja la foto escogida;
+   las demás, de a una y cuando la página está desocupada. */
+G.base.forEach(o=>{o.ok=!!o.img});
+$('#pzImg').addEventListener('error',()=>$('#pz').classList.remove('has-img'));
+Llegada.luego(G.base.map(o=>o.img));
 
 /* ---------- Pizza entera ---------- */
 let shown='';

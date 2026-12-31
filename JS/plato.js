@@ -10,7 +10,7 @@ const fresh=()=>({base:0,ex:[],sa:[],q:1});
 let s=fresh(),shown='';
 const price=()=>G.base[s.base].p+s.ex.reduce((t,i)=>t+G.ex[i].p,0)+s.sa.reduce((t,i)=>t+G.sa[i].p,0);
 const mark=(o,v)=>{o.el.classList.toggle('on',v);o.el.setAttribute('aria-pressed',v)};
-G.base.forEach(o=>{if(!o.img)return;const im=new Image();im.crossOrigin='anonymous';im.src=o.img;im.alt='';const l=o.lleva.includes('Camarones')&&window.Piezas?[Piezas.icono('Camarones',1)]:[];o.el.querySelector('em').replaceChildren(im,...l)});
+Llegada.luego(G.base.map(o=>o.img),'anonymous');
 const cuenta=(a,L)=>Uds.uniq(a).map(i=>[L[i].n,Uds.cnt(a,i)]);
 function paint(){
   const b=G.base[s.base],img=$('#pzImg');
