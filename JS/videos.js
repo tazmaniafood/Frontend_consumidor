@@ -23,8 +23,11 @@
       const orden = [...seVe].filter(([, r]) => r > 0.3).sort((a, b) => b[1] - a[1]).map(([v]) => v); corren = orden.slice(0, TOPE);
       seVe.forEach((_, v) => { if (corren.includes(v)) { trae(v); if (v.paused) arranca(v); } else if (v.src && !v.paused) v.pause(); });
     };
-    const ojo = new IntersectionObserver(es => { es.forEach(e => seVe.set(e.target, e.intersectionRatio)); reparte(); }, { threshold: [0, 0.31, 0.6, 0.9] });
-    const cerca = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { trae(e.target); cerca.unobserve(e.target); } }), { rootMargin: '60% 0px' });
-    document.querySelectorAll('video[data-src]').forEach(v => { ojo.observe(v); cerca.observe(v); });
+    /* preparar un video cuesta: se hace cuando el scroll descansa, nunca mientras la página se mueve. Mientras tanto
+       se ve su foto. Los que salen de la pantalla sí se pausan de una vez. */
+    let quieta = 0; const despues = () => { clearTimeout(quieta); quieta = setTimeout(reparte, 170); };
+    addEventListener('scroll', despues, { passive: true });
+    const ojo = new IntersectionObserver(es => { es.forEach(e => { seVe.set(e.target, e.intersectionRatio); if (!e.isIntersecting && e.target.src) e.target.pause(); }); despues(); }, { threshold: [0, 0.31, 0.6, 0.9] });
+    document.querySelectorAll('video[data-src]').forEach(v => { ojo.observe(v); });
   }
 })();
