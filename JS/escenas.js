@@ -58,12 +58,19 @@
   }
   const saltarA = k => { corriendo?.kill(); corriendo = null; actual = meta = k; tl.time(k); pintar(); Combos.marca(k); };
   if (matchMedia('(max-width: 720px)').matches) {
-    /* En celular la página baja libre: los combos se pasan de lado con el dedo o tocando el nombre */
-    const pasa = k => { meta = gsap.utils.clamp(0, N - 1, k); avanzar(); };
+    /* En celular la vitrina se queda fija mientras se baja y el scroll del propio teléfono decide el combo:
+       nada lo frena ni lo secuestra. Las tres paradas (.parada, scroll-snap en movil.css) hacen que cada
+       deslizón pare en un combo. También se pasan de lado con el dedo o tocando el nombre. */
+    for (let k = 0; k < N; k++) { const p = document.createElement('i'); p.className = 'parada'; p.style.setProperty('--k', k); p.setAttribute('aria-hidden', 'true'); vit.append(p); }
+    const tope = () => $('.carpa').offsetHeight, ini = () => vit.getBoundingClientRect().top + scrollY - tope(), largo = () => vit.offsetHeight - marco.offsetHeight, sitio = k => ini() + largo() * k / (N - 1);
+    const cual = () => gsap.utils.clamp(0, N - 1, Math.round((scrollY - ini()) / largo() * (N - 1)));
+    const mira = () => { const k = cual(); if (k === meta) return; meta = k; avanzar(); };
+    addEventListener('scroll', mira, { passive: true });
+    const ir = (k, suave = 'smooth') => scrollTo({ top: sitio(gsap.utils.clamp(0, N - 1, k)), behavior: suave });
     let x0 = 0, yy = 0;
     marco.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; yy = e.touches[0].clientY; }, { passive: true });
-    marco.addEventListener('touchend', e => { const t = e.changedTouches[0], dx = x0 - t.clientX; if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(yy - t.clientY) * 1.4) pasa(meta + Math.sign(dx)); }, { passive: true });
-    pintar(); Combos.alTocar = pasa; window.PaloFilo = { sirve: saltarA };
+    marco.addEventListener('touchend', e => { const t = e.changedTouches[0], dx = x0 - t.clientX; if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(yy - t.clientY) * 1.4) ir(meta + Math.sign(dx)); }, { passive: true });
+    pintar(); mira(); Combos.alTocar = k => ir(k); window.PaloFilo = { sirve: k => { ir(k, 'instant'); saltarA(k); } };
   } else {
   const st = ScrollTrigger.create({
     trigger: vit, start: () => 'top ' + $('.carpa').offsetHeight, end: () => '+=' + (vit.offsetHeight - marco.offsetHeight),
