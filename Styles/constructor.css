@@ -36,8 +36,7 @@
   .spin > img { opacity: 0; transition: opacity 0.35s; }
   .pz.has-img .spin > img { opacity: 1; }
   .pz.has-img .pz-base { opacity: 0; }
-  .spin > img.swap { animation: llega 0.5s var(--rebote); }
-  @keyframes llega { from { transform: scale(0.82) rotate(-20deg); opacity: 0.2; } }
+  .por-llegar { opacity: 0; } /* la muestra JS/llegada.js cuando la foto está lista */
   /* pizza en blanco mientras no hay foto: la base de queso real */
   .pz-base { background: url("../IMG/Pizzas/base-queso.webp") center / contain no-repeat; transition: opacity 0.35s; }
 
@@ -129,9 +128,9 @@
   .seg .op.on .pr { color: color-mix(in srgb, var(--noche) 75%, transparent); }
   .opts-size .op { grid-template-columns: auto auto; grid-template-areas: "em tx"; align-items: center; justify-content: center; gap: 0 0.45rem; }
   .opts-size .op em { display: block; grid-area: em; border-radius: 50%; background: url("../IMG/Pizzas/base-queso.webp") center / cover; border: 2px solid var(--noche); box-shadow: 0 0 0 1.5px var(--linea-fuerte); }
-  .opts-size .op:nth-of-type(1) em { width: 16px; height: 16px; }
-  .opts-size .op:nth-of-type(2) em { width: 21px; height: 21px; }
-  .opts-size .op:nth-of-type(3) em { width: 26px; height: 26px; }
+  .opts-size .op[data-i="2"] em { width: 28px; height: 28px; } /* familiar, la más grande */
+  .opts-size .op[data-i="1"] em { width: 21px; height: 21px; }
+  .opts-size .op[data-i="0"] em { width: 15px; height: 15px; }
   .opts-size .op.on em { box-shadow: 0 0 0 1.5px var(--noche); }
   @media (max-width: 440px) { .opts-size .op em { display: none; } .opts-size .op { grid-template-columns: auto; grid-template-areas: "tx"; } }
 
@@ -197,7 +196,7 @@
   .opts-base .op.cartel.on { border-style: solid; }
 
   /* Toppings por categoría */
-  .tp { display: grid; gap: var(--e-3); }
+  .tp, .sl { display: grid; gap: var(--e-3); }
   .cats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: var(--e-3); }
   .cat {
     position: relative; display: flex; align-items: center; gap: var(--e-3); min-height: 88px; text-align: left; cursor: pointer;
@@ -321,9 +320,6 @@
   .tp.all .udn { color: var(--crema); }
 
   /* Salsas en dos grupos */
-  .salsas__grupo { display: flex; align-items: center; gap: var(--e-3); margin: var(--e-2) 0 var(--e-3); font-size: 0.95rem; color: var(--crema); }
-  .salsas__grupo::after { content: ""; flex: 1; height: 2px; border-radius: 2px; background: var(--mango); }
-  .opts-sa + .salsas__grupo { margin-top: var(--e-5); }
 
   /* Tamaño y borde: etiqueta arriba, en crema */
   .bordes__label { color: var(--crema); }
@@ -374,7 +370,7 @@
   .armador__grid { grid-template-columns: minmax(0, 1fr); }
   @media (min-width: 900px) { .armador__grid { grid-template-columns: minmax(340px, 460px) minmax(0, 1fr); } }
   .steps, .step, .tp, .catpanel { min-width: 0; max-width: 100%; }
-  .tp { grid-template-columns: minmax(0, 1fr); }
+  .tp, .sl { grid-template-columns: minmax(0, 1fr); min-width: 0; }
   .opts-ex { width: 100%; min-width: 0; }
 }
 @layer components {
@@ -633,7 +629,6 @@
 @layer components {
   .armador .step > h3 { font-size: clamp(1.75rem, 1.3rem + 1.5vw, 2.6rem); line-height: 1; margin-bottom: var(--e-5); } .armador .step > h3 > i { font-size: 0.72em; }
   .armador .step > h3 { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.3rem 0.7rem; } .armador .step > h3 small { grid-column: 2; }
-  .armador .salsas__grupo { font-size: clamp(1.1rem, 1rem + 0.4vw, 1.35rem); }
   .armador .opts-base .op:not(.cartel) { grid-template-columns: 84px minmax(0, 1fr) auto; grid-template-rows: auto auto auto; grid-template-areas: "em tx pr" "em ver ver" "lleva lleva lleva"; align-content: center; row-gap: 0.3rem; padding: 0.9rem 1rem; }
   .armador .opts-base .op:not(.cartel) em { width: 84px; height: 84px; margin: 0; } .armador .opts-base .op:not(.cartel) .tx { align-self: end; }
   .armador .opts-base .op:not(.cartel) .tx b { font-size: 1.25rem; line-height: 1.1; }
@@ -659,3 +654,5 @@
   .armador .opts.opts-ex.opts-sa .prud { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 0.4rem; } .armador .opts.opts-ex.opts-sa .prud .pr { font-size: 0.92rem; white-space: nowrap; }
   .armador .opts.opts-ex.opts-sa .uds { flex: none; width: auto; } .armador .opts.opts-ex.opts-sa .ud { width: 32px; height: 32px; font-size: 1.1rem; } .armador .opts.opts-ex.opts-sa .udn { flex: none; min-width: 1.5rem; font-size: 1rem; }
 }
+/* salsas en dos botones, como Proteínas y Vegetales: mango las de la casa, uva clara las tradicionales */
+@layer components { .cat-casa { --n: var(--mango); } .cat-trad { --n: #BC92FF; } .sl .cat-em img { width: 74%; height: 74%; } .armador .sl .cat-tx b { white-space: normal; line-height: 1.05; } }

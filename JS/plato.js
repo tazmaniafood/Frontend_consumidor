@@ -17,8 +17,7 @@ function paint(){
   G.base.forEach((o,i)=>mark(o,s.base===i));
   G.ex.forEach((o,i)=>{const c=Uds.cnt(s.ex,i);mark(o,c>0);Uds.paint(o.el,c)});
   G.sa.forEach((o,i)=>{const c=Uds.cnt(s.sa,i);mark(o,c>0);Uds.paint(o.el,c)});
-  if(shown!==b.img){img.src=b.img;shown=b.img}
-  img.alt=b.full;
+  if(shown!==b.img){shown=b.img;Llegada($('#pz'),img,b.img,b.full)}
   window.Iso?.poner({ex:cuenta(s.ex,G.ex),lleva:b.lleva});
   window.Chorro?.poner(cuenta(s.sa,G.sa));
   const t=price();

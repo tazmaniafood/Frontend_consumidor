@@ -6,8 +6,8 @@
 const $$=(s,r=document)=>[...r.querySelectorAll(s)];
 
 /* ---------- 1) Categorías de toppings ---------- */
-const tp=document.querySelector('.tp');
-if(tp){
+/* .tp = toppings, .sl = salsas: cada bloque abre y cierra por su cuenta */
+$$('.tp, .sl').forEach(tp=>{
   const cats=tp.querySelector('.cats'),panels=$$('.catpanel',tp),single=panels.length===1;
   const show=c=>{
     cats.hidden=!!c||single;
@@ -29,7 +29,7 @@ if(tp){
   /* corre después del script de la página, cuando ya se marcaron las opciones */
   document.addEventListener('click',e=>{setTimeout(count);if(e.target.id==='addBtn')setTimeout(()=>show(null))});
   show(null);count();
-}
+});
 
 /* ---------- 2) "Ingredientes": despliega lo que lleva la especialidad sin escogerla ---------- */
 const abrirVer=v=>{const o=v.getAttribute('aria-expanded')!=='true',op=v.closest('.op');v.setAttribute('aria-expanded',o);op.querySelector('.lleva').hidden=!o;op.classList.toggle('abierta',o);v.textContent=o?'Ocultar':'Ingredientes'};

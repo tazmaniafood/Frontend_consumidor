@@ -87,10 +87,10 @@ function drawPizza(){
   box.replaceChildren(...capas(p).map(im=>{const ya=old.get(im.dataset.k);if(!ya)im.style.animationDelay=tarda+'ms';return ya||im}));
   drawTops(b.custom?sinCapa(p):[]);
   if(b.ok&&shown!==b.img){
-    img.src=b.img;img.alt='Pizza '+b.n;shown=b.img;
-    img.classList.remove('swap');void img.offsetWidth;img.classList.add('swap');
+    shown=b.img;Llegada($('.spin'),img,b.img,'Pizza '+b.n);
   }
-  if(!b.ok){img.removeAttribute('src');img.alt='';shown=''}
+  /* sin foto todavía: si a los 7 s no ha llegado, se deja ver la pizza en blanco */
+  if(!b.ok){shown='';setTimeout(()=>$('.spin').classList.remove('por-llegar'),7000)}
 }
 /* Pizza a tu gusto: los ingredientes elegidos se reparten en espiral sobre la pizza en blanco */
 function drawTops(list){

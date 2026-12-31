@@ -17,5 +17,6 @@
     f.classList.toggle('al-final', f.scrollLeft >= max - 4);
   };
   filas.forEach(f => { estado(f); f.addEventListener('scroll', () => estado(f), { passive: true }); });
-  addEventListener('resize', () => filas.forEach(estado));
+  /* también cuando la fila se abre, porque escondida no tiene ancho */
+  const ojo = new ResizeObserver(es => es.forEach(e => estado(e.target))); filas.forEach(f => ojo.observe(f));
 })();

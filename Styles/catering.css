@@ -10,7 +10,7 @@
   .ct-portada video { position: absolute; inset: 0; z-index: -2; width: 100%; height: 108%; object-fit: cover; }
   .ct-portada::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, var(--noche), rgb(13 9 25 / 0.7) 26%, transparent 62%); }
   .ct-portada__tx { display: grid; gap: clamp(1rem, 2.6svh, 1.8rem); } .ct-portada__baja { display: flex; align-items: center; justify-content: space-between; gap: 1.2rem 3rem; }
-  .ct-portada h1 { font-size: min(8vw, 8.6rem, 22svh); line-height: 0.94; color: var(--mango); text-shadow: 0.05em 0.06em 0 var(--noche); white-space: nowrap; } .ct-portada h1 span { display: inline-block; }
+  .ct-portada h1 { font-size: min(calc((100vw - 2 * var(--lado) - 1rem) / 11.9), 22svh); /* 11.9 = lo que mide la frase en letras: siempre cabe entre los márgenes */ line-height: 0.94; color: var(--mango); text-shadow: 0.05em 0.06em 0 var(--noche); white-space: nowrap; } .ct-portada h1 span { display: inline-block; }
   .ct-portada p { font-weight: 700; font-size: clamp(1.15rem, 0.95rem + 0.55vw, 1.5rem); line-height: 1.4; text-wrap: pretty; }
   .flecha { display: inline-flex; align-items: center; justify-content: center; min-height: 66px; color: var(--noche); font: 400 clamp(1.35rem, 1.1rem + 0.6vw, 1.8rem)/1 var(--f-letrero); text-transform: uppercase; letter-spacing: 0.02em; text-decoration: none; } .flecha:focus-visible { outline: 3px solid var(--crema); outline-offset: 4px; }
   .glosa { font-weight: 700; font-size: clamp(1.1rem, 0.95rem + 0.45vw, 1.45rem); color: var(--texto-2); }
