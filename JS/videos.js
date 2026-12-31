@@ -15,11 +15,16 @@
      Cada cuadro tiene su propio archivo corto: así repite solo, sin saltar dentro de uno largo. */
   if (!quieto && !navigator.connection?.saveData) {
     const TOPE = matchMedia('(max-width: 899px)').matches ? 2 : 4; /* cuántos a la vez */
+    const trae = v => { if (!v.src) { v.loop = true; v.preload = 'auto'; v.src = v.dataset.src; } };
+    /* arrancan de a uno, con un respiro entre ellos, para que no se junten y la página no se frene */
+    let ultimo = 0; const arranca = v => { const t = Math.max(0, ultimo + 220 - performance.now()); ultimo = performance.now() + t; setTimeout(() => { if (corren.includes(v)) v.play().catch(() => {}); }, t); };
+    let corren = [];
     const seVe = new Map(), reparte = () => {
-      const orden = [...seVe].filter(([, r]) => r > 0.3).sort((a, b) => b[1] - a[1]).map(([v]) => v), corren = orden.slice(0, TOPE);
-      seVe.forEach((_, v) => { if (corren.includes(v)) { if (!v.src) { v.loop = true; v.src = v.dataset.src; } if (v.paused) v.play().catch(() => {}); } else if (v.src && !v.paused) v.pause(); });
+      const orden = [...seVe].filter(([, r]) => r > 0.3).sort((a, b) => b[1] - a[1]).map(([v]) => v); corren = orden.slice(0, TOPE);
+      seVe.forEach((_, v) => { if (corren.includes(v)) { trae(v); if (v.paused) arranca(v); } else if (v.src && !v.paused) v.pause(); });
     };
     const ojo = new IntersectionObserver(es => { es.forEach(e => seVe.set(e.target, e.intersectionRatio)); reparte(); }, { threshold: [0, 0.31, 0.6, 0.9] });
-    document.querySelectorAll('video[data-src]').forEach(v => ojo.observe(v));
+    const cerca = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { trae(e.target); cerca.unobserve(e.target); } }), { rootMargin: '60% 0px' });
+    document.querySelectorAll('video[data-src]').forEach(v => { ojo.observe(v); cerca.observe(v); });
   }
 })();

@@ -1,7 +1,7 @@
 /* Compartido por pizza, salchipapas y mazorcada.
    1) Toppings por categoría: primero se elige Proteínas o Vegetales, luego los toppings,
       y "‹ Volver" regresa a las categorías. Cada categoría muestra cuántos van elegidos.
-   2) Botón "Ingredientes" de cada especialidad. */
+   2) Ventanita "Ingredientes" de cada especialidad. */
 (()=>{
 const $$=(s,r=document)=>[...r.querySelectorAll(s)];
 
@@ -31,9 +31,38 @@ $$('.tp, .sl').forEach(tp=>{
   show(null);count();
 });
 
-/* ---------- 2) "Ingredientes": despliega lo que lleva la especialidad sin escogerla ---------- */
-const abrirVer=v=>{const o=v.getAttribute('aria-expanded')!=='true',op=v.closest('.op');v.setAttribute('aria-expanded',o);op.querySelector('.lleva').hidden=!o;op.classList.toggle('abierta',o);v.textContent=o?'Ocultar':'Ingredientes'};
-['click','keydown'].forEach(ev=>document.addEventListener(ev,e=>{const v=e.target.closest?.('.ver');if(!v||(ev==='keydown'&&e.key!=='Enter'&&e.key!==' '))return;e.preventDefault();e.stopPropagation();abrirVer(v)},true));
+/* ---------- 2) "Ingredientes": una ventanita junto al botón, sin escoger la especialidad ----------
+   La lista vive en el HTML (.lleva i, con su emoji en data-e). La ventanita es una sola, flota sobre
+   la página sin oscurecerla ni mover la tarjeta, y se cierra al tocar afuera, con Esc o al bajar. */
+const vent=document.createElement('div');vent.className='ings';vent.hidden=true;vent.setAttribute('role','dialog');document.body.append(vent);
+let deQuien=null;
+const cerrar=()=>{if(!deQuien)return;deQuien.setAttribute('aria-expanded','false');deQuien=null;vent.hidden=true};
+const abrirVer=v=>{
+  if(deQuien===v)return cerrar();
+  cerrar();deQuien=v;v.setAttribute('aria-expanded','true');
+  const op=v.closest('.op'),t=document.createElement('b'),ul=document.createElement('ul');
+  t.textContent=op.querySelector('.tx b').textContent;ul.setAttribute('role','list');
+  $$('.lleva i',op).forEach(i=>{const li=document.createElement('li'),e=document.createElement('span'),d=i.dataset.e||'';e.setAttribute('aria-hidden','true');
+    if(d.startsWith('img:')){const im=new Image();im.src=d.slice(4);im.alt='';e.append(im)}else e.textContent=d;li.append(e,i.textContent);ul.append(li)});
+  vent.replaceChildren(t,ul);vent.setAttribute('aria-label',t.textContent);vent.classList.toggle('ancha',ul.children.length>5);vent.hidden=false;
+  const q=v.getBoundingClientRect();sitio={x0:q.left,y0:q.top};ubicar();
+};
+let sitio={x0:0,y0:0};
+function ubicar(){
+  const v=deQuien;
+  /* debajo del botón; si no cabe, encima. El piquito siempre apunta al botón */
+  const r=v.getBoundingClientRect(),w=vent.offsetWidth,h=vent.offsetHeight,barra=document.querySelector('.add')?.getBoundingClientRect(),piso=barra&&barra.top<innerHeight&&barra.left<r.right?barra.top:innerHeight;
+  const x=Math.max(10,Math.min(r.left+r.width/2-w/2,innerWidth-w-10)),arriba=r.bottom+10+h>piso-6&&r.top-h-10>(document.querySelector('.carpa')?.offsetHeight||0);
+  vent.style.left=x+'px';vent.style.top=(arriba?r.top-h-10:r.bottom+10)+'px';vent.classList.toggle('arriba',arriba);vent.style.setProperty('--pico',Math.max(18,Math.min(r.left+r.width/2-x,w-18))+'px');
+}
+['click','keydown'].forEach(ev=>document.addEventListener(ev,e=>{
+  if(ev==='keydown'&&e.key==='Escape')return cerrar();
+  const v=e.target.closest?.('.ver');
+  if(!v){if(ev==='click'&&!e.target.closest?.('.ings'))cerrar();return}
+  if(ev==='keydown'&&e.key!=='Enter'&&e.key!==' ')return;
+  e.preventDefault();e.stopPropagation();abrirVer(v)},true));
+/* al bajar: si el botón apenas se corrió, la ventanita lo sigue; si se fue, se cierra */
+document.addEventListener('scroll',()=>{if(!deQuien)return;const r=deQuien.getBoundingClientRect();Math.hypot(r.left-sitio.x0,r.top-sitio.y0)>60?cerrar():ubicar()},{capture:true,passive:true});addEventListener('resize',cerrar);
 document.addEventListener('keyup',e=>{if(e.key===' '&&e.target.closest?.('.ver'))e.preventDefault()},true);
 
 /* ---------- 3) Cualquier cambio de topping o salsa sube la página hasta el plato ----------

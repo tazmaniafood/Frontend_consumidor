@@ -30,7 +30,6 @@
   .armador .opts-base { grid-auto-columns: 37%; gap: 0.55rem; margin-top: -6px; padding: 8px 12px 0.6rem 2px; }
   .armador .opts-base .op:not(.cartel) { padding: 0.7rem 0.4rem 0.3rem; border-radius: 14px; } .armador .opts-base .op:not(.cartel) em { width: 74px; height: 74px; margin-bottom: 0.35rem; box-shadow: none; }
   .armador .opts-base .op:not(.cartel) .tx b { font-size: 1.02rem; } .armador .opts-base .op .pr { padding: 0.2rem 0.6rem; font-size: 0.98rem; } .armador .opts-base .ver { min-height: 38px; font-size: 0.88rem; }
-  .armador .opts-base .lleva { gap: 0.2rem; } .armador .opts-base .lleva i { padding: 0.15rem 0.4rem; font-size: 0.82rem; }
   .armador--iso .opts-base { grid-auto-columns: 45%; }
   .armador--iso .opts-base > .op:only-child { padding: 0.7rem; }
   .armador .op.cartel { padding: 0.7rem 0.8rem; } .armador .op.cartel em { width: 60px; height: 60px; margin: 0; }

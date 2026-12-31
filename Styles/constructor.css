@@ -636,17 +636,22 @@
   .ver::after { content: ""; width: 8px; height: 8px; border: solid currentColor; border-width: 0 3px 3px 0; rotate: 45deg; translate: 0 -2px; transition: rotate 0.25s var(--ease); } .ver[aria-expanded="true"]::after { rotate: 225deg; translate: 0 2px; }
   .ver:hover { text-decoration: underline; text-underline-offset: 4px; } .ver:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 4px; }
   .op.on .ver { color: var(--noche); }
-  .lleva { grid-area: lleva; display: flex; flex-wrap: wrap; gap: 0.35rem; padding-top: 0.5rem; } .lleva[hidden] { display: none; }
-  .lleva i { padding: 0.32rem 0.65rem; border-radius: 6px; background: var(--sup-3); color: var(--crema); font: 700 0.95rem/1.2 var(--f-texto); } .op.on .lleva i { background: rgb(13 9 25 / 0.14); color: var(--noche); }
+  .lleva { display: none; } /* la lista se muestra en la ventanita .ings */
   @media (max-width: 899px) {
     .armador .opts-base { grid-auto-columns: min(66%, 250px); }
     .armador .opts-base .op:not(.cartel) { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto auto 1fr; grid-template-areas: "em" "tx" "pr" "ver" "lleva"; justify-items: center; align-content: start; padding: 1.1rem 0.8rem 0.7rem; }
     .armador .opts-base .op:not(.cartel) em { width: 116px; height: 116px; margin-bottom: 0.4rem; } .armador .opts-base .op:not(.cartel) .pr { margin-top: 0.2rem; }
-    .armador .ver { justify-self: center; min-height: 44px; } .armador .lleva { justify-content: center; align-content: start; padding-bottom: 0.4rem; }
+    .armador .ver { justify-self: center; min-height: 44px; }
   }
 }
 
 /* salsas en dos botones, como Proteínas y Vegetales: mango las de la casa, uva clara las tradicionales */
 @layer components { .cat-casa { --n: var(--mango); } .cat-trad { --n: #BC92FF; } .sl .cat-em img { width: 74%; height: 74%; } .armador .sl .cat-tx b { white-space: normal; line-height: 1.05; } }
 /* miniaturas de las especialidades: todas en una sola hoja de 6 x 3 */
-@layer components { .mini { display: block; width: 100%; height: 100%; background: url("https://d2ol7oe51mr4n9.cloudfront.net/user_3O5JYrC8dETzxDj2P7PF1ITkvZV/9514dd3f-4858-4650-b60f-7b882e30c1a2.webp") calc(var(--x) * 20%) calc(var(--y) * 50%) / 600% 300% no-repeat; } .armador--iso .opts-base .mini { transform: scale(1.12); } }
+@layer components { .mini { display: block; width: 100%; height: 100%; background: url("https://d2ol7oe51mr4n9.cloudfront.net/user_3O5JYrC8dETzxDj2P7PF1ITkvZV/bf630e4d-27a5-48bd-a18d-ee84f1fa172e.webp") calc(var(--x) * 20%) calc(var(--y) * 50%) / 600% 300% no-repeat; } .armador--iso .opts-base .mini { transform: scale(1.12); } }
+/* ventanita de ingredientes: chiquita, pegada al botón, con el emoji al lado de cada uno */
+.ings { position: fixed; z-index: 45; width: max-content; max-width: min(340px, calc(100vw - 20px)); padding: 0.75rem 0.9rem 0.8rem; border: 1.5px solid var(--linea-fuerte); border-radius: 14px; background: #2A1650; color: var(--crema); box-shadow: 0 14px 34px rgb(5 3 10 / 0.55); transform-origin: var(--pico) 0; animation: ings 0.18s var(--ease); } .ings[hidden] { display: none; }
+.ings::before { content: ""; position: absolute; left: var(--pico); top: -7px; width: 12px; height: 12px; translate: -50% 0; rotate: 45deg; border: solid var(--linea-fuerte); border-width: 1.5px 0 0 1.5px; background: inherit; } .ings.arriba { transform-origin: var(--pico) 100%; } .ings.arriba::before { top: auto; bottom: -7px; rotate: 225deg; }
+.ings b { display: block; margin-bottom: 0.5rem; color: var(--mango); font: 900 1rem/1.15 var(--f-texto); } .ings ul { display: grid; gap: 0.32rem 1.1rem; margin: 0; padding: 0; list-style: none; } .ings.ancha ul { grid-template-columns: auto auto; }
+.ings li { display: grid; grid-template-columns: 1.5em minmax(0, 1fr); align-items: center; gap: 0.45rem; font: 700 0.98rem/1.2 var(--f-texto); } .ings li span { display: grid; place-items: center; font-size: 1.15em; line-height: 1; } .ings li img { width: 1.25em; height: 1.25em; object-fit: contain; }
+@keyframes ings { from { opacity: 0; scale: 0.94; } }
