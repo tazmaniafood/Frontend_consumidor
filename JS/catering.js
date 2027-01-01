@@ -23,12 +23,12 @@
     tipo: () => f.tipo.value ? '' : tx('Escoge qué celebran', 'Choose the occasion'),
     idea: () => otro() && !v('idea') ? tx('Cuéntanos qué evento es', 'Tell us what the event is') : '',
     fecha: () => !v('fecha') ? tx('Pon la fecha, así sea aproximada', 'Add a date, even a rough one') : v('fecha') < iso ? tx('Esa fecha ya pasó', 'That date has passed') : '',
-    ciudad: () => v('ciudad') ? '' : tx('Escribe la ciudad', 'Enter the city'), nombre: () => v('nombre') ? '' : tx('Escribe tu nombre', 'Enter your name'),
+    ciudad: () => v('ciudad') ? '' : tx('Escribe la ciudad', 'Enter the city'), direccion: () => v('direccion') ? '' : tx('Escribe la dirección. Si aún no la tienes, pon la zona', 'Enter the address. If you don’t have it yet, the area is fine'), nombre: () => v('nombre') ? '' : tx('Escribe tu nombre', 'Enter your name'),
     cel: () => { const s = v('cel'), n = Checkout.digitos(s).length; return !s ? tx('Escribe tu celular', 'Enter your phone number') : (s.startsWith('+') && !/^\+1/.test(s) ? n >= 8 : n === 10) ? '' : tx('Deben ser 10 números. Si no es de EE. UU., empieza con +', 'It should have 10 digits. Outside the US, start with +'); },
   };
   const revisar = k => { const m = REGLAS[k](), p = $('ct-' + k + '-e'), i = $('ct-' + k); p.textContent = m; p.hidden = !m; if (i) { i.setAttribute('aria-invalid', !!m); i.closest('.ck-in').classList.toggle('mal', !!m); } return !m; };
 
-  f.ciudad.placeholder = 'San José'; f.idea.placeholder = tx('Un grado, un bautizo, un torneo…', 'A graduation, a christening, a tournament…'); f.nombre.placeholder = tx('Tu nombre', 'Your name'); f.nota.placeholder = tx('Hora, lugar, alergias…', 'Time, place, allergies…');
+  f.ciudad.placeholder = 'San José'; f.direccion.placeholder = tx('Calle y número, o el nombre del lugar', 'Street and number, or the venue’s name'); f.idea.placeholder = tx('Un grado, un bautizo, un torneo…', 'A graduation, a christening, a tournament…'); f.nombre.placeholder = tx('Tu nombre', 'Your name'); f.nota.placeholder = tx('Hora, lugar, alergias…', 'Time, place, allergies…');
   papel();
   f.addEventListener('input', e => { const i = e.target; if (i.name === 'gente') gente(); papel(); if (i.name === 'cel' && i.selectionStart === i.value.length && e.inputType !== 'deleteContentBackward') i.value = Checkout.bonito(i.value); if (REGLAS[i.name] && !$('ct-' + i.name + '-e').hidden) revisar(i.name); });
   f.addEventListener('focusout', e => { if ($('ct-' + e.target.name) && REGLAS[e.target.name] && e.target.value) revisar(e.target.name); });
@@ -73,6 +73,26 @@
     cartel();
   }
 
+  /* ciudades del Área de la Bahía: sugiere mientras se escribe, sin la lista del navegador. Se puede escribir otra. */
+  {
+    const C = 'San José|San Francisco|Oakland|Fremont|Santa Clara|Sunnyvale|Milpitas|Mountain View|Palo Alto|Hayward|San Mateo|Redwood City|Daly City|Berkeley|Concord|Richmond|Antioch|Vallejo|Fairfield|Santa Rosa|Napa|San Rafael|Novato|Petaluma|Walnut Creek|Pleasanton|Livermore|Dublin|San Ramon|Danville|Union City|Newark|San Leandro|Alameda|Castro Valley|Campbell|Cupertino|Los Gatos|Saratoga|Los Altos|Morgan Hill|Gilroy|Menlo Park|East Palo Alto|San Carlos|Belmont|Foster City|Burlingame|Millbrae|San Bruno|South San Francisco|Pacifica|Half Moon Bay|Pittsburg|Brentwood|Martinez|Pleasant Hill|Emeryville|Mill Valley|Vacaville'.split('|');
+    const i = f.ciudad, l = $('ctCiudades'), llano = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); let k = -1, ve = [];
+    const cierra = () => { l.hidden = true; k = -1; i.setAttribute('aria-expanded', 'false'); i.removeAttribute('aria-activedescendant'); };
+    const marca = () => [...l.children].forEach((o, n) => { o.setAttribute('aria-selected', n === k); if (n === k) { i.setAttribute('aria-activedescendant', o.id); l.scrollTop = Math.max(0, o.offsetTop - 60); } });
+    const abre = () => {
+      const q = llano(i.value.trim()); ve = (q ? [...C.filter(c => llano(c).startsWith(q)), ...C.filter(c => !llano(c).startsWith(q) && llano(c).includes(' ' + q))] : C.slice(0, 8)).slice(0, 8);
+      if (!ve.length || (ve.length === 1 && llano(ve[0]) === q)) return cierra();
+      k = -1; l.innerHTML = ve.map((c, n) => `<li role="option" id="ctC${n}" aria-selected="false">${c}</li>`).join(''); l.hidden = false; i.setAttribute('aria-expanded', 'true');
+    };
+    const pone = c => { i.value = c; cierra(); papel(); revisar('ciudad'); };
+    i.addEventListener('focus', abre); i.addEventListener('input', abre); i.addEventListener('blur', () => setTimeout(cierra, 120));
+    l.addEventListener('pointerdown', e => e.preventDefault()); l.addEventListener('click', e => { const o = e.target.closest('li'); if (o) pone(o.textContent); });
+    i.addEventListener('keydown', e => {
+      if (e.key === 'Escape' || e.key === 'Tab') return cierra(); if (l.hidden) return;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); k = (k + (e.key === 'ArrowDown' ? 1 : -1) + ve.length) % ve.length; marca(); } else if (e.key === 'Enter' && k >= 0) { e.preventDefault(); pone(ve[k]); }
+    });
+  }
+
   /* movimiento */
   if (!quieto && window.gsap && window.ScrollTrigger) {
     gsap.registerPlugin(ScrollTrigger);
@@ -89,8 +109,10 @@
     const mal = Object.keys(REGLAS).filter(k => !revisar(k));
     if (mal.length) { const i = $('ct-' + mal[0]) || f.querySelector(`[name="${mal[0]}"]`); i.focus({ preventScroll: true }); i.closest('.ck-in, fieldset').scrollIntoView({ block: 'center', behavior: quieto ? 'auto' : 'smooth' }); return; }
     const b = f.querySelector('[type="submit"]'), aviso = $('ctMal'); yendo = b.disabled = true; aviso.hidden = true;
+    /* el panel muestra "en <dirección, ciudad>" (hasta 80 letras); si no cabe, la dirección va en la nota */
+    const sitio = v('direccion') + ', ' + v('ciudad'), cabe = sitio.length <= 80;
     try {
-      await Checkout.mandar('/mensajes', { clave, tipo: 'catering', nombre: v('nombre'), celular: v('cel'), datos: { evento: corta() ? v('idea') : f.tipo.value, personas: +f.gente.value, fecha: v('fecha'), ciudad: v('ciudad'), nota: [otro() && !corta() ? tx('Idea: ', 'Idea: ') + v('idea') : '', v('nota')].filter(Boolean).join('. ') } });
+      await Checkout.mandar('/mensajes', { clave, tipo: 'catering', nombre: v('nombre'), celular: v('cel'), datos: { evento: corta() ? v('idea') : f.tipo.value, personas: +f.gente.value, fecha: v('fecha'), ciudad: cabe ? sitio : v('ciudad'), nota: [cabe ? '' : tx('Dirección: ', 'Address: ') + v('direccion'), otro() && !corta() ? tx('Idea: ', 'Idea: ') + v('idea') : '', v('nota')].filter(Boolean).join('. ') } });
       $('ctGraciasTx').textContent = $('ctResumen').textContent + '. ' + tx('Te contactamos al ', 'We’ll reach you at ') + v('cel') + tx(' con el menú y el precio.', ' with the menu and the price.');
       f.hidden = true; $('ctGracias').hidden = false; $('ctGracias').focus({ preventScroll: true }); $('ctGracias').scrollIntoView({ block: 'center', behavior: quieto ? 'auto' : 'smooth' });
     } catch (x) { aviso.textContent = x.message; aviso.hidden = false; }
