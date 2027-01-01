@@ -205,7 +205,19 @@ window.Asistente = (() => {
 
   /* ---------- 5. La charla ---------- */
   const KEY = 'palfilo-chat-' + (en ? 'en' : 'es'), $ = q => document.querySelector(q);
-  const log = $('#charla'), f = $('#escribe'), inp = $('#mensaje'), sitio = $('.chat__sitio');
+  /* En el celular la caja de escribir no es un campo de formulario sino un texto editable: así el navegador no
+     le pone encima del teclado la barra de contraseñas, tarjetas y direcciones. Se usa igual: .value y .placeholder */
+  function cajaLimpia(t) {
+    if (!matchMedia('(pointer: coarse)').matches) return t;
+    const d = document.createElement('div'), nombre = t.labels?.[0]; if (nombre) { nombre.id = 'mensajeT'; d.setAttribute('aria-labelledby', 'mensajeT'); }
+    d.id = t.id; d.contentEditable = 'true'; try { d.contentEditable = 'plaintext-only'; } catch (e) {}
+    for (const [k, v] of Object.entries({ role: 'textbox', 'aria-multiline': 'true', enterkeyhint: 'send', autocapitalize: 'sentences', spellcheck: 'true' })) d.setAttribute(k, v);
+    Object.defineProperties(d, { value: { get: () => d.innerText.replace(/\u00a0/g, ' ').replace(/\n$/, '').slice(0, 600), set: v => { d.textContent = v; } }, placeholder: { set: v => { d.dataset.pista = v; d.setAttribute('aria-placeholder', v); } } });
+    d.addEventListener('input', () => { if (!d.innerText.trim() && !/[^\n]/.test(d.innerText)) d.textContent = ''; }); /* al borrar todo queda un salto: se quita para que vuelva la pista */
+    d.addEventListener('paste', e => { const x = e.clipboardData?.getData('text/plain'); if (x == null) return; e.preventDefault(); document.execCommand('insertText', false, x.slice(0, 600)); }); /* se pega solo texto */
+    t.replaceWith(d); return d;
+  }
+  const log = $('#charla'), f = $('#escribe'), inp = cajaLimpia($('#mensaje')), sitio = $('.chat__sitio');
   const guarda = () => { try { sessionStorage.setItem(KEY, log.innerHTML.slice(-90000)); } catch (e) {} };
   const baja = el => sitio.scrollTo({ top: el ? el.offsetTop - 18 : sitio.scrollHeight, behavior: quieto ? 'auto' : 'smooth' });
   /* Como en cualquier chat: los textos seguidos van en un globo, cada plato en el suyo, la hora adentro
