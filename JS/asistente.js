@@ -25,7 +25,7 @@ window.Asistente = (() => {
       const plato = (d, pag) => [...d.querySelectorAll('[data-g="base"]')].map(o => ({ tipo: 'plato', n: o.dataset.name, corto: o.querySelector('b').textContent, ing: ing(o), foto: o.dataset.img, op: [{ l: '', p: +o.dataset.p, linea: ['Sin extras'] }] }));
       const extras = [...pz.querySelectorAll('[data-g="ex"]')].map(o => [o.querySelector('b').textContent, +o.dataset.p]), salsas = [...sa.querySelectorAll('[data-g="sa"]')].map(o => [o.querySelector('b').textContent, +o.dataset.p]);
       const bebidas = [...be.querySelectorAll('.bb')].map(b => ({ tipo: 'bebida', n: b.dataset.n, corto: b.dataset.n, ing: [], lata: 'beb beb--' + b.dataset.n.split('-')[0].toLowerCase(), op: [...b.querySelectorAll('.tam')].map(t => ({ l: t.dataset.l, p: +t.dataset.p, linea: ['Bebida'], n: b.dataset.n + ' ' + t.dataset.l })) }));
-      const combos = [...ini.querySelectorAll('.combo')].map((c, i) => { const b = c.querySelector('[data-combo]'), im = ini.querySelectorAll('.afiche img')[i]; return { tipo: 'combo', n: b.dataset.combo, corto: c.querySelector('[lang="es"]').textContent, ing: b.dataset.lineas.split('|'), foto: new URL(im.getAttribute('src'), raiz).href, ancha: 1, op: [{ l: '', p: +b.dataset.precio, linea: b.dataset.lineas.split('|') }] }; });
+      const combos = [...ini.querySelectorAll('.combo')].map((c, i) => { const b = c.querySelector('[data-combo]'), im = ini.querySelectorAll('.afiche img')[i]; return { tipo: 'combo', n: b.dataset.combo, corto: (c.querySelector('.combo__nombre .es') || c.querySelector('.combo__nombre')).textContent.trim(), ing: b.dataset.lineas.split('|'), foto: new URL(im.getAttribute('src'), raiz).href, ancha: 1, op: [{ l: '', p: +b.dataset.precio, linea: b.dataset.lineas.split('|') }] }; });
       return menu = { pizzas, salchis: plato(sa, 'salchipapas'), mazorcas: plato(mz, 'mazorcada'), bebidas, combos, extras, salsas };
     }).catch(e => { pidiendo = null; throw e; });
   }
@@ -34,8 +34,9 @@ window.Asistente = (() => {
   /* ---------- 2. Lo que se pinta ---------- */
   const chip = (t, d) => `<button type="button" class="chat__chip" data-di="${esc(d || t)}">${esc(t)}</button>`, chips = L => `<div class="chat__chips">${L.map(x => Array.isArray(x) ? chip(...x) : chip(x)).join('')}</div>`;
   const p = t => `<p>${t}</p>`, ir = (t, u) => `<a class="chat__ir" href="${TIENDA + u}" target="_blank" rel="noopener">${esc(t)}</a>`;
-  /* para lo que tiene que contestar una persona: deja la pregunta y el celular, y llega al panel */
-  const deja = (msg = '') => `<form class="chat__deja"><label>${tx('Tu pregunta', 'Your question')}<textarea name="pregunta" rows="2" maxlength="480">${esc(msg)}</textarea></label><label>${tx('Tu celular', 'Your phone')}<input name="cel" type="tel" inputmode="tel" autocomplete="tel" placeholder="(650) 555-0123"></label><p class="chat__mal" role="alert" hidden></p><button type="submit">${tx('Enviar al equipo', 'Send to the team')}</button></form>`;
+  /* para lo que tiene que contestar una persona: deja la pregunta y el celular o correo, y llega al panel (Respuestas)
+     con un resumen: lo último que escribió la persona y lo que lleva en el pedido */
+  const deja = (msg = '') => `<form class="chat__deja"><label>${tx('Tu pregunta', 'Your question')}<textarea name="pregunta" rows="2" maxlength="480">${esc(msg)}</textarea></label><label>${tx('Tu celular o tu correo', 'Your phone or email')}<input name="cel" type="text" inputmode="email" autocomplete="on" autocapitalize="none" spellcheck="false" placeholder="(650) 555-0123"></label><p class="chat__mal" role="alert" hidden></p><button type="submit">${tx('Enviar al equipo', 'Send to the team')}</button></form>`;
   const boton = (d, o, solo) => `<button type="button" data-meter='${esc(JSON.stringify({ name: o.n || d.n, lines: o.linea, unit: o.p })).replace(/'/g, '&#39;')}'>${o.l && !solo ? `<span>${esc(o.l.replace('Personal (lata)', tx('Lata', 'Can')))}</span> ` : `<span>${tx('Agregar', 'Add')}</span> `}<b>${fmt(o.p)}</b></button>`;
   const ficha = d => `<article class="chat__ficha${d.ancha ? ' ancha' : ''}">${d.lata ? `<i class="${d.lata}"></i>` : `<img src="${esc(d.foto)}" alt="" loading="lazy" onerror="this.src='${raiz}IMG/Pizzas/base-queso.webp?v=82'">`}<div><h3 lang="es">${esc(d.tipo === 'combo' ? d.corto : d.n)}</h3>${d.ing.length ? `<p>${esc(d.ing.join(', '))}</p>` : ''}</div><div class="chat__op">${d.op.map(o => boton(d, o)).join('')}</div></article>`;
   const fichas = L => L.map(ficha).join('');
@@ -223,15 +224,20 @@ window.Asistente = (() => {
     log.innerHTML = `<p class="chat__dia">${tx('Hoy', 'Today')}</p>`;
     globo('el', p(tx('¡Epa, mi llave! <b>¿De qué tienes filo?</b>', '¡Epa, mi llave! <b>¿De qué tienes filo?</b> That’s “what are you hungry for?”')) + p(tx('Escríbeme como le escribirías a un amigo. Te ayudo a escoger y a pedir.', 'Text me like you’d text a friend: I’ll help you choose and order.')) + INICIO());
   }
+  const resumen = () => {
+    const dijo = [...log.querySelectorAll('.chat__yo')].slice(-6).map(d => d.firstChild?.nodeValue?.trim()).filter(Boolean), lleva = (() => { try { return JSON.parse(localStorage.getItem('palfilo-cart') || '[]'); } catch (e) { return []; } })();
+    return [...dijo, lleva.length && 'Lleva en el pedido: ' + lleva.map(i => i.q + 'x ' + i.name).join(', ')].filter(Boolean).join('\n').slice(0, 1400);
+  };
   log.addEventListener('submit', async e => {
     const g = e.target.closest('.chat__deja'); if (!g) return; e.preventDefault(); if (g.dataset.va) return;
-    const cel = g.cel.value.trim(), q = g.pregunta.value.trim(), m = g.querySelector('.chat__mal'), n = Checkout.digitos(cel).length, mal = t => { m.textContent = t; m.hidden = !t; };
+    const cel = g.cel.value.trim(), q = g.pregunta.value.trim(), m = g.querySelector('.chat__mal'), mail = cel.includes('@'), n = Checkout.digitos(cel).length, mal = t => { m.textContent = t; m.hidden = !t; };
     if (q.length < 4) { mal(tx('Escribe tu pregunta', 'Write your question')); return g.pregunta.focus(); }
-    if (!(/^\+(?!1)/.test(cel) ? n >= 8 : n === 10)) { mal(tx('Escribe tu celular, con los 10 números', 'Enter your phone, all 10 digits')); return g.cel.focus(); }
+    if (mail && !/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(cel)) { mal(tx('Revisa el correo', 'Check the email')); return g.cel.focus(); }
+    if (!mail && !(/^\+(?!1)/.test(cel) ? n >= 8 : n === 10)) { mal(tx('Escribe tu celular con los 10 números, o tu correo', 'Enter your 10-digit phone or your email')); return g.cel.focus(); }
     g.dataset.va = 1; mal('');
-    try { await Checkout.mandar('/mensajes', { clave: g.dataset.clave ||= Checkout.nuevaClave(), tipo: 'pregunta', celular: cel, datos: { pregunta: q } }); const ok = document.createElement('p'); ok.className = 'chat__dejado'; ok.textContent = tx('Enviado. Te contestan al ', 'Sent. They’ll get back to you at ') + cel + '.'; g.replaceWith(ok); guarda(); } catch (x) { delete g.dataset.va; mal(x.message); }
+    try { await Checkout.mandar('/mensajes', { clave: g.dataset.clave ||= Checkout.nuevaClave(), tipo: 'pregunta', ...(mail ? { correo: cel } : { celular: cel }), datos: { pregunta: q, resumen: resumen() } }); const ok = document.createElement('p'); ok.className = 'chat__dejado'; ok.textContent = tx(mail ? 'Enviado. Te contestan a ' : 'Enviado. Te contestan al ', 'Sent. They’ll get back to you at ') + cel + '.'; g.replaceWith(ok); guarda(); } catch (x) { delete g.dataset.va; mal(mail ? tx('No se pudo mandar con el correo. Intenta con tu celular.', 'Couldn’t send it with the email. Try your phone number.') : x.message); }
   });
-  log.addEventListener('input', e => { if (e.target.name === 'cel' && e.target.selectionStart === e.target.value.length && e.inputType !== 'deleteContentBackward') e.target.value = Checkout.bonito(e.target.value); });
+  log.addEventListener('input', e => { if (e.target.name === 'cel' && /^[\d\s()+.-]+$/.test(e.target.value) && e.target.selectionStart === e.target.value.length && e.inputType !== 'deleteContentBackward') e.target.value = Checkout.bonito(e.target.value); });
   let turno = Promise.resolve();
   function dice(texto) {
     texto = texto.trim(); if (!texto) return turno;
