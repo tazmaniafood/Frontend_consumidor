@@ -2,7 +2,7 @@
    Pa'l Filo · Mi Llave, el asistente (asistente.html, asst.palfilo.com)
    Un chat a pantalla completa y nada más: arriba la marca y el pedido, en la mitad la
    charla y abajo donde se escribe. Se lee como un chat del teléfono: papel de colgadura con
-   figuras, globos con la hora, los dos chulitos y respuestas rápidas. Lo de la persona va en uva.
+   figuras, globos con la hora y respuestas rápidas. Lo de la persona va en uva.
    ===================================================================== */
 html:has(.chat) { height: 100%; overflow: hidden; overscroll-behavior: none; }
 /* --alto y --sube los pone JS/asistente.js con lo que de verdad se ve (sin el teclado) */
@@ -30,7 +30,7 @@ html:has(.chat) { height: 100%; overflow: hidden; overscroll-behavior: none; }
 .chat__el > :first-child:is(.chat__globo) { border-top-left-radius: 0; } .chat__yo { border-top-right-radius: 0; }
 .chat__el > .chat__globo:first-child::before, .chat__yo::before { content: ""; position: absolute; top: 0; width: 9px; height: 13px; background: inherit; }
 .chat__el > .chat__globo:first-child::before { right: 100%; clip-path: polygon(0 0, 100% 0, 100% 100%); border-radius: 3px 0 0; } .chat__yo::before { left: 100%; clip-path: polygon(0 0, 100% 0, 0 100%); }
-.chat__hora { float: right; display: inline-flex; align-items: center; gap: 4px; margin: 0.42rem 0 -0.15rem 0.8rem; color: rgb(255 241 220 / 0.68); font-weight: 700; font-size: 0.75rem; line-height: 1.2; white-space: nowrap; } .chat__hora svg { width: 19px; height: 12px; transition: color 0.3s; } .leido .chat__hora svg { color: var(--cian); }
+.chat__hora { float: right; display: inline-flex; align-items: center; gap: 4px; margin: 0.42rem 0 -0.15rem 0.8rem; color: rgb(255 241 220 / 0.68); font-weight: 700; font-size: 0.75rem; line-height: 1.2; white-space: nowrap; } .chat__hora svg { display: none; }
 .chat__globo > .chat__hora { clear: both; margin-top: 0.1rem; } .chat__globo::after { content: ""; display: table; clear: both; }
 .chat__piensa { display: flex; gap: 5px; padding: 0.5rem 0.15rem; } .chat__piensa i { width: 9px; height: 9px; border-radius: 50%; background: var(--texto-2); animation: chat-p 0.9s ease-in-out infinite; } .chat__piensa i:nth-child(2) { animation-delay: 0.12s; } .chat__piensa i:nth-child(3) { animation-delay: 0.24s; }
 @keyframes chat-p { 40% { translate: 0 -6px; } 80% { translate: 0 0; } }

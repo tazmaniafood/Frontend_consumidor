@@ -205,13 +205,12 @@ window.Asistente = (() => {
   const guarda = () => { try { sessionStorage.setItem(KEY, log.innerHTML.slice(-90000)); } catch (e) {} };
   const baja = el => sitio.scrollTo({ top: el ? el.offsetTop - 18 : sitio.scrollHeight, behavior: quieto ? 'auto' : 'smooth' });
   /* Como en cualquier chat: los textos seguidos van en un globo, cada plato en el suyo, la hora adentro
-     y las respuestas rápidas por fuera. Lo que escribe la persona lleva los dos chulitos. */
+     y las respuestas rápidas por fuera. */
   const hora = () => new Date().toLocaleTimeString(en ? 'en-US' : 'es-CO', { hour: 'numeric', minute: '2-digit' });
-  const CHULOS = '<svg viewBox="0 0 20 12" aria-hidden="true"><path d="M1.5 6.5 5 10 12 2M8.5 9 9.5 10 17 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const sello = () => `<time class="chat__hora">${hora()}</time>`;
   function globo(quien, html) {
     const d = document.createElement('div'); d.className = 'chat__' + quien;
-    if (quien === 'yo') { d.textContent = html; d.insertAdjacentHTML('beforeend', `<span class="chat__hora">${hora()}${CHULOS}</span>`); }
+    if (quien === 'yo') { d.textContent = html; d.insertAdjacentHTML('beforeend', `<span class="chat__hora">${hora()}</span>`); }
     else {
       d.innerHTML = html; let g = null;
       [...d.children].forEach(x => { if (x.matches('.chat__ficha, .chat__chips')) { g = null; return; } if (!g) { g = document.createElement('div'); g.className = 'chat__globo'; x.before(g); } g.append(x); });
