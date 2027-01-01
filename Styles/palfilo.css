@@ -133,29 +133,12 @@
   }
   .menu a:hover { background: var(--crema); transform: translateY(-2px); }
   .menu a[aria-current="page"] { background: var(--mango); }
-  /* Carrito: la bolsa del pedido, con el zigzag de la cajita de salchicosteña y la misma línea de los íconos del menú. Vacía es
-     discreta; con algo adentro se enciende en mango y muestra cuántos y cuánto. */
-  .carrito-btn {
-    position: relative; flex: none; display: inline-flex; align-items: center; gap: 0.5rem; height: 48px; padding: 0 0.8rem; margin-left: auto; cursor: pointer;
-    border-radius: var(--r-2); border: 1.5px solid var(--linea-fuerte); background: var(--noche); color: var(--crema); transition: border-color 0.15s;
-  }
-  .carrito-btn:hover { border-color: var(--mango); }
-  .carrito-btn.lleno { background: var(--mango-deg); border-color: transparent; color: var(--noche); }
-  .carrito-btn__ico svg { width: 32px; height: 32px; overflow: visible; }
-  .carrito-btn__n { display: grid; place-items: center; min-width: 24px; height: 24px; padding: 0 6px; border-radius: var(--r-pill); background: var(--noche); color: var(--crema); font: 400 0.9rem/1 var(--f-letrero); }
-  .carrito-btn__tot { font: 400 1.05rem/1 var(--f-letrero); font-variant-numeric: tabular-nums; }
-  .carrito-btn:not(.lleno) .carrito-btn__tot, .carrito-btn:not(.lleno) .carrito-btn__n, .carrito-btn__mas { display: none; }
-  .carrito-btn .bolsa { transform-box: fill-box; transform-origin: 50% 0; }
-  .carrito-btn.brinca .bolsa { animation: bolsa 0.6s var(--ease); }
-  .carrito-btn.brinca .carrito-btn__n { animation: globo 0.45s var(--rebote); }
   @keyframes bolsa { 25% { rotate: 14deg; } 55% { rotate: -10deg; } 80% { rotate: 5deg; } }
   @keyframes globo { 40% { scale: 1.3; } }
   .rebota { animation: brinca 0.5s var(--rebote); }
   @media (max-width: 720px) {
     .carpa__fila { flex-wrap: wrap; row-gap: 0; padding-top: 8px; }
     .sello { width: 50px; height: 50px; }
-    .carrito-btn { height: 44px; padding-inline: 0.65rem; }
-    .carrito-btn__tot { font-size: 0.95rem; }
     .menu { order: 3; flex-basis: 100%; margin-inline: calc(-1 * var(--e-4)); padding-inline: var(--e-4); }
   }
 
@@ -317,49 +300,18 @@ html[lang="en"] .es, html[lang="es"] .en { display: none !important; }
 .cartel-cerrado__redes { text-align: center; color: var(--texto-2); font-weight: 700; font-size: 0.95rem; } .cartel-cerrado__redes a { color: var(--crema); text-underline-offset: 3px; }
 @media (max-width: 560px) { .cartel-cerrado { width: 100%; margin: auto 0 0; } .cartel-cerrado__hoja { border-width: 1px 0 0; border-radius: 20px 20px 0 0; padding-bottom: calc(1.2rem + env(safe-area-inset-bottom, 0px)); } }
 @media (prefers-reduced-motion: reduce) { .cartel-cerrado[open] { animation: none; } }
-
-/* ---------- Aviso de abierto / cerrado en la carpa, junto al carrito ----------
-   Un letrero de neón (el brillo es del tubo, nunca de la letra). Con el mouse, el foco o un
-   toque se abre en el mismo recuadro y muestra el horario: los días, las horas y hoy marcado. */
-.cartelito { position: relative; z-index: 3; flex: none; align-self: center; height: 36px; margin-left: auto; display: flex; justify-content: flex-end; align-items: flex-start; }
-.carpa .cartelito + .carrito-btn { margin-left: var(--e-3); }
-.cartelito__caja {
-  --tubo: var(--cian);
-  display: grid; justify-items: center; gap: 0; cursor: pointer; text-align: center;
-  padding: 0.55rem 1rem 0.5rem; border-radius: var(--r-3); background: var(--noche); color: var(--crema);
-  border: 3px solid var(--tubo); box-shadow: 0 0 0 2px var(--noche), 0 0 14px 2px color-mix(in srgb, var(--tubo) 55%, transparent), inset 0 0 10px color-mix(in srgb, var(--tubo) 40%, transparent);
-  transition: padding 0.25s var(--ease);
-}
-html[data-abierto="no"] .cartelito__caja { --tubo: var(--tomate); }
-.cartelito__estado { display: inline-flex; align-items: center; gap: 0.5rem; font: 400 0.9rem/1.1 var(--f-letrero); text-transform: uppercase; letter-spacing: 0.03em; white-space: nowrap; }
-.cartelito__luz { width: 9px; height: 9px; border-radius: 50%; background: var(--tubo); box-shadow: 0 0 8px 1px var(--tubo); animation: luz 2.4s ease-in-out infinite; }
 @keyframes luz { 50% { opacity: 0.35; } }
-.cartelito__corto { display: none; }
-.cartelito__detalle { display: grid; justify-items: center; gap: 0.45rem; width: 0; min-width: 100%; max-height: 0; opacity: 0; overflow: hidden; transition: max-height 0.3s var(--ease), opacity 0.2s, margin 0.3s var(--ease); }
-.cartelito__caja:hover, .cartelito__caja:focus-visible, .cartelito__caja[aria-expanded="true"] { padding-bottom: 0.8rem; }
-.cartelito__caja:hover .cartelito__detalle, .cartelito__caja:focus-visible .cartelito__detalle, .cartelito__caja[aria-expanded="true"] .cartelito__detalle { width: 232px; max-height: 140px; opacity: 1; margin-top: 0.65rem; }
 .horario__dias { display: flex; gap: 4px; padding-top: 0.6rem; border-top: 1.5px dashed var(--linea-fuerte); }
 .horario__dia { display: grid; place-items: center; width: 27px; height: 27px; border-radius: 50%; font: 400 0.9rem/1 var(--f-letrero); color: var(--texto-3); border: 1.5px solid var(--linea); }
 .horario__dia.abre { color: var(--crema); border-color: var(--tubo); }
 .horario__dia.hoy { background: var(--mango); color: var(--noche); border-color: var(--noche); box-shadow: 2px 2px 0 var(--uva); }
 .horario__horas { font: 400 1.25rem/1 var(--f-letrero); color: var(--mango); letter-spacing: 0.02em; }
 .horario__zona { font: 700 0.9rem/1.2 var(--f-texto); color: var(--texto-2); text-transform: none; letter-spacing: 0; }
-@media (max-width: 720px) {
-  /* en celular se abre por encima, sin empujar el carrito */
-  .cartelito { height: 38px; width: 112px; }
-  .cartelito__caja { position: absolute; top: 0; right: 0; min-width: 100%; }
-  .cartelito__caja { padding: 0.45rem 0.75rem 0.4rem; }
-  .cartelito__largo { display: none; }
-  .cartelito__corto { display: inline; }
-  .cartelito__caja:hover .cartelito__detalle, .cartelito__caja:focus-visible .cartelito__detalle, .cartelito__caja[aria-expanded="true"] .cartelito__detalle { width: 210px; }
-}
-@media (max-width: 1100px) and (min-width: 721px) { .cartelito__largo { display: none; } .cartelito__corto { display: inline; } }
-@media (prefers-reduced-motion: reduce) { .cartelito__luz { animation: none; } }
 
 /* ---------- Telón entre páginas: la noche baja con la baldosa, cubre todo y vuelve a subir ---------- */
 html.telon body::after, html.telon-baja body::after {
   content: ""; position: fixed; left: 0; right: 0; top: 0; height: calc(100vh + 160px); z-index: 9999; pointer-events: none;
-  background: url("../IMG/Marca/logo-principal.png?v=193") center calc(50% - 80px) / min(360px, 72vw) auto no-repeat, var(--velo), var(--baldosa);
+  background: url("../IMG/Marca/logo-principal.png?v=194") center calc(50% - 80px) / min(360px, 72vw) auto no-repeat, var(--velo), var(--baldosa);
   -webkit-mask: linear-gradient(#000 calc(100% - 160px), transparent);
   mask: linear-gradient(#000 calc(100% - 160px), transparent);
   translate: 0 0; will-change: translate;
@@ -372,36 +324,13 @@ html.telon.telon-sube body::after { animation: telon-sube 1.1s cubic-bezier(0.65
 /* ---------- v74 ---------- */
 /* nada se sale a lo ancho (la pizza que gira no ensancha la página) */
 html, body { overflow-x: clip; }
-/* el aviso de horario: con el mouse solo en pantallas con mouse; en celular abre y cierra con el toque */
-@media not ((hover: hover) and (pointer: fine)) {
-  .cartelito__caja:hover:not([aria-expanded="true"]) { padding-bottom: 0.5rem; }
-  .cartelito__caja:hover:not([aria-expanded="true"]) .cartelito__detalle { width: 0; max-height: 0; opacity: 0; margin-top: 0; }
-}
+
 @media (max-width: 720px) {
-  /* la placa se queda igual y el horario baja en su propio letrero, debajo */
-  .cartelito__caja, .cartelito__caja:hover, .cartelito__caja:focus-visible, .cartelito__caja[aria-expanded="true"] { padding: 0.45rem 0.75rem 0.4rem; }
-  .cartelito__caja { position: absolute; top: 0; right: 0; min-width: 100%; }
-  .cartelito__detalle,
-  .cartelito__caja:hover .cartelito__detalle, .cartelito__caja:focus-visible .cartelito__detalle, .cartelito__caja[aria-expanded="true"] .cartelito__detalle {
-    position: absolute; top: calc(100% + 12px); right: auto; left: 50%; translate: -50% 0; width: 228px; min-width: 0; margin: 0;
-    padding: 0.2rem 0.8rem 0.8rem; border-radius: var(--r-3); background: var(--noche);
-    border: 3px solid var(--tubo); box-shadow: 0 0 0 2px var(--noche), 0 0 14px 2px color-mix(in srgb, var(--tubo) 45%, transparent), 5px 6px 0 2px var(--uva);
-    transform-origin: 50% 0; transition: opacity 0.2s, transform 0.25s var(--rebote), visibility 0.2s;
-  }
-  .cartelito__detalle { max-height: none; opacity: 0; visibility: hidden; transform: translateY(-6px) scale(0.96); pointer-events: none; }
-  .cartelito__caja[aria-expanded="true"] .cartelito__detalle { opacity: 1; visibility: visible; transform: none; pointer-events: auto; }
-  .cartelito__caja:not([aria-expanded="true"]):hover .cartelito__detalle, .cartelito__caja:not([aria-expanded="true"]):focus-visible .cartelito__detalle { opacity: 0; visibility: hidden; }
   .horario__dias { border-top: 0; }
 }
 
 /* v75: en celular el aviso de horario va centrado en la carpa y su letrero, parejo */
 @media (max-width: 720px) {
-  .cartelito { margin-inline: auto; }
-  .carpa .cartelito + .carrito-btn { margin-left: 0; }
-  .cartelito__detalle,
-  .cartelito__caja:hover .cartelito__detalle, .cartelito__caja:focus-visible .cartelito__detalle, .cartelito__caja[aria-expanded="true"] .cartelito__detalle {
-    width: max-content; max-width: calc(100vw - 24px); padding: 0.75rem 0.85rem; gap: 0.5rem;
-  }
   .horario__dias { padding-top: 0; justify-content: center; }
   .horario__zona { max-width: 26ch; }
 }
@@ -413,8 +342,6 @@ html, body { overflow-x: clip; }
 .menu a { background: none; border: 0; box-shadow: none; color: var(--crema); padding: 0.62rem 0.55rem 0.55rem; }
 .menu a:hover { background: none; color: var(--mango); transform: none; }
 .menu a[aria-current="page"] { background: var(--mango-deg); color: var(--noche); }
-.cartelito__caja { --tubo: var(--mango); border: 1.5px solid var(--linea-fuerte); box-shadow: none; }
-.cartelito__luz { box-shadow: none; }
 .pie__meta { color: var(--texto-2); }
 /* en celular la carpa tiene dos filas: los enlaces a secciones dejan ver el título */
 @media (max-width: 720px) { html { scroll-padding-top: 111px; } }
@@ -449,64 +376,71 @@ html { overscroll-behavior-y: contain; }
 @media (max-width: 720px) {
   .carpa__fila { padding-top: 10px; column-gap: 10px; }
   .sello { width: 46px; height: 46px; }
-  .carpa .cartelito { margin-inline: auto 0; }
-  .carrito-btn { min-width: 46px; height: 42px; }
+
+  
   .menu { justify-content: space-between; gap: 0; margin-top: 2px; padding: 0 8px; overflow: visible; }
   .menu a { display: grid; place-items: center; min-height: 46px; padding: 0 9px; font-size: clamp(0.78rem, 4.15vw, 1.05rem); letter-spacing: 0; }
   .menu a::after { left: 9px; right: 9px; bottom: -1px; }
 }
 
-/* ---------- v150 · Horario y carrito en una sola pieza ----------
-   Una cápsula partida en dos: a la izquierda si estamos abiertos, a la derecha la bolsa.
-   El detalle del horario baja en su propio panel, igual en todas las pantallas. */
+/* ---------- Medidas de la cabecera y días del horario ---------- */
 .carpa { --hueco: var(--e-3); --cap: 48px; --cap-r: 14px; --cap-borde: 1.5px solid var(--linea-fuerte); }
-.carpa .cartelito { height: var(--cap); width: auto; margin: 0 0 0 auto; align-items: stretch; }
-.carpa .cartelito .cartelito__caja, .carpa .cartelito .cartelito__caja:is(:hover, :focus-visible, [aria-expanded="true"]) { position: relative; top: auto; right: auto; min-width: 0; height: 100%; display: flex; align-items: center; padding: 0 1rem 0 1.05rem; border: var(--cap-borde); border-right: 0; border-radius: var(--cap-r) 0 0 var(--cap-r); background: rgb(13 9 25 / 0.78); box-shadow: none; }
-.carpa .cartelito + .carrito-btn { height: var(--cap); margin: 0 0 0 calc(-1 * var(--hueco)); padding-inline: 0.85rem; border: var(--cap-borde); border-radius: 0 var(--cap-r) var(--cap-r) 0; }
-.carpa .cartelito + .carrito-btn:not(.lleno) { background: rgb(13 9 25 / 0.78); }
-.carpa .cartelito__caja:hover, .carpa .cartelito + .carrito-btn:not(.lleno):hover { color: var(--mango); }
-.cartelito__estado { gap: 0.6rem; font-size: 1rem; letter-spacing: 0.02em; text-transform: none; }
-.cartelito__largo b { font-weight: 400; } .cartelito__largo span { margin-left: 0.25rem; font: 700 0.92rem/1 var(--f-texto); letter-spacing: 0; color: var(--texto-2); }
-.carpa .cartelito .cartelito__caja .cartelito__detalle { position: absolute; top: calc(100% + 10px); left: auto; right: 0; translate: none; width: 250px; min-width: 0; max-height: none; margin: 0; padding: 1rem; gap: 0.6rem; border: var(--cap-borde); border-radius: var(--cap-r); background: var(--noche); box-shadow: 0 18px 34px rgb(3 1 6 / 0.7); opacity: 0; visibility: hidden; transform: translateY(-8px); pointer-events: none; transition: opacity 0.18s, transform 0.25s var(--ease), visibility 0.18s; }
-.carpa .cartelito .cartelito__caja[aria-expanded="true"] .cartelito__detalle { opacity: 1; visibility: visible; transform: none; pointer-events: auto; }
-@media (hover: hover) and (pointer: fine) { .carpa .cartelito .cartelito__caja:is(:hover, :focus-visible) .cartelito__detalle { opacity: 1; visibility: visible; transform: none; } }
+
 .horario__dias { padding-top: 0; border-top: 0; } .horario__dia.hoy { box-shadow: none; }
-@media (max-width: 720px) { .carpa { --hueco: 10px; --cap: 44px; } .carpa .cartelito .cartelito__caja, .carpa .cartelito .cartelito__caja:is(:hover, :focus-visible, [aria-expanded="true"]) { padding: 0 0.8rem 0 0.9rem; } .carpa .cartelito + .carrito-btn { padding-inline: 0.7rem; } }
+@media (max-width: 720px) { .carpa { --hueco: 10px; --cap: 44px; }   }
 /* hoy, si hoy no se abre: solo el aro, para que no parezca abierto */
 .horario__dia.hoy:not(.abre) { background: none; color: var(--mango); border-color: var(--mango); }
 
-/* ---------- Botón de idioma: ES | EN, siempre a la vista ---------- */
-.idioma { display: flex; flex: none; align-self: center; height: var(--cap); margin-left: auto; padding: 4px; border: var(--cap-borde); border-radius: var(--cap-r); background: rgb(13 9 25 / 0.78); }
-.idioma button { min-width: 44px; padding: 0 0.5rem; border: 0; border-radius: 9px; background: none; color: var(--texto-2); font: 400 1rem/1 var(--f-letrero); letter-spacing: 0.03em; cursor: pointer; }
-.idioma button:hover { color: var(--crema); } .idioma button[aria-pressed="true"] { background: var(--crema); color: var(--noche); } .idioma button:focus-visible { outline: 2px solid var(--mango); outline-offset: 2px; }
-.carpa .idioma + .cartelito { margin-left: 0; }
-@media (max-width: 1240px) and (min-width: 721px) { .cartelito__largo { display: none; } .cartelito__corto { display: inline; } .menu a { font-size: 1rem; padding-inline: 0.4rem; } }
+@media (max-width: 1240px) and (min-width: 721px) { .menu a { font-size: 1rem; padding-inline: 0.4rem; } }
 @media (max-width: 720px) {
-  .idioma { padding: 3px; } .idioma button { min-width: 36px; padding: 0 0.35rem; font-size: 0.95rem; }
-  .carpa .idioma + .cartelito { margin-inline: 0; }
+
+  
   .menu a { padding-inline: 5px; font-size: clamp(0.76rem, 3.75vw, 1.02rem); } .menu a::after { left: 5px; right: 5px; }
 }
-@media (max-width: 460px) { .carrito-btn__tot { display: none; } }
-@media (max-width: 960px) and (min-width: 721px) { .carpa__fila { column-gap: 8px; } .menu { gap: 0; } .menu a { font-size: 0.86rem; padding-inline: 0.3rem; } .menu a::after { left: 0.3rem; right: 0.3rem; } .idioma button { min-width: 34px; padding: 0 0.3rem; font-size: 0.9rem; } .carpa .cartelito .cartelito__caja { padding-inline: 0.7rem; } .carrito-btn__tot { display: none; } }
 
-/* ---------- v160 · Cabecera con aire ----------
-   Una sola caja: la del pedido. El idioma y el horario van en texto suelto; el "abrimos el
-   miércoles…" vive en el panel que se abre al tocar Abierto / Cerrado. En celular las
-   secciones corren de lado con letra grande, en vez de apretarse las cinco. */
+@media (max-width: 960px) and (min-width: 721px) { .carpa__fila { column-gap: 8px; } .menu { gap: 0; } .menu a { font-size: 0.86rem; padding-inline: 0.3rem; } .menu a::after { left: 0.3rem; right: 0.3rem; } }
+
+/* ---------- v160 · En celular las secciones corren de lado con letra grande ---------- */
 .carpa { --hueco: clamp(14px, 1.6vw, 26px); }
 .carpa__fila { column-gap: var(--hueco); }
-.idioma { height: 44px; padding: 0; border: 0; background: none; }
-.idioma button { position: relative; min-width: 40px; padding: 0 0.45rem; border-radius: 6px; color: var(--texto-2); }
-.idioma button[aria-pressed="true"] { background: none; color: var(--crema); } .idioma button[aria-pressed="true"]::after { content: ""; position: absolute; left: 0.45rem; right: 0.45rem; bottom: 6px; height: 3px; border-radius: 3px; background: var(--mango); }
-.cartelito__largo { display: none; } .cartelito__corto { display: inline; }
-.carpa .cartelito { height: 44px; }
-.carpa .cartelito .cartelito__caja, .carpa .cartelito .cartelito__caja:is(:hover, :focus-visible, [aria-expanded="true"]) { padding: 0; border: 0; background: none; }
-.carpa .cartelito + .carrito-btn { height: 48px; margin: 0; padding-inline: 0.8rem; border-radius: 12px; }
-.carpa .cartelito + .carrito-btn:not(.lleno) { border-color: transparent; background: none; padding-inline: 0.2rem; }
+
 @media (max-width: 720px) {
   .carpa { --hueco: 14px; }
-  .carpa__fila { column-gap: var(--hueco); } .carpa .cartelito + .carrito-btn { height: 44px; padding-inline: 0.6rem; gap: 0.35rem; } .carrito-btn__ico svg { width: 28px; height: 28px; } .carrito-btn__tot { display: none; }
-  .idioma button { min-width: 36px; padding: 0 0.35rem; } .idioma button[aria-pressed="true"]::after { left: 0.35rem; right: 0.35rem; }
+  .carpa__fila { column-gap: var(--hueco); }
+
   .menu { justify-content: flex-start; gap: 1.35rem; margin-top: 0; padding: 0 var(--e-4); overflow-x: auto; overscroll-behavior-x: contain; -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent); mask-image: linear-gradient(90deg, #000 88%, transparent); } .menu.al-final { -webkit-mask-image: none; mask-image: none; }
   .menu a { padding-inline: 0; font-size: 1.08rem; } .menu a::after { left: 0; right: 0; bottom: 0; }
 }
+
+/* ---------- v194 · El mando: una sola pieza a la derecha de la cabecera ----------
+   Horario, idioma, asistente y pedido, del mismo alto y con la misma línea. Lo único que
+   se enciende es el pedido, cuando ya hay algo adentro. */
+.carpa { --hueco: clamp(14px, 1.6vw, 26px); } .carpa__fila { column-gap: var(--hueco); }
+.mando { --a: 46px; position: relative; flex: none; display: flex; align-items: stretch; height: var(--a); margin-left: auto; border: 1.5px solid var(--linea-fuerte); border-radius: 12px; background: rgb(13 9 25 / 0.78); }
+.mando :is(button, a):focus-visible, .idioma button:focus-visible, .carrito-btn:focus-visible { outline: 2px solid var(--mango); outline-offset: -3px; border-radius: 10px; }
+
+.cartelito { display: flex; }
+.cartelito__caja { --tubo: var(--mango); display: flex; align-items: center; padding: 0 0.5rem 0 0.95rem; border: 0; background: none; color: var(--crema); cursor: pointer; text-align: center; }
+html[data-abierto="no"] .cartelito__caja { --tubo: var(--tomate); }
+.cartelito__estado { display: inline-flex; align-items: center; gap: 0.5rem; font: 800 0.95rem/1 var(--f-texto); white-space: nowrap; }
+.cartelito__luz { width: 8px; height: 8px; border-radius: 50%; background: var(--tubo); }
+.cartelito__largo { display: none; }
+.cartelito__detalle { position: absolute; z-index: 3; top: calc(100% + 10px); right: 0; display: grid; justify-items: center; gap: 0.6rem; width: max-content; padding: 1rem; border: 1.5px solid var(--linea-fuerte); border-radius: 12px; background: var(--noche); box-shadow: 0 18px 34px rgb(3 1 6 / 0.7); opacity: 0; visibility: hidden; transform: translateY(-8px); pointer-events: none; transition: opacity 0.18s, transform 0.25s var(--ease), visibility 0.18s; }
+.cartelito__caja[aria-expanded="true"] .cartelito__detalle { opacity: 1; visibility: visible; transform: none; pointer-events: auto; }
+@media (hover: hover) and (pointer: fine) { .cartelito__caja:is(:hover, :focus-visible) .cartelito__detalle { opacity: 1; visibility: visible; transform: none; } }
+
+/* idioma: se ve solo el otro, que es al que se puede cambiar */
+.idioma { flex: none; display: flex; }
+.idioma button { min-width: 42px; min-height: 42px; padding: 0 0.5rem; border: 0; background: none; color: var(--texto-2); font: 800 0.95rem/1 var(--f-texto); cursor: pointer; }
+html[lang="es"] .idioma [data-idioma="es"], html[lang="en"] .idioma [data-idioma="en"] { display: none; }
+
+.mando__chat, .carrito-btn { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; min-width: 46px; color: var(--crema); cursor: pointer; transition: color 0.15s; }
+.carrito-btn { position: relative; min-height: 43px; padding: 0 0.7rem; border: 0; border-radius: 0 10px 10px 0; background: none; }
+.mando__chat svg, .carrito-btn__ico svg { display: block; width: 25px; height: 25px; overflow: visible; fill: none; stroke: currentColor; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
+.mando__chat:hover, .idioma button:hover, .cartelito__caja:hover .cartelito__estado, .carrito-btn:not(.lleno):hover { color: var(--mango); }
+.carrito-btn.lleno { background: var(--mango); color: var(--noche); } .carrito-btn.lleno:hover { filter: brightness(1.07); }
+.carrito-btn__n { font: 400 1.15rem/1 var(--f-letrero); font-variant-numeric: tabular-nums; }
+.carrito-btn__tot, .carrito-btn:not(.lleno) .carrito-btn__n { display: none; }
+.carrito-btn .bolsa { transform-box: fill-box; transform-origin: 50% 0; } .carrito-btn.brinca .bolsa { animation: bolsa 0.6s var(--ease); } .carrito-btn.brinca .carrito-btn__n { animation: globo 0.45s var(--rebote); }
+@media (max-width: 720px) { .carpa { --hueco: 14px; } .mando { --a: 42px; } .mando__chat { min-width: 44px; } .carrito-btn { min-height: 39px; } .cartelito__caja { padding-left: 0.8rem; } }
+@media (max-width: 350px) { .mando__chat { min-width: 38px; } .idioma button { min-width: 34px; padding-inline: 0.3rem; } .mando .carrito-btn { min-width: 40px; padding-inline: 0.5rem; } }

@@ -10,7 +10,7 @@
   /* ---------- cabecera ---------- */
   .carpa__fila { padding-top: 6px; } .carpa .sello { width: 40px; height: 40px; }
   .carpa .menu { gap: 1.3rem; } .carpa .menu a { min-height: 40px; font-size: 1.06rem; }
-  .carpa .idioma button { font-size: 0.95rem; }
+  
 
   /* ---------- armar el plato ---------- */
   .armador { padding-top: 0.6rem; } .armador .step { padding: 0.9rem 0.75rem; border-radius: 16px; } .armador .steps, .armador__grid { gap: 0.8rem; }

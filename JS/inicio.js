@@ -10,7 +10,6 @@
   });
 
   /* el asistente vive en su propio subdominio: se le pasa el idioma, porque allá no llega lo guardado aquí */
-  document.querySelectorAll('[data-asistente]').forEach(a => { a.href += '?lang=' + document.documentElement.lang; });
 
   const cta = document.getElementById('pedirPortada'), barra = document.getElementById('barraPulgar');
   if (cta && barra && 'IntersectionObserver' in window) {
