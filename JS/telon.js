@@ -17,7 +17,7 @@
   if (html.classList.contains('telon')) {
     const carga = src => new Promise(r => { const im = new Image(); im.onload = im.onerror = () => r(); im.src = src; (im.decode ? im.decode().then(r, r) : 0); });
     const dom = new Promise(r => document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', r) : r());
-    Promise.all([dom, carga(raiz + 'IMG/Marca/logo-principal.png?v=199'), carga(raiz + 'IMG/Marca/azulejos-costenos.svg')])
+    Promise.all([dom, carga(raiz + 'IMG/Marca/logo-principal.png?v=200'), carga(raiz + 'IMG/Marca/azulejos-costenos.svg')])
       .then(() => setTimeout(subir, Math.max(0, MIN - (performance.now() - t0))));
     setTimeout(subir, MAX);
   }
