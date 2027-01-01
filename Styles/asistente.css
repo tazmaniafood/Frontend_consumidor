@@ -86,3 +86,4 @@ html:has(.chat) { height: 100%; overflow: hidden; overscroll-behavior: none; }
 .chat__voz i { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--mango); color: var(--noche); } .chat__voz svg { width: 20px; height: 20px; fill: currentColor; } .chat__voz .pausa, .chat__voz.suena .toca { display: none; } .chat__voz.suena .pausa { display: block; }
 .chat__voz span { flex: 1; display: flex; align-items: center; gap: 2px; height: 28px; } .chat__voz u { flex: 1; height: calc(var(--h) * 100%); min-height: 3px; border-radius: 2px; background: rgb(255 241 220 / 0.4); } .chat__voz u.ya { background: var(--crema); }
 .chat__voz:focus-visible { outline: 3px solid var(--crema); outline-offset: 3px; border-radius: 22px; }
+.chat__pasos { margin: 0.5rem 0 0.2rem; padding-left: 1.3rem; } .chat__pasos li { margin-bottom: 0.3rem; padding-left: 0.2rem; } .chat__pasos li::marker { color: var(--mango); font-weight: 800; }

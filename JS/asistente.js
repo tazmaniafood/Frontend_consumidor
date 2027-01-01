@@ -325,5 +325,5 @@ window.Asistente = (() => {
     const c = e.target.closest('[data-di]'); if (c) return void dice(c.dataset.di, null, true);
     const m = e.target.closest('[data-meter]'); if (m) { Cart.add({ q: 1, ...JSON.parse(m.dataset.meter) }); m.classList.add('va'); setTimeout(() => m.classList.remove('va'), 1400); log.querySelectorAll('.chat__chips').forEach(x => x.remove()); globo('el', p(tx('Listo, va en tu pedido.', 'Done, it’s in your order.')) + SEGUIR()); baja(); guarda(); }
   });
-  return { dice, conIA: CON_IA, avisa(t) { globo('el', p(esc(t))); baja(); } };
+  return { dice, conIA: CON_IA, avisa(t, pasos = []) { globo('el', p(esc(t)) + (pasos.length ? `<ol class="chat__pasos">${pasos.map(x => `<li>${esc(x)}</li>`).join('')}</ol>` : '')); baja(); } };
 })();

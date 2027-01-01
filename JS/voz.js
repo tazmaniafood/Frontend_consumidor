@@ -13,11 +13,28 @@
   let g = null; /* lo que se está grabando */
   const urls = new Set(); let sonando = null;
 
+  /* Si el navegador ya tiene el micrófono bloqueado no vuelve a mostrar el cartel, y la página no puede forzarlo:
+     se le dice a la persona dónde prenderlo en su aparato. Cuando lo prende, el chat se entera y le avisa. */
+  const permiso = () => navigator.permissions?.query({ name: 'microphone' }).catch(() => null) ?? Promise.resolve(null);
+  let pendiente = false;
+  async function sinMicrofono(e) {
+    if (!/NotAllowed|Security/.test(e.name)) return A.avisa(e.name === 'NotReadableError' ? tx('Otra aplicación está usando el micrófono. Ciérrala e intenta otra vez.', 'Another app is using the microphone. Close it and try again.') : tx('No encontré el micrófono. Escríbeme y ya.', 'I couldn’t find a microphone. You can type instead.'));
+    const q = await permiso(), ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1), and = /Android/.test(ua);
+    if (/Instagram|FBAN|FBAV|FB_IAB|TikTok|musical_ly|BytedanceWebview|WhatsApp|Line\//i.test(ua)) return A.avisa(tx('Aquí adentro no me dejan usar el micrófono. Abre asst.palfilo.com en Safari o Chrome, o escríbeme.', 'The microphone doesn’t work inside this app. Open asst.palfilo.com in Safari or Chrome, or type instead.'));
+    if (q?.state === 'prompt') return A.avisa(tx('Toca el micrófono otra vez y dale “Permitir” al cartel que sale.', 'Tap the microphone again and choose “Allow” when asked.'));
+    A.avisa(tx('El micrófono está bloqueado para esta página, por eso no sale el cartel. Préndelo así:', 'The microphone is blocked for this page, so the prompt won’t show. Turn it on like this:'), ios && /CriOS/.test(ua)
+      ? [tx('Abre Ajustes del iPhone y baja hasta Chrome', 'Open iPhone Settings and scroll to Chrome'), tx('Prende Micrófono', 'Turn on Microphone'), tx('Vuelve aquí y toca el micrófono', 'Come back and tap the microphone')]
+      : ios ? [tx('Toca el botón que está al lado de la dirección de la página', 'Tap the button next to the page address'), tx('Entra a los ajustes del sitio web', 'Open Website Settings'), tx('En Micrófono escoge Permitir, y recarga la página', 'Set Microphone to Allow, then reload')]
+      : and ? [tx('Toca el ícono que está a la izquierda de la dirección', 'Tap the icon to the left of the address'), tx('Entra a Permisos y prende Micrófono', 'Open Permissions and turn on Microphone'), tx('Si no aparece: Ajustes del teléfono, Aplicaciones, tu navegador, Permisos, Micrófono', 'Not there? Phone Settings, Apps, your browser, Permissions, Microphone')]
+      : [tx('Haz clic en el ícono que está a la izquierda de la dirección', 'Click the icon to the left of the address'), tx('Prende Micrófono', 'Turn on Microphone'), tx('Recarga la página', 'Reload the page')]);
+    if (q && !pendiente) { pendiente = true; q.addEventListener('change', () => { if (q.state !== 'denied') { pendiente = false; A.avisa(tx('Listo, toca el micrófono y háblame.', 'All set. Tap the microphone and talk to me.')); } }, { once: true }); }
+  }
+
   async function empieza() {
     if (g || mic.getAttribute('aria-busy') === 'true') return; mic.setAttribute('aria-busy', 'true'); sonando?.pause();
     const ctx = new Ctx(); let flujo;
     try { flujo = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } }); }
-    catch (e) { ctx.close(); mic.removeAttribute('aria-busy'); return A.avisa(/NotAllowed|Security/.test(e.name) ? tx('Para oírte necesito el micrófono. Dale permiso en el navegador, o escríbeme.', 'I need your microphone to hear you. Allow it in your browser, or type instead.') : tx('No encontré el micrófono. Escríbeme y ya.', 'I couldn’t find a microphone. You can type instead.')); }
+    catch (e) { ctx.close(); mic.removeAttribute('aria-busy'); return sinMicrofono(e); }
     mic.removeAttribute('aria-busy'); ctx.resume?.();
     const rec = new MediaRecorder(flujo), partes = [], an = ctx.createAnalyser(); an.fftSize = 512; ctx.createMediaStreamSource(flujo).connect(an);
     const yo = g = { ctx, flujo, rec, an, t0: performance.now(), niveles: [], manda: false };
