@@ -41,7 +41,7 @@ window.Asistente = (() => {
   /* para lo que tiene que contestar una persona: deja la pregunta y el celular o correo, y llega al panel (Respuestas)
      con un resumen: lo último que escribió la persona y lo que lleva en el pedido */
   const deja = (msg = '') => `<form class="chat__deja"><label>${tx('Tu pregunta', 'Your question')}<textarea name="pregunta" rows="2" maxlength="480">${esc(msg)}</textarea></label><label>${tx('Tu celular o tu correo', 'Your phone or email')}<input name="cel" type="text" inputmode="email" autocomplete="on" autocapitalize="none" spellcheck="false" placeholder="(650) 555-0123"></label><p class="chat__mal" role="alert" hidden></p><button type="submit">${tx('Enviar al equipo', 'Send to the team')}</button></form>`;
-  const boton = (d, o, solo) => `<button type="button" data-meter='${esc(JSON.stringify({ name: o.n || d.n, lines: o.linea, unit: o.p })).replace(/'/g, '&#39;')}'>${o.l && !solo ? `<span>${esc(o.l.replace('Personal (lata)', tx('Lata', 'Can')))}</span> ` : `<span>${tx('Agregar', 'Add')}</span> `}<b>${fmt(o.p)}</b></button>`;
+  const boton = (d, o, solo) => `<button type="button" data-meter='${esc(JSON.stringify({ name: o.n || d.n, lines: o.linea, unit: o.p, ...(o.q > 1 ? { q: o.q } : {}) })).replace(/'/g, '&#39;')}'>${o.l && !solo ? `<span>${o.q > 1 ? o.q + ' ' : ''}${esc(o.l.replace('Personal (lata)', tx('Lata', 'Can')))}</span> ` : `<span>${tx('Agregar', 'Add')}</span> `}<b>${fmt(o.p * (o.q || 1))}</b></button>`;
   const ficha = d => `<article class="chat__ficha${d.ancha ? ' ancha' : ''}">${d.lata ? `<i class="${d.lata}"></i>` : `<img src="${esc(d.foto)}" alt="" loading="lazy" onerror="this.src='${raiz}IMG/Pizzas/base-queso.webp?v=82'">`}<div><h3 lang="es">${esc(d.tipo === 'combo' ? d.corto : d.n)}</h3>${d.ing.length ? `<p>${esc(d.ing.join(', '))}</p>` : ''}</div><div class="chat__op">${d.op.map(o => boton(d, o)).join('')}</div></article>`;
   const fichas = L => L.map(ficha).join('');
 
@@ -240,7 +240,7 @@ window.Asistente = (() => {
       if (quieto) Cart.poner(r.carro.map(i => i.name ? { name: i.name, lines: i.lines, unit: i.unit, q: i.q } : { ...antes[i.o], q: i.q })); else r.carro.filter(i => i.name).forEach(i => Cart.add(i));
     }
     if (r.abre === 'pedido') abrePedido(); if (r.abre === 'pagar') luego(() => document.getElementById('send').click());
-    const B = (r.bloques || []).map(b => b.t === 'platos' ? fichas(b.ids.map(porId).filter(Boolean)) : b.t === 'equipo' ? deja(b.pregunta) : b.t === 'catering' ? ir(tx('Ver catering', 'See catering'), 'Pages/catering.html') : b.t === 'armar' ? ir(tx('Armarla en la página', 'Build it on the website'), 'Pages/pizza.html') : '');
+    const B = (r.bloques || []).map(b => b.t === 'platos' ? fichas(b.ids.map(porId).filter(Boolean)) : b.t === 'tamano' ? (d => d ? ficha({ ...d, op: b.op.map(o => ({ l: o.l, p: o.unit, n: o.name, linea: o.lines, q: o.q })) }) : '')(porId(b.id)) : b.t === 'equipo' ? deja(b.pregunta) : b.t === 'catering' ? ir(tx('Ver catering', 'See catering'), 'Pages/catering.html') : b.t === 'armar' ? ir(tx('Armarla en la página', 'Build it on the website'), 'Pages/pizza.html') : '');
     return r.texto.split('\n').filter(l => l.trim()).map(l => p(esc(l))).join('') + B.join('') + (r.carro && !r.abre && contar() ? SEGUIR() : '');
   }
   /* Los botones rápidos contestan con las respuestas fijas: salen al instante y no gastan IA. Lo que se dijo así
@@ -323,7 +323,7 @@ window.Asistente = (() => {
   document.addEventListener('click', e => {
     if (e.target.closest('[data-nueva]')) { if (CON_IA) { fetch(Checkout.API + '/chat/borrar', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ conversacion: charla }) }).catch(() => {}); nuevaCharla(); fallas = 0; } saluda(); espera = null; cola = []; sitio.scrollTop = 0; try { sessionStorage.removeItem(KEY); } catch (x) {} return inp.focus(); }
     const c = e.target.closest('[data-di]'); if (c) return void dice(c.dataset.di, null, true);
-    const m = e.target.closest('[data-meter]'); if (m) { Cart.add({ ...JSON.parse(m.dataset.meter), q: 1 }); m.classList.add('va'); setTimeout(() => m.classList.remove('va'), 1400); log.querySelectorAll('.chat__chips').forEach(x => x.remove()); globo('el', p(tx('Listo, va en tu pedido.', 'Done, it’s in your order.')) + SEGUIR()); baja(); guarda(); }
+    const m = e.target.closest('[data-meter]'); if (m) { Cart.add({ q: 1, ...JSON.parse(m.dataset.meter) }); m.classList.add('va'); setTimeout(() => m.classList.remove('va'), 1400); log.querySelectorAll('.chat__chips').forEach(x => x.remove()); globo('el', p(tx('Listo, va en tu pedido.', 'Done, it’s in your order.')) + SEGUIR()); baja(); guarda(); }
   });
   return { dice, conIA: CON_IA, avisa(t) { globo('el', p(esc(t))); baja(); } };
 })();
