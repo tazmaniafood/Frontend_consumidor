@@ -158,7 +158,7 @@
 
   /* ---------- Conócenos: mosaico ---------- */
   .conocenos { width: min(100% - 2 * var(--lado), 1680px); padding-block: var(--aire); display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(1.6rem, 4svh, 2.6rem); }
-  .mosaico { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: clamp(250px, 21vw, 370px); gap: clamp(0.7rem, 1vw, 1.1rem); }
+  .mosaico { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: minmax(clamp(250px, 21vw, 370px), auto); gap: clamp(0.7rem, 1vw, 1.1rem); }
   .tesela { position: relative; overflow: hidden; isolation: isolate; display: grid; align-content: end; gap: 0.5rem; padding: clamp(1.2rem, 1.8vw, 2rem); border-radius: 6px; background: var(--sup-2); }
   .tesela h3 { font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2.4rem); } .tesela p { font-weight: 700; line-height: 1.4; text-wrap: pretty; }
   .tesela::before { content: ""; position: absolute; inset: 0; z-index: -2; background: var(--f, none) var(--fp, 50% 50%) / cover; transition: transform 1.2s var(--ease); }
@@ -170,7 +170,7 @@
   .tesela .tesela__grande { max-width: 40ch; font-size: clamp(1.15rem, 1.45vw, 1.65rem); line-height: 1.3; }
   /* videos verticales en silencio: la comida adelante y la gente alrededor (JS/videos.js) */
   .video, .reel { grid-row: span 2; } :is(.video, .reel) video { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
-  .t-mesa { grid-row: 1 / span 2; grid-column: 3; } .t-pizza { grid-row: 1 / span 2; grid-column: 4; } .t-bocado { grid-row: 3 / span 2; grid-column: 1; } .t-mazorca { grid-row: 3 / span 2; grid-column: 2; } .t-salsa { grid-row: 3 / span 2; grid-column: 3; } .tesela--ven { grid-row: 3 / span 2; grid-column: 4; }
+  .t-mesa { grid-row: 1 / span 2; grid-column: 3; } .t-pizza { grid-row: 1 / span 2; grid-column: 4; } .t-bocado { grid-row: 3 / span 2; grid-column: 1; } .t-mazorca { grid-row: 3 / span 2; grid-column: 2; } .t-salsa { grid-row: 3 / span 2; grid-column: 3; } .tesela--ven { grid-row: 4; grid-column: 4; }
   :is(.video, .reel)::after { background: linear-gradient(to top, rgb(13 9 25 / 0.92), rgb(13 9 25 / 0.55) 24%, transparent 46%); }
   .reel h3 a { color: inherit; text-decoration: none; } .reel h3 a::after { content: ""; position: absolute; inset: 0; } .reel:hover h3 { color: var(--mango); }
   .reel:has(a:focus-visible) { outline: 3px solid var(--crema); outline-offset: 3px; }
@@ -180,22 +180,19 @@
   .fiesta { position: relative; isolation: isolate; display: grid; align-items: center; min-height: clamp(210px, 32svh, 320px); padding: 1.8rem var(--lado); overflow: hidden; }
   .fiesta > img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 60% 62%; } .fiesta::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(var(--noche), transparent 18%, transparent 78%, var(--noche)), linear-gradient(to right, rgb(13 9 25 / 0.88) 20%, rgb(13 9 25 / 0.3) 75%); }
   /* acostado: título, frase y botón en una sola línea */
-  .fiesta__tx { display: grid; justify-items: start; gap: 0.5rem; } .fiesta .titulo { margin: 0; font-size: clamp(1.9rem, 3.1vw, 3.4rem); } .fiesta__tx p { max-width: 44ch; font-weight: 800; font-size: clamp(1.1rem, 0.9rem + 0.45vw, 1.4rem); line-height: 1.35; text-wrap: balance; } .fiesta .flecha { min-height: 54px; margin-top: 0.7rem; }
+  .fiesta__tx { display: grid; justify-items: start; gap: 0.5rem; } .fiesta .titulo { margin: 0; font-size: clamp(1.9rem, 3.1vw, 3.4rem); } .fiesta__tx p { max-width: 44ch; font-weight: 700; font-size: clamp(0.95rem, 0.85rem + 0.2vw, 1.1rem); line-height: 1.4; text-wrap: balance; } .fiesta .flecha { min-height: 54px; margin-top: 0.7rem; }
 
-  /* ---------- Habla costeño: 100 palabras en tarjetas que se pasan de lado (JS/palabras.js) ---------- */
-  .dicho { min-width: 0; margin-top: clamp(0.8rem, 2svh, 1.6rem); } .dicho__cab { display: flex; align-items: end; justify-content: space-between; gap: 1rem 2rem; }
-  .dicho h3 { font-size: clamp(1.8rem, 1.2rem + 1.8vw, 3rem); } .dicho__cab p { margin-top: 0.3rem; color: var(--texto-2); font-weight: 700; font-size: clamp(1rem, 0.9rem + 0.3vw, 1.25rem); line-height: 1.35; text-wrap: pretty; }
-  .dicho__mando { flex: none; display: flex; align-items: center; gap: 0.5rem; } .dicho__n { min-width: 5.2ch; text-align: center; font: 800 1rem/1 var(--f-texto); font-variant-numeric: tabular-nums; color: var(--texto-2); white-space: nowrap; }
-  .dicho__ir { display: grid; place-items: center; width: 50px; height: 50px; padding: 0; border: 0; border-radius: 12px; background: var(--mango); color: var(--noche); cursor: pointer; } .dicho__ir:hover { filter: brightness(1.08); } .dicho__ir:disabled { background: var(--sup-2); color: var(--texto-3); cursor: default; filter: none; }
-  .dicho__ir svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-  .dicho__grupos { display: flex; gap: 1.6rem; margin-top: 1rem; overflow-x: auto; scrollbar-width: none; } .dicho__grupos::-webkit-scrollbar { display: none; }
-  .dicho__grupos button { flex: none; min-height: 44px; padding: 0; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--texto-2); font: 800 1.05rem/1 var(--f-texto); cursor: pointer; } .dicho__grupos button:hover { color: var(--crema); } .dicho__grupos button[aria-pressed="true"] { color: var(--mango); border-color: var(--mango); }
-  .dicho__pista { --g: clamp(0.7rem, 1vw, 1.1rem); position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 3 * var(--g)) / 4); gap: var(--g); margin: 1rem 0 0; padding: 0; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; list-style: none; } .dicho__pista::-webkit-scrollbar { display: none; }
-  .dicho__c { scroll-snap-align: start; display: grid; grid-template-rows: auto 1fr auto; gap: 0.6rem; min-height: 280px; padding: 1.4rem 1.4rem 1.2rem; border-radius: 6px; background: var(--crema); color: var(--noche); }
-  .dicho__c h4 { font-size: clamp(1.7rem, 1.2rem + 1vw, 2.3rem); line-height: 1.02; color: var(--uva); } .dicho__c > p { font-weight: 700; font-size: 1.05rem; line-height: 1.4; text-wrap: pretty; }
-  .dicho__ej { padding-top: 0.75rem; border-top: 1.5px solid rgb(13 9 25 / 0.16); } .dicho__ej q { display: block; font-weight: 900; line-height: 1.3; quotes: "“" "”"; } .dicho__ej small { display: block; margin-top: 0.2rem; font-weight: 600; font-size: 0.95rem; line-height: 1.3; color: rgb(13 9 25 / 0.72); }
-  .dicho :focus-visible { outline: 3px solid var(--mango); outline-offset: 3px; }
-  @media (max-width: 1199px) { .dicho__pista { grid-auto-columns: calc((100% - 2 * var(--g)) / 3); } } @media (max-width: 899px) { .dicho__pista { grid-auto-columns: calc((100% - var(--g)) / 2); } }
+  /* ---------- Habla costeño: el cuadro que pasa palabras una por una (JS/palabras.js) ---------- */
+  .dicho { grid-row: 3; grid-column: 4; grid-template-rows: auto 1fr auto; align-content: stretch; gap: 0.6rem; background: var(--crema); color: var(--noche); } .dicho::after { display: none; }
+  .tesela .dicho__t { font: 800 1rem/1.2 var(--f-texto); color: rgb(13 9 25 / 0.68); }
+  .dicho__vista { display: grid; align-items: center; } .dicho__hoja { grid-area: 1 / 1; display: grid; gap: 0.45rem; } .dicho__mide { position: absolute; visibility: hidden; left: 0; right: 0; padding-inline: inherit; }
+  .tesela .dicho__p { font-weight: 400; font-size: clamp(1.8rem, 1.1rem + 1.5vw, 2.9rem); line-height: 1; color: var(--uva); text-wrap: balance; }
+  .tesela .dicho__hoja p:not(.dicho__p) { font-size: clamp(1rem, 0.85rem + 0.3vw, 1.2rem); line-height: 1.3; } .tesela .dicho__hoja .dicho__ej { font-weight: 600; color: rgb(13 9 25 / 0.74); } .dicho__ej q { quotes: "“" "”"; } .dicho__ej small { font-size: 1em; } .dicho__ej small::before { content: "= "; }
+  .dicho__mando { display: flex; align-items: center; gap: 0.35rem; margin-left: -0.55rem; } .dicho__mando button { display: grid; place-items: center; width: 44px; height: 40px; padding: 0; border: 0; border-radius: 10px; background: none; color: var(--noche); cursor: pointer; } .dicho__mando button:hover { background: rgb(13 9 25 / 0.09); }
+  .dicho__mando svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; } .dicho__mando .s { display: none; fill: currentColor; } .parado .dicho__mando .s { display: block; } .parado .dicho__mando .p { display: none; }
+  .dicho__n { margin-left: auto; font: 800 0.95rem/1 var(--f-texto); font-variant-numeric: tabular-nums; color: rgb(13 9 25 / 0.68); }
+  .dicho__barra { position: absolute; left: 0; right: 0; bottom: 0; height: 5px; background: var(--mango); transform: scaleX(0); transform-origin: 0 50%; }
+  .dicho :focus-visible { outline: 3px solid var(--uva); outline-offset: 1px; }
   .tesela--ven::after { display: none; }
   .tesela--ven :focus-visible { outline-color: var(--uva); }
   .tesela--ven { background: var(--mango-deg); color: var(--noche); align-content: center; justify-items: start; gap: 0.7rem; } .tesela--ven h3 { font-size: clamp(1.5rem, 0.9rem + 1.15vw, 2.3rem); }
@@ -247,7 +244,7 @@
 
     .conocenos { width: calc(100% - 2rem); } .conocenos .titulo { text-align: center; }
     .mosaico { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: row dense; grid-auto-rows: minmax(max(200px, 44vw), auto); }
-    .mosaico > * { grid-area: auto; } .tesela--lema, .tesela--calle, .tesela--ven { grid-column: 1 / -1; } .video, .reel { grid-row: span 2; }
+    .mosaico > * { grid-area: auto; } .tesela--lema, .tesela--calle, .dicho, .tesela--ven { grid-column: 1 / -1; } .video, .reel { grid-row: span 2; }
     .t-bocado { grid-column: 1 / -1; grid-row: span 3; } :is(.video, .reel) h3 { font-size: min(5.2vw, 2.2rem); } .t-bocado h3 { font-size: min(8vw, 3rem); } .tesela--lema .plana { font-size: min(8.4vw, 3.6rem); }
     .tesela { padding: 1.1rem; } .tesela p { font-size: 1rem; } .tesela .tesela__grande { font-size: clamp(1.15rem, 4.9vw, 1.9rem); } .tesela--calle { --fp: 40% 50%; }
     .en-vitrina .barra-pulgar.on, .en-mesa .barra-pulgar.on, .en-menu .barra-pulgar.on { translate: 0 110%; visibility: hidden; }

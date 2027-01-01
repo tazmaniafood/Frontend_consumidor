@@ -1,4 +1,6 @@
-/* Habla costeño: el diccionario de la portada, en tarjetas que se pasan de lado.
+/* Habla costeño: el cuadro del mosaico que va pasando palabras, una por una.
+   Cambia solo mientras está a la vista; se detiene con el mouse encima, con el botón de pausa o si
+   la persona la pasa a mano (flechas o dedo), y al rato sigue.
    Para sumar una palabra, agrega una línea en su grupo:
    [palabra, qué significa, ejemplo, what it means, the example in English]
    En inglés el ejemplo sale en costeño y debajo su traducción. */
@@ -115,25 +117,44 @@
       ['Arroyo', 'Río que se arma en la calle cuando llueve duro en Barranquilla.', 'No cruces, que bajó el arroyo.', 'A river that forms in the streets when it pours in Barranquilla.', 'Don’t cross, the street’s a river.'],
     ] },
   ];
-  const T = []; GRUPOS.forEach((g, k) => { g.desde = T.length; g.p.forEach(p => T.push([k, p])); });
+  const DURA = 6500; /* milisegundos que se queda cada palabra */
+  /* las primeras seis van en orden; después se turnan los grupos, para que no salgan veinte comidas seguidas */
+  const colas = GRUPOS.map(g => [...g.p]), T = colas[0].splice(0, 6);
+  while (colas.some(c => c.length)) colas.forEach(c => { if (c.length) T.push(c.shift()); });
   const seguro = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
-  const pista = caja.querySelector('.dicho__pista'), cuenta = caja.querySelector('.dicho__n'), tabs = caja.querySelector('.dicho__grupos'), [atras, sigue] = caja.querySelectorAll('.dicho__ir');
-  pista.innerHTML = T.map(([, p], i) => `<li class="dicho__c" aria-label="${i + 1} / ${T.length}"><h4 class="plana" lang="es">${seguro(p[0])}</h4><p>${seguro(p[en ? 3 : 1])}</p><div class="dicho__ej"><q lang="es">${seguro(p[2])}</q>${en ? `<small>${seguro(p[4])}</small>` : ''}</div></li>`).join('');
-  tabs.innerHTML = GRUPOS.map((g, k) => `<button type="button" data-g="${k}">${en ? g.en : g.es}</button>`).join('');
-  const C = [...pista.children], B = [...tabs.children]; let i = -1;
-  const paso = () => C[1].offsetLeft - C[0].offsetLeft, caben = () => Math.max(1, Math.floor((pista.clientWidth + 1) / paso()));
-  const ir = (k, suave = true) => pista.scrollTo({ left: Math.max(0, k) * paso(), behavior: suave && !quieto ? 'smooth' : 'instant' });
-  function mira() {
-    const fin = pista.scrollLeft + pista.clientWidth >= pista.scrollWidth - 4, k = Math.min(T.length - 1, Math.round(pista.scrollLeft / paso()));
-    atras.disabled = pista.scrollLeft < 4; sigue.disabled = fin;
-    if (k === i) return; i = k;
-    cuenta.textContent = (k + 1) + ' / ' + T.length; const g = T[k][0];
-    B.forEach((b, j) => b.setAttribute('aria-pressed', j === g));
-    const b = B[g]; if (tabs.scrollWidth > tabs.clientWidth) tabs.scrollTo({ left: b.offsetLeft - (tabs.clientWidth - b.offsetWidth) / 2, behavior: quieto ? 'instant' : 'smooth' });
+  const vista = caja.querySelector('.dicho__vista'), cuenta = caja.querySelector('.dicho__n'), barra = caja.querySelector('.dicho__barra'), pausa = caja.querySelector('[data-d="0"]');
+  const hoja = p => `<div class="dicho__hoja"><p class="plana dicho__p" lang="es">${seguro(p[0])}</p><p>${seguro(p[en ? 3 : 1])}</p><p class="dicho__ej"><q lang="es">${seguro(p[2])}</q>${en ? ` <small>${seguro(p[4])}</small>` : ''}</p></div>`;
+  let i = 0, aLaVista = false, encima = false, parado = quieto, reloj = null;
+  const pinta = () => { cuenta.textContent = (i + 1) + ' / ' + T.length; };
+  function ir(d) {
+    i = (i + d + T.length) % T.length; const vieja = vista.lastElementChild; vista.insertAdjacentHTML('beforeend', hoja(T[i])); const nueva = vista.lastElementChild; pinta();
+    [...vista.children].slice(0, -2).forEach(x => x.remove());
+    if (quieto) return vieja.remove();
+    const s = Math.sign(d), e = { duration: 480, easing: 'cubic-bezier(0.2, 0.9, 0.25, 1)', fill: 'both' };
+    vieja.setAttribute('aria-hidden', 'true'); vieja.animate([{ transform: 'none', opacity: 1 }, { transform: `translateX(${-45 * s}%)`, opacity: 0 }], { ...e, duration: 300 }).onfinish = () => vieja.remove();
+    nueva.animate([{ transform: `translateX(${60 * s}%)`, opacity: 0 }, { transform: 'none', opacity: 1 }], e);
   }
-  pista.addEventListener('scroll', mira, { passive: true }); addEventListener('resize', () => { i = -1; mira(); });
-  sigue.addEventListener('click', () => ir(i + caben())); atras.addEventListener('click', () => ir(i - caben()));
-  tabs.addEventListener('click', e => { const b = e.target.closest('[data-g]'); if (b) ir(GRUPOS[b.dataset.g].desde, false); });
-  pista.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); ir(i + d); } });
-  mira();
+  /* la rayita de abajo es el reloj: cuando se llena, pasa la palabra */
+  function anda() {
+    const va = aLaVista && !encima && !parado && !document.hidden;
+    caja.classList.toggle('parado', parado); pausa.setAttribute('aria-label', parado ? (en ? 'Play' : 'Seguir') : (en ? 'Pause' : 'Pausar'));
+    if (quieto && parado) return void reloj?.cancel();
+    if (!reloj || reloj.playState === 'finished' || reloj.playState === 'idle') { if (!va) return; reloj = barra.animate([{ transform: 'scaleX(0)' }, { transform: 'none' }], { duration: DURA, easing: 'linear' }); reloj.onfinish = () => { ir(1); anda(); }; return; }
+    va ? reloj.play() : reloj.pause();
+  }
+  const aMano = d => { reloj?.cancel(); reloj = null; ir(d); anda(); };
+  caja.addEventListener('click', e => { const b = e.target.closest('[data-d]'); if (!b) return; const d = +b.dataset.d; if (d) aMano(d); else { parado = !parado; anda(); } });
+  caja.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { encima = true; anda(); } }); caja.addEventListener('pointerleave', () => { encima = false; anda(); });
+  let x0 = 0, y0 = 0;
+  caja.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  caja.addEventListener('touchend', e => { const t = e.changedTouches[0], dx = x0 - t.clientX; if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(y0 - t.clientY) * 1.4) aMano(Math.sign(dx)); }, { passive: true });
+  document.addEventListener('visibilitychange', anda);
+  new IntersectionObserver(([e]) => { aLaVista = e.isIntersecting; anda(); }, { threshold: 0.5 }).observe(caja);
+  /* el cuadro mide lo que pida la palabra más larga: así nada brinca al pasar */
+  function mide() {
+    const m = document.createElement('div'); m.className = 'dicho__mide'; m.innerHTML = T.map(hoja).join(''); vista.append(m);
+    const h = Math.max(...[...m.children].map(x => x.offsetHeight)); m.remove(); vista.style.minHeight = Math.ceil(h) + 'px';
+  }
+  vista.innerHTML = hoja(T[0]); pinta(); mide(); document.fonts?.ready.then(mide);
+  let an = innerWidth; addEventListener('resize', () => { if (innerWidth !== an) { an = innerWidth; mide(); } });
 })();
