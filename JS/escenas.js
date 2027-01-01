@@ -57,14 +57,12 @@
     corriendo = tl.tweenTo(sig, { duration: lejos ? PASO * 0.45 : PASO, ease: 'none', onComplete() { corriendo = null; actual = sig; avanzar(); } });
   }
   const saltarA = k => { corriendo?.kill(); corriendo = null; actual = meta = k; tl.time(k); pintar(); Combos.marca(k); };
-  if (matchMedia('(max-width: 720px)').matches) {
-    /* En celular la vitrina se queda fija mientras se baja y el scroll del propio teléfono decide el combo:
-       nada lo frena ni lo secuestra. Las tres paradas (.parada, scroll-snap en movil.css) hacen que cada
-       deslizón pare en un combo. También se pasan de lado con el dedo o tocando el nombre. */
-    for (let k = 0; k < N; k++) { const p = document.createElement('i'); p.className = 'parada'; p.style.setProperty('--k', k); p.setAttribute('aria-hidden', 'true'); vit.append(p); }
+  if (matchMedia('(max-width: 720px), (hover: none) and (pointer: coarse)').matches) {
+    /* Con el dedo la vitrina se queda fija mientras se baja y el scroll del propio teléfono decide el combo.
+       La página nunca se mueve sola: ni imán ni paradas. También se pasan de lado con el dedo o tocando el nombre. */
     const tope = () => $('.carpa').offsetHeight, ini = () => vit.getBoundingClientRect().top + scrollY - tope(), largo = () => vit.offsetHeight - marco.offsetHeight, sitio = k => ini() + largo() * k / (N - 1);
-    const cual = () => gsap.utils.clamp(0, N - 1, Math.round((scrollY - ini()) / largo() * (N - 1)));
-    const mira = () => { const k = cual(); if (k === meta) return; meta = k; avanzar(); };
+    /* hay que pasar bien la mitad para cambiar: con el dedo quieto en el borde no brinca de uno a otro */
+    const mira = () => { const d = gsap.utils.clamp(0, N - 1, (scrollY - ini()) / largo() * (N - 1)); if (Math.abs(d - meta) < 0.62) return; meta = Math.round(d); avanzar(); };
     addEventListener('scroll', mira, { passive: true });
     const ir = (k, suave = 'smooth') => scrollTo({ top: sitio(gsap.utils.clamp(0, N - 1, k)), behavior: suave });
     let x0 = 0, yy = 0;

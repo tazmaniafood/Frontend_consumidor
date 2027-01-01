@@ -311,7 +311,7 @@ html[lang="en"] .es, html[lang="es"] .en { display: none !important; }
 /* ---------- Telón entre páginas: la noche baja con la baldosa, cubre todo y vuelve a subir ---------- */
 html.telon body::after, html.telon-baja body::after {
   content: ""; position: fixed; left: 0; right: 0; top: 0; height: calc(100vh + 160px); z-index: 9999; pointer-events: none;
-  background: url("../IMG/Marca/logo-principal.png?v=195") center calc(50% - 80px) / min(360px, 72vw) auto no-repeat, var(--velo), var(--baldosa);
+  background: url("../IMG/Marca/logo-principal.png?v=196") center calc(50% - 80px) / min(360px, 72vw) auto no-repeat, var(--velo), var(--baldosa);
   -webkit-mask: linear-gradient(#000 calc(100% - 160px), transparent);
   mask: linear-gradient(#000 calc(100% - 160px), transparent);
   translate: 0 0; will-change: translate;
@@ -342,7 +342,7 @@ html, body { overflow-x: clip; }
 .menu a { background: none; border: 0; box-shadow: none; color: var(--crema); padding: 0.62rem 0.55rem 0.55rem; }
 .menu a:hover { background: none; color: var(--mango); transform: none; }
 .menu a[aria-current="page"] { background: var(--mango-deg); color: var(--noche); }
-.pie__meta { color: var(--texto-2); }
+.pie__meta { color: var(--texto-2); } .pie__correo a { display: inline-block; padding: 0.3rem 0.5rem; color: inherit; text-decoration: none; } .pie__correo a:hover, .pie__correo a:focus-visible { text-decoration: underline; }
 /* en celular la carpa tiene dos filas: los enlaces a secciones dejan ver el título */
 @media (max-width: 720px) { html { scroll-padding-top: 111px; } }
 

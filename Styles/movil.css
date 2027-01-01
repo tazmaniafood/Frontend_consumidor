@@ -80,8 +80,7 @@
   .inicio li:first-child .puesto { min-height: 176px; align-content: center; padding: 0.9rem 45% 0.9rem 74px; } .inicio li:first-child .puesto__n { left: 0.06em; top: 50%; translate: 0 -46%; font-size: 9rem; } .inicio li:first-child .puesto__foto { top: 50%; right: -14px; translate: 0 -50%; width: 52%; max-width: 230px; } .inicio li:first-child .puesto__nombre { font-size: 1.7rem; } .inicio li:first-child .puesto__que { font-size: 1rem; } .inicio li:first-child .puesto__precio { position: static; } .inicio li:first-child .puesto__precio .letrero { font-size: 2.3rem; } .inicio li:first-child .puesto__tx { padding: 0; }
 
   /* combos: fijos mientras se baja; --tramo es cuánto se desliza entre uno y otro */
-  .con-escenas .inicio .vitrina { --tramo: 42svh; position: relative; height: calc(var(--alto) + 2 * var(--tramo)); } .con-escenas .inicio .vitrina__marco { position: sticky; top: var(--barra); height: var(--alto); touch-action: pan-y; }
-  html.con-escenas { scroll-snap-type: y proximity; } .parada { position: absolute; left: 0; top: calc(var(--k) * var(--tramo)); width: 1px; height: 1px; scroll-snap-align: start; scroll-snap-stop: always; scroll-margin-top: var(--barra); pointer-events: none; }
+  .con-escenas .inicio .vitrina { --tramo: 50svh; position: relative; height: calc(var(--alto) + 2 * var(--tramo)); } .con-escenas .inicio .vitrina__marco { position: sticky; top: var(--barra); height: var(--alto); touch-action: pan-y; }
   .inicio .tablero__pregunta { font-size: 1.35rem; } .inicio .combo__nombre { font-size: 1.05rem; } .inicio .trae b { font-size: 1rem; } .inicio .combo__precio .letrero { font-size: 2.3rem; } .inicio .combo__precio .letrero small { margin: 0 0.08em; font-size: 0.6em; line-height: 1.1; } .inicio .combo__pide .flecha { min-height: 46px; font-size: 1.15rem; }
 
   /* el menú: cuatro en cuadrícula, se ve completo de una */
