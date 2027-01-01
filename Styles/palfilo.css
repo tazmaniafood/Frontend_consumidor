@@ -311,7 +311,7 @@ html[lang="en"] .es, html[lang="es"] .en { display: none !important; }
 /* ---------- Telón entre páginas: la noche baja con la baldosa, cubre todo y vuelve a subir ---------- */
 html.telon body::after, html.telon-baja body::after {
   content: ""; position: fixed; left: 0; right: 0; top: 0; height: calc(100vh + 160px); z-index: 9999; pointer-events: none;
-  background: url("../IMG/Marca/logo-principal.png?v=196") center calc(50% - 80px) / min(360px, 72vw) auto no-repeat, var(--velo), var(--baldosa);
+  background: url("../IMG/Marca/logo-principal.png?v=197") center calc(50% - 80px) / min(360px, 72vw) auto no-repeat, var(--velo), var(--baldosa);
   -webkit-mask: linear-gradient(#000 calc(100% - 160px), transparent);
   mask: linear-gradient(#000 calc(100% - 160px), transparent);
   translate: 0 0; will-change: translate;
