@@ -16,8 +16,7 @@ window.Asistente = (() => {
   const norm = s => ' ' + s.toLowerCase().replace(/[;+&\n]|,(?!\d)/g, ' y ').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/['’´`]/g, '').replace(/[^a-z0-9.$]+/g, ' ').replace(/\.(?!\d)/g, ' ').replace(/\s+/g, ' ').trim() + ' ';
   const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* por ahora la IA solo contesta en la prueba (?prueba=1). Para todos: const CON_IA = !!Checkout.API */
-  const CON_IA = !!Checkout.API && Checkout.prueba;
+  const CON_IA = !!Checkout.API; /* en GitHub Pages no hay servidor: contestan las respuestas fijas */
 
   /* ---------- 1. El menú, leído de las mismas páginas de la tienda ---------- */
   let menu = null, pidiendo = null;

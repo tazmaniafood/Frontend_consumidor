@@ -6,7 +6,7 @@
    - Si algo falla se dice y el pedido no se pierde. Cada pedido lleva una clave: reintentar no lo repite.
    - Con tarjeta se paga en la página de Stripe y se vuelve con ?pago=<clave>: aquí se le pregunta al
      servidor si quedó pago. Si los pagos en línea están apagados, el negocio manda el link al celular.
-   - ?prueba=1 prende lo que se está probando (pago con la clave de prueba y la IA del chat) solo en esa pestaña.
+   - Con la clave de prueba de Stripe se avisa en el formulario y el pedido entra marcado PRUEBA.
    Checkout.mandar(ruta, datos) también lo usan catering y el asistente. */
 window.Checkout = (() => {
   const KEY = 'palfilo-cliente';
@@ -15,7 +15,7 @@ window.Checkout = (() => {
   let mem = {}; try { mem = JSON.parse(localStorage.getItem(KEY) || localStorage.getItem('taz-cliente') || '{}') || {}; } catch (e) {}
   if (mem.dir && !mem.calle) mem.calle = mem.dir; /* datos guardados con el formulario viejo */
   let cart = [];
-  const prueba = (() => { try { const q = new URLSearchParams(location.search).get('prueba'); if (q === '1') sessionStorage.setItem('palfilo-prueba', '1'); if (q === '0') sessionStorage.removeItem('palfilo-prueba'); return sessionStorage.getItem('palfilo-prueba') === '1'; } catch (e) { return false; } })();
+  let prueba = false; /* el servidor tiene la clave de prueba de Stripe: se paga, pero no se cobra */
   let enLinea = false; /* lo dice el servidor: ¿se puede pagar aquí mismo? */
 
   const campo = (n, label, at, extra = '') => `<div class="ck-in${extra}"><label for="ck-${n}">${label}</label><input id="ck-${n}" name="${n}" ${at} aria-describedby="ck-${n}-e"><p class="ck-mal" id="ck-${n}-e" hidden></p></div>`;
@@ -142,6 +142,7 @@ window.Checkout = (() => {
     const esta = JSON.stringify(datos); if (esta !== firma) { firma = esta; clave = nuevaClave(); }
     yendo = true; const go = $('.ck-go'), va = $('#ckVa').textContent; go.disabled = true; $('#ckVa').textContent = tx('Mandando…', 'Sending…');
     try {
+      await alistaPago(); $('#ckVa').textContent = tx('Mandando…', 'Sending…');
       const r = await mandar('/pedidos', { ...datos, clave, ...(prueba ? { prueba: true } : {}), sitio: location.hostname.startsWith('asst.') ? 'asst' : 'tienda', conversacion: charla() });
       /* a pagar: el pedido se queda en el carrito hasta que Stripe diga que sí */
       if (r.pagar && /^https:\/\/checkout\.stripe\.com\//.test(r.pagar)) { $('#ckVa').textContent = tx('Abriendo el pago…', 'Opening payment…'); location.href = r.pagar; return; }
@@ -162,10 +163,10 @@ window.Checkout = (() => {
   let opciones = null;
   const pregunta = () => opciones ||= (API ? fetch(API + '/opciones').then(r => r.ok ? r.json() : {}) : Promise.resolve({})).catch(() => { opciones = null; return {}; });
   async function alistaPago() {
-    const o = await pregunta(); enLinea = o.pagos === 'real' || (o.pagos === 'prueba' && prueba);
+    const o = await pregunta(); enLinea = !!o.pagos; prueba = o.pagos === 'prueba';
     if (enLinea) $('#ckConTarjeta').textContent = tx('O Apple Pay y Google Pay, en Stripe', 'Or Apple Pay and Google Pay, on Stripe');
     if (!yendo) $('#ckVa').textContent = dice();
-    $('#ckPrueba').hidden = !(enLinea && o.pagos === 'prueba');
+    $('#ckPrueba').hidden = !prueba;
   }
   /* de vuelta de Stripe */
   async function volvio(k, sinPagar) {
@@ -180,7 +181,7 @@ window.Checkout = (() => {
 
   let puesto = false;
   { const q = new URLSearchParams(location.search), k = q.get('pago'); if (API && k && /^[0-9a-f-]{36}$/i.test(k)) addEventListener('load', () => volvio(k, q.has('volvio'))); }
-  return { API, prueba, mandar, nuevaClave, bonito, digitos, open(c) {
+  return { API, mandar, nuevaClave, bonito, digitos, open(c) {
     cart = c; if (!cart.length) return;
     if (!puesto) { puesto = true; DATOS.forEach(k => { if (mem[k]) f[k].value = mem[k]; }); if (mem.cel) f.cel.value = bonito(mem.cel); if (mem.pago) f.pago.value = mem.pago; }
     abierto = false; vista(false); alistaPago(); $('#ckFin').className = 'btn btn--primario btn--grande'; $('#ckFin').textContent = tx('Listo', 'Done');
