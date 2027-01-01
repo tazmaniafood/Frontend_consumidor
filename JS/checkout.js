@@ -15,6 +15,8 @@ window.Checkout = (() => {
   let cart = [];
 
   const campo = (n, label, at, extra = '') => `<div class="ck-in${extra}"><label for="ck-${n}">${label}</label><input id="ck-${n}" name="${n}" ${at} aria-describedby="ck-${n}-e"><p class="ck-mal" id="ck-${n}-e" hidden></p></div>`;
+  /* una parte de la dirección: van todas en la misma caja y los avisos salen debajo */
+  const parte = (n, label, at, extra = '') => `<div class="ck-in${extra}"><label for="ck-${n}">${label}</label><input id="ck-${n}" name="${n}" ${at}${/calle|ciudad/.test(n) ? ` aria-describedby="ck-${n}-e"` : ''}></div>`;
   const opc = (g, v, t, s, logo = '') => `<label class="ck-op"><input type="radio" name="${g}" value="${v}">${logo}<span><b>${t}</b><small>${s}</small></span></label>`;
   const opcional = `<i>${tx('opcional', 'optional')}</i>`;
   const dlg = document.createElement('dialog'); dlg.className = 'ck'; dlg.setAttribute('aria-labelledby', 'ckT');
@@ -29,11 +31,15 @@ window.Checkout = (() => {
       <div class="ck-campos" id="ckCampos">
         ${campo('nombre', tx('Nombre', 'Name'), 'autocomplete="name" autocapitalize="words" enterkeyhint="next"')}
         ${campo('cel', tx('Celular', 'Phone'), 'type="tel" inputmode="tel" autocomplete="tel" placeholder="(650) 555-0123" enterkeyhint="next"')}
-        ${campo('calle', tx('Calle y número', 'Street address'), 'autocomplete="address-line1" enterkeyhint="next"', ' largo')}
-        ${campo('apto', tx('Apto', 'Apt') + ' ' + opcional, 'autocomplete="address-line2" enterkeyhint="next"')}
-        ${campo('ciudad', tx('Ciudad', 'City'), 'autocomplete="address-level2" enterkeyhint="next"')}
-        ${campo('zip', 'ZIP', 'inputmode="numeric" autocomplete="postal-code" maxlength="5" enterkeyhint="next"')}
-        ${campo('ref', tx('Cómo llegar', 'Directions') + ' ' + opcional, `placeholder="${tx('Ej. portón azul, timbre 4', 'E.g. blue gate, bell 4')}" enterkeyhint="done"`, ' ancho')}
+        <div class="ck-dir" role="group" aria-labelledby="ckDirT"><p class="ck-dir__t" id="ckDirT">${tx('Dirección', 'Address')}</p>
+          <div class="ck-dir__caja">
+            ${parte('calle', tx('Calle y número', 'Street and number'), 'autocomplete="address-line1" enterkeyhint="next"', ' ancho')}
+            ${parte('apto', tx('Apto', 'Apt') + ' ' + opcional, 'autocomplete="address-line2" enterkeyhint="next"')}
+            ${parte('ciudad', tx('Ciudad', 'City'), 'autocomplete="address-level2" autocapitalize="words" enterkeyhint="next"')}
+            ${parte('ref', tx('Cómo llegar', 'Directions') + ' ' + opcional, `placeholder="${tx('Portón azul, timbre 4', 'Blue gate, bell 4')}" enterkeyhint="done"`, ' ancho')}
+          </div>
+          <p class="ck-mal" id="ck-calle-e" hidden></p><p class="ck-mal" id="ck-ciudad-e" hidden></p>
+        </div>
         <label class="ck-check"><input type="checkbox" name="recordar" checked><span>${tx('Recordar mis datos', 'Remember my details')}</span></label>
       </div>
     </fieldset>
@@ -57,7 +63,6 @@ window.Checkout = (() => {
     cel: () => { const s = v('cel'), n = digitos(s).length; return !s ? tx('Escribe tu celular', 'Enter your phone number') : (s.startsWith('+') && !/^\+1/.test(s) ? n >= 8 : n === 10) ? '' : tx('Deben ser 10 números. Si no es de EE. UU., empieza con +', 'It should have 10 digits. Outside the US, start with +'); },
     calle: () => /\S{1,}.*\d|\d.*\S/.test(v('calle')) ? '' : v('calle') ? tx('Falta el número de la casa', 'The house number is missing') : tx('Escribe la calle y el número', 'Enter the street and number'),
     ciudad: () => v('ciudad') ? '' : tx('Escribe la ciudad', 'Enter the city'),
-    zip: () => /^\d{5}$/.test(v('zip')) ? '' : tx('Son 5 números', '5 digits'),
     pago: () => f.pago.value ? '' : tx('Escoge cómo pagas', 'Choose how you’ll pay'),
   };
   function revisar(k, callado) {
@@ -66,7 +71,7 @@ window.Checkout = (() => {
     if (i) { i.setAttribute('aria-invalid', m ? 'true' : 'false'); i.closest('.ck-in').classList.toggle('mal', !!m); } else p.closest('fieldset').classList.toggle('mal', !!m);
     return !m;
   }
-  const DATOS = ['nombre', 'cel', 'calle', 'apto', 'ciudad', 'zip', 'ref'];
+  const DATOS = ['nombre', 'cel', 'calle', 'apto', 'ciudad', 'ref'];
   function guardar() {
     try {
       if (!f.recordar.checked) { localStorage.removeItem(KEY); localStorage.removeItem('taz-cliente'); return; }
@@ -75,14 +80,13 @@ window.Checkout = (() => {
   }
   let abierto = false; /* los campos se abren si falta algo o si la persona toca "Cambiar" */
   function sync() {
-    const lleno = ['nombre', 'cel', 'calle', 'ciudad', 'zip'].every(k => revisar(k, true)); if (!lleno) abierto = true;
+    const lleno = ['nombre', 'cel', 'calle', 'ciudad'].every(k => revisar(k, true)); if (!lleno) abierto = true;
     $('#ckCampos').hidden = !abierto; $('#ckResumen').hidden = abierto;
-    $('#ckResumen p').textContent = [v('nombre') + ' · ' + v('cel'), [v('calle'), v('apto'), v('ciudad'), v('zip')].filter(Boolean).join(', ')].filter(Boolean).join('\n');
+    $('#ckResumen p').textContent = [v('nombre') + ' · ' + v('cel'), [v('calle'), v('apto'), v('ciudad')].filter(Boolean).join(', ')].filter(Boolean).join('\n');
   }
   f.addEventListener('input', e => {
     const i = e.target;
     if (i.name === 'cel' && i.selectionStart === i.value.length && e.inputType !== 'deleteContentBackward') i.value = bonito(i.value);
-    if (i.name === 'zip') i.value = i.value.replace(/\D/g, '').slice(0, 5);
     if (REGLAS[i.name] && i.closest('.ck-in')?.classList.contains('mal')) revisar(i.name);
     guardar();
   });
@@ -119,12 +123,12 @@ window.Checkout = (() => {
   const fallo = m => { const p = $('#ckFallo'); p.textContent = m; p.hidden = !m; };
   f.addEventListener('submit', async e => {
     e.preventDefault(); if (yendo) return;
-    const mal = ['nombre', 'cel', 'calle', 'ciudad', 'zip', 'pago'].filter(k => !revisar(k));
+    const mal = ['nombre', 'cel', 'calle', 'ciudad', 'pago'].filter(k => !revisar(k));
     if (mal.length) { const k = mal[0], i = $('#ck-' + k) || f.querySelector(`[name="${k}"]`); if (k !== 'pago') { abierto = true; sync(); } i.focus({ preventScroll: true }); i.closest('.ck-in, fieldset').scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); return; }
     guardar(); fallo('');
     const cerrado = document.documentElement.dataset.abierto === 'no';
     const datos = { nombre: v('nombre'), celular: v('cel'), pago: f.pago.value,
-      direccion: [v('calle'), v('apto') && 'Apto ' + v('apto').replace(/^(apto|apt)\.?\s*/i, ''), v('ciudad'), v('zip')].filter(Boolean).join(', ') + (v('ref') ? ' (' + v('ref') + ')' : ''),
+      direccion: [v('calle'), v('apto') && 'Apto ' + v('apto').replace(/^(apto|apt)\.?\s*/i, ''), v('ciudad')].filter(Boolean).join(', ') + (v('ref') ? ' (' + v('ref') + ')' : ''),
       nota: [v('nota'), cerrado && 'Pidió con el negocio cerrado: es para cuando abran.'].filter(Boolean).join(' · '),
       items: cart.map(i => ({ q: i.q, n: i.name, d: i.lines.filter(l => !/^(Bebida|Sin extras)$/.test(l)).join(' · '), p: i.unit })) };
     /* si cambió algo es otro pedido; si es el mismo, la misma clave: no se repite */

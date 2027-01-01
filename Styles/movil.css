@@ -69,6 +69,9 @@
   .inicio .titulo { font-size: 1.9rem; }
   .inicio .portada__pide { gap: 0.6rem; width: 100%; } .inicio .portada__pide .portada__btn { flex: 1 1 0; max-width: 220px; padding-inline: 0.5rem; font-size: 1.12rem; white-space: nowrap; } .inicio .portada__chat svg { width: 20px; }
   .inicio .portada__bajada { font-size: 1.2rem; } .inicio .portada__btn { min-height: 54px; padding: 0.35rem 1.7rem 0.25rem; font-size: 1.3rem; } .inicio .portada { --pie: calc(clamp(1.4rem, 4svh, 2.4rem) + 8.4rem); }
+  /* en celulares altos la portada termina donde termina lo que trae: el título queda pegado a la comida */
+  @media (orientation: portrait) { .inicio .portada { --mesa: min(94vw, 47svh); --letra: min(14.7vw, 13svh); height: max(600px, min(100svh, var(--barra) + 2.6svh + var(--letra) * 1.9 + 1rem + var(--mesa) * 0.849 + 3svh + var(--pie))); } .inicio .portada__mesa { width: var(--mesa); } }
+  @media (orientation: portrait) and (max-height: 720px) { .inicio .portada { --mesa: min(84vw, 41svh); } }
 
   /* top 5: el primero acostado como los demás, un poco más alto */
   .inicio .top5 { gap: 0.8rem; padding-block: 1.8rem; } .inicio .top5__cab .titulo { font-size: 3rem; } .inicio .top5__cab p { max-width: 16ch; font-size: 1rem; }
@@ -91,7 +94,8 @@
   .inicio .tesela { padding: 0.8rem; } .inicio .tesela--lema, .inicio .tesela--calle, .inicio .tesela--dice, .inicio .tesela--ven { min-height: 0; grid-row: auto; } .inicio .tesela--lema .plana { font-size: 1.5rem; } .inicio .tesela .tesela__grande { font-size: 1.12rem; }
   .inicio .t-bocado { grid-column: auto; grid-row: span 2; } .inicio :is(.video, .reel) h3, .inicio .t-bocado h3 { font-size: 1.12rem; }
   .inicio .t-salsa { grid-column: 1 / -1; }
-  .inicio .fiesta { padding: 1.5rem 1rem; } .inicio .fiesta .titulo { font-size: 1.6rem; } .inicio .fiesta p { font-size: 1rem; } .inicio .fiesta .flecha { min-height: 46px; padding-inline: 1rem; font-size: 1.05rem; }
+  /* ¿Tienes un evento?: título, una frase y el botón, uno debajo del otro */
+  .inicio .fiesta { padding: 1.4rem 1rem; } .inicio .fiesta__tx { grid-template-columns: minmax(0, 1fr); justify-items: start; gap: 0.35rem; } .inicio .fiesta .titulo { font-size: 1.35rem; } .inicio .fiesta p { max-width: 36ch; font-weight: 700; font-size: 0.95rem; line-height: 1.35; text-wrap: pretty; } .inicio .fiesta .flecha { min-height: 42px; margin-top: 0.5rem; padding-inline: 1.1rem; font-size: 1rem; }
   .barra-pulgar .btn { min-height: 48px; }
 }
 

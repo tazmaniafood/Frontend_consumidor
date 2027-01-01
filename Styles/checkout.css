@@ -15,7 +15,7 @@
   .ck-b { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0.3rem 1.3rem 1.2rem; display: grid; align-content: start; gap: 1.3rem; }
   .ck-b fieldset { min-width: 0; } .ck-b legend:not(.sr) { margin-bottom: 0.6rem; font: 900 1.12rem/1.2 var(--f-texto); }
   .ck-campos { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.75rem 0.7rem; }
-  .ck-campos .ck-in { grid-column: span 3; } .ck-campos .ck-in.largo, .ck-campos .ck-in:has(#ck-ciudad) { grid-column: span 4; } .ck-campos .ck-in:is(:has(#ck-apto), :has(#ck-zip)) { grid-column: span 2; } .ck-campos :is(.ancho, .ck-check) { grid-column: 1 / -1; }
+  .ck-campos > .ck-in { grid-column: span 3; } .ck-campos :is(.ck-dir, .ck-check) { grid-column: 1 / -1; }
   .ck-in { min-width: 0; display: grid; align-content: start; gap: 0.25rem; }
   .ck-in label { overflow: hidden; font-weight: 800; font-size: 0.95rem; white-space: nowrap; text-overflow: ellipsis; } .ck-in label i { font-style: normal; font-weight: 600; font-size: 0.86rem; color: var(--texto-2); }
   /* 16 px de verdad: con menos, el iPhone acerca la pantalla al escribir */
@@ -25,6 +25,14 @@
   .ck-in input:autofill { -webkit-text-fill-color: var(--crema); box-shadow: 0 0 0 60px var(--noche) inset; caret-color: var(--crema); }
   .ck-in.mal input { border-color: var(--tomate); }
   .ck-mal { color: #FF8A97; font-weight: 800; font-size: 0.92rem; line-height: 1.3; } fieldset > .ck-mal { margin-top: 0.5rem; }
+  /* la dirección en una sola caja: cada parte es una casilla, con su nombre adentro */
+  .ck-dir { display: grid; gap: 0.25rem; } .ck-dir__t { font-weight: 800; font-size: 0.95rem; }
+  .ck-dir__caja { display: grid; grid-template-columns: 2fr 3fr; gap: 1px; border: 1.5px solid var(--linea-fuerte); border-radius: 12px; overflow: hidden; background: var(--linea-fuerte); }
+  .ck-dir .ck-in { position: relative; display: block; background: var(--noche); } .ck-dir .ck-in.ancho { grid-column: 1 / -1; }
+  .ck-dir .ck-in label { position: absolute; z-index: 1; left: 0.85rem; right: 0.6rem; top: 0.45rem; font-size: 0.84rem; line-height: 1.2; color: var(--texto-2); pointer-events: none; } .ck-dir .ck-in label i { font-size: 0.8rem; }
+  .ck-dir .ck-in input { min-height: 60px; padding: 1.5rem 0.85rem 0.4rem; border: 0; border-radius: 0; background: none; }
+  .ck-dir .ck-in input:focus { box-shadow: inset 0 0 0 2px var(--mango); } .ck-dir .ck-in:first-child input { border-radius: 10px 10px 0 0; } .ck-dir .ck-in:last-child input { border-radius: 0 0 10px 10px; }
+  .ck-dir .ck-in.mal input:not(:focus) { box-shadow: inset 0 0 0 2px var(--tomate); }
   .ck-check { display: flex; align-items: center; gap: 0.6rem; min-height: 36px; font-weight: 700; font-size: 0.98rem; cursor: pointer; } .ck-check input { width: 21px; height: 21px; accent-color: var(--mango); }
   .ck-resumen { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.8rem 1rem; border-radius: 12px; background: var(--noche); } .ck-resumen p { white-space: pre-line; font-weight: 800; line-height: 1.4; overflow-wrap: anywhere; }
   /* cómo se paga: dos renglones grandes con su punto, se leen de una */
