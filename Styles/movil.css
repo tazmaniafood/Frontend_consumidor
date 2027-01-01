@@ -95,7 +95,7 @@
   .inicio .t-salsa { grid-column: 1 / -1; }
   /* una palabra a la vez y la siguiente asomada: se pasa con el dedo */
   .inicio .dicho { margin-top: 1.6rem; } .inicio .dicho__cab { align-items: center; gap: 0.8rem; } .inicio .dicho h3 { font-size: 1.5rem; } .inicio .dicho__cab p { font-size: 0.95rem; } .inicio .dicho__mando { gap: 0.3rem; } .inicio .dicho__n { display: none; } .inicio .dicho__ir { width: 44px; height: 44px; } .inicio .dicho__grupos { gap: 1.2rem; margin-top: 0.4rem; } .inicio .dicho__grupos button { font-size: 1rem; }
-  .inicio .dicho__pista { grid-auto-columns: 84%; margin-top: 0.7rem; } .inicio .dicho__c { min-height: 230px; padding: 1.1rem 1.1rem 1rem; } .inicio .dicho__c h4 { font-size: 1.7rem; }
+  .inicio .dicho__pista { grid-auto-columns: 84%; margin-top: 0.7rem; } .inicio .dicho__c { min-height: 205px; padding: 1.1rem 1.1rem 1rem; } .inicio .dicho__c h4 { font-size: 1.7rem; }
   /* ¿Tienes un evento?: título, una frase y el botón, uno debajo del otro */
   .inicio .fiesta { padding: 1.4rem 1rem; } .inicio .fiesta__tx { gap: 0.35rem; } .inicio .fiesta .titulo { font-size: 1.35rem; } .inicio .fiesta p { max-width: 36ch; font-weight: 700; font-size: 0.95rem; line-height: 1.35; text-wrap: pretty; } .inicio .fiesta .flecha { min-height: 42px; margin-top: 0.5rem; padding-inline: 1.1rem; font-size: 1rem; }
   .barra-pulgar .btn { min-height: 48px; }

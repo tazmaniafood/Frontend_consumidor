@@ -209,7 +209,7 @@
     .portada__foto img { object-position: 52% 40%; }
     .portada__foto::after { background: linear-gradient(rgb(13 9 25 / 0.78), rgb(13 9 25 / 0.25) 34%, transparent 60%); }
     .portada__titulo { font-size: min(14.7vw, 13svh); top: calc(var(--barra) + 2.6svh); }
-    html[lang="en"] .portada__titulo { font-size: min(13vw, 13svh); }
+    html[lang="en"] .portada__titulo { font-size: min(12.3vw, 13svh); }
     .portada { --pie: calc(clamp(1.6rem, 5svh, 3rem) + 9.4rem); } .portada__mesa { bottom: calc(var(--pie) + 3svh); width: min(94vw, 47svh); } .portada::after { height: 56svh; }
     .portada__pie { left: var(--e-4); right: var(--e-4); bottom: clamp(1.6rem, 5svh, 3rem); gap: 1.3rem; }
     .portada__bajada { max-width: max(24ch, 74vw); font-size: clamp(1.15rem, 5.1vw, 1.7rem); }
