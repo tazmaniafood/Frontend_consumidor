@@ -157,7 +157,7 @@
   .mostrador__nota { color: var(--texto-2); font-size: 0.9rem; text-align: center; }
 
   /* ---------- Conócenos: mosaico ---------- */
-  .conocenos { width: min(100% - 2 * var(--lado), 1680px); padding-block: var(--aire); display: grid; gap: clamp(1.6rem, 4svh, 2.6rem); }
+  .conocenos { width: min(100% - 2 * var(--lado), 1680px); padding-block: var(--aire); display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(1.6rem, 4svh, 2.6rem); }
   .mosaico { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: clamp(250px, 21vw, 370px); gap: clamp(0.7rem, 1vw, 1.1rem); }
   .tesela { position: relative; overflow: hidden; isolation: isolate; display: grid; align-content: end; gap: 0.5rem; padding: clamp(1.2rem, 1.8vw, 2rem); border-radius: 6px; background: var(--sup-2); }
   .tesela h3 { font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2.4rem); } .tesela p { font-weight: 700; line-height: 1.4; text-wrap: pretty; }
@@ -165,7 +165,7 @@
   .tesela::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgb(13 9 25 / 0.94), rgb(13 9 25 / 0.72) 40%, transparent 78%); }
   .tesela:hover::before, .reel:hover video, .video:hover video { transform: scale(1.05); }
   .tesela--lema { grid-area: 1 / 1 / 2 / 3; background: var(--crema); color: var(--noche); align-content: center; } .tesela--lema::after { display: none; }
-  .tesela--lema .plana { font-weight: 400; font-size: clamp(2rem, 3.35vw, 4.2rem); line-height: 1.02; text-wrap: balance; } .tesela--lema .en { font-size: clamp(1.05rem, 1.25vw, 1.35rem); }
+  .tesela--lema .plana { font-weight: 400; font-size: clamp(2rem, 3.35vw, 4.2rem); line-height: 1.02; text-wrap: balance; }
   .tesela--calle { --f: var(--foto-calle); grid-area: 2 / 1 / 3 / 3; }
   .tesela .tesela__grande { max-width: 40ch; font-size: clamp(1.15rem, 1.45vw, 1.65rem); line-height: 1.3; }
   /* videos verticales en silencio: la comida adelante y la gente alrededor (JS/videos.js) */
@@ -183,7 +183,7 @@
   .fiesta__tx { display: grid; justify-items: start; gap: 0.5rem; } .fiesta .titulo { margin: 0; font-size: clamp(1.9rem, 3.1vw, 3.4rem); } .fiesta__tx p { max-width: 44ch; font-weight: 800; font-size: clamp(1.1rem, 0.9rem + 0.45vw, 1.4rem); line-height: 1.35; text-wrap: balance; } .fiesta .flecha { min-height: 54px; margin-top: 0.7rem; }
 
   /* ---------- Habla costeño: 100 palabras en tarjetas que se pasan de lado (JS/palabras.js) ---------- */
-  .dicho { margin-top: clamp(2.2rem, 5svh, 3.6rem); } .dicho__cab { display: flex; align-items: end; justify-content: space-between; gap: 1rem 2rem; }
+  .dicho { min-width: 0; margin-top: clamp(0.8rem, 2svh, 1.6rem); } .dicho__cab { display: flex; align-items: end; justify-content: space-between; gap: 1rem 2rem; }
   .dicho h3 { font-size: clamp(1.8rem, 1.2rem + 1.8vw, 3rem); } .dicho__cab p { margin-top: 0.3rem; color: var(--texto-2); font-weight: 700; font-size: clamp(1rem, 0.9rem + 0.3vw, 1.25rem); line-height: 1.35; text-wrap: pretty; }
   .dicho__mando { flex: none; display: flex; align-items: center; gap: 0.5rem; } .dicho__n { min-width: 5.2ch; text-align: center; font: 800 1rem/1 var(--f-texto); font-variant-numeric: tabular-nums; color: var(--texto-2); white-space: nowrap; }
   .dicho__ir { display: grid; place-items: center; width: 50px; height: 50px; padding: 0; border: 0; border-radius: 12px; background: var(--mango); color: var(--noche); cursor: pointer; } .dicho__ir:hover { filter: brightness(1.08); } .dicho__ir:disabled { background: var(--sup-2); color: var(--texto-3); cursor: default; filter: none; }
