@@ -280,7 +280,7 @@ window.Asistente = (() => {
     return turno = turno.then(async () => {
       const w = globo('el', '<span class="chat__piensa"><i></i><i></i><i></i></span>'); w.setAttribute('aria-hidden', 'true'); escribiendo(true); baja();
       let r; try {
-        if (voz) { try { texto = (await voz.oye()).trim(); } catch (e) { r = p(tx('No pude oír el audio. Intenta otra vez o escríbemelo.', 'I couldn’t play that one. Try again or type it.')); } if (!r && !texto) r = p(tx('No te oí bien. Háblame más cerquita o escríbemelo.', 'I couldn’t make that out. Get a bit closer or type it.')); if (texto) voz.boton.after(texto); }
+        if (voz) { try { texto = (await voz.oye()).trim(); } catch (e) { console.warn('[voz]', e); r = p(tx('No pude oír el audio. Intenta otra vez o escríbemelo.', 'I couldn’t hear that one. Try again or type it.')); } if (!r && !texto) r = p(tx('No te oí bien. Háblame más cerquita o escríbemelo.', 'I couldn’t make that out. Get a bit closer or type it.')); if (texto) voz.boton.after(texto); }
         if (!r) { await Promise.all([cargar(), new Promise(ok => setTimeout(ok, quieto ? 0 : 420))]); r = await contesta(texto, boton); } } catch (e) { r = p(tx('No pude leer el menú: revisa tu conexión y vuelve a escribirme.', 'I couldn’t load the menu: check your connection and try again.')); }
       w.remove(); escribiendo(false); yo.classList.add('leido'); globo('el', r); baja(yo); guarda();
     });
