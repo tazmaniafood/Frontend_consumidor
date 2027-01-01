@@ -79,7 +79,7 @@
   /* combos: fijos mientras se baja; --tramo es cuánto se desliza entre uno y otro */
   .con-escenas .inicio .vitrina { --tramo: 42svh; position: relative; height: calc(var(--alto) + 2 * var(--tramo)); } .con-escenas .inicio .vitrina__marco { position: sticky; top: var(--barra); height: var(--alto); touch-action: pan-y; }
   html.con-escenas { scroll-snap-type: y proximity; } .parada { position: absolute; left: 0; top: calc(var(--k) * var(--tramo)); width: 1px; height: 1px; scroll-snap-align: start; scroll-snap-stop: always; scroll-margin-top: var(--barra); pointer-events: none; }
-  .inicio .tablero__pregunta { font-size: 1.35rem; } .inicio .combo__nombre { font-size: 1.05rem; } .inicio .combo__detalle p { font-size: 1.05rem; } .inicio .combo__precio .letrero { font-size: 2.3rem; } .inicio .combo__precio .letrero small { margin: 0 0.08em; font-size: 0.6em; line-height: 1.1; } .inicio .combo__pide .flecha { min-height: 46px; font-size: 1.15rem; }
+  .inicio .tablero__pregunta { font-size: 1.35rem; } .inicio .combo__nombre { font-size: 1.05rem; } .inicio .trae b { font-size: 1rem; } .inicio .combo__precio .letrero { font-size: 2.3rem; } .inicio .combo__precio .letrero small { margin: 0 0.08em; font-size: 0.6em; line-height: 1.1; } .inicio .combo__pide .flecha { min-height: 46px; font-size: 1.15rem; }
 
   /* el menú: cuatro en cuadrícula, se ve completo de una */
   .inicio .mostrador { padding: 1.6rem 1rem; gap: 1rem; } .inicio .mostrador__lista { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.7rem; }
