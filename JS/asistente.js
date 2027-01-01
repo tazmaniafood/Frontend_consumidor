@@ -1,6 +1,8 @@
 /* Mi Llave: el asistente de Pa'l Filo. Vive solo en asistente.html (asst.palfilo.com).
-   Contesta aquí mismo, sin inteligencia artificial de por medio: entiende lo que la persona
-   escribe (español o inglés), recomienda, resuelve dudas, arma el pedido y lo termina.
+   Entiende lo que la persona escribe (español o inglés), recomienda, resuelve dudas, arma el pedido y lo termina.
+   - Con IA (CON_IA): cada mensaje va a POST /api/chat; el servidor contesta qué decir, qué platos mostrar y qué
+     cambiar en el pedido. Aquí solo se pinta. Recuerda la charla por el número guardado en 'palfilo-charla'.
+   - Si la IA no está o falla, contestan las respuestas fijas de este archivo: nunca se queda callado.
    - El menú y los precios NO están aquí: los lee de Pages/*.html e index.html al abrir,
      así siempre dice lo mismo que la tienda.
    - Lo que no sabe con certeza (zonas, costo del domicilio, alergias) se lo pasa al equipo: la pregunta llega al panel.
@@ -13,6 +15,9 @@ window.Asistente = (() => {
   const fmt = n => '$' + (n % 1 ? n.toFixed(2) : n), esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   const norm = s => ' ' + s.toLowerCase().replace(/[;+&\n]|,(?!\d)/g, ' y ').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/['’´`]/g, '').replace(/[^a-z0-9.$]+/g, ' ').replace(/\.(?!\d)/g, ' ').replace(/\s+/g, ' ').trim() + ' ';
   const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* por ahora la IA solo contesta en la prueba (?prueba=1). Para todos: const CON_IA = !!Checkout.API */
+  const CON_IA = !!Checkout.API && Checkout.prueba;
 
   /* ---------- 1. El menú, leído de las mismas páginas de la tienda ---------- */
   let menu = null, pidiendo = null;
@@ -219,9 +224,36 @@ window.Asistente = (() => {
     log.append(d); return d;
   }
   const estado = $('#estado'), ESTADO = estado.innerHTML, escribiendo = si => { estado.classList.toggle('va', si); if (si) estado.textContent = tx('escribiendo…', 'typing…'); else estado.innerHTML = ESTADO; };
+  /* ---------- 6. La IA ---------- */
+  const CHARLA = 'palfilo-charla'; let charla = '', fallas = 0;
+  const nuevaCharla = () => { charla = Checkout.nuevaClave(); try { localStorage.setItem(CHARLA, charla); } catch (e) {} };
+  if (CON_IA) { try { charla = localStorage.getItem(CHARLA) || ''; } catch (e) {} if (!charla) nuevaCharla(); }
+  const ID = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); /* igual que en el servidor (src/menu.js) */
+  const porId = i => [...menu.combos, ...menu.salchis, ...menu.mazorcas, ...menu.pizzas, ...menu.bebidas].find(d => ID(d.n) === i);
+  async function piensa(texto) {
+    const antes = Cart.lleva(), corte = new AbortController(), t = setTimeout(() => corte.abort(), 26000); let r;
+    try {
+      const x = await fetch(Checkout.API + '/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: corte.signal, body: JSON.stringify({ conversacion: charla, texto: texto.slice(0, 600), idioma: en ? 'en' : 'es', carro: antes.map(i => ({ q: i.q, n: i.name, d: i.lines.filter(l => !/^(Bebida|Sin extras)$/.test(l)).join(' · '), p: i.unit })) }) });
+      if (!x.ok) throw x.status; r = await x.json();
+    } finally { clearTimeout(t); }
+    if (r.carro) {
+      const quieto = JSON.stringify(antes) === JSON.stringify(Cart.lleva()); /* si tocó el pedido mientras tanto, lo suyo manda */
+      if (quieto) Cart.poner(r.carro.map(i => i.name ? { name: i.name, lines: i.lines, unit: i.unit, q: i.q } : { ...antes[i.o], q: i.q })); else r.carro.filter(i => i.name).forEach(i => Cart.add(i));
+    }
+    if (r.abre === 'pedido') abrePedido(); if (r.abre === 'pagar') luego(() => document.getElementById('send').click());
+    const B = (r.bloques || []).map(b => b.t === 'platos' ? fichas(b.ids.map(porId).filter(Boolean)) : b.t === 'equipo' ? deja(b.pregunta) : b.t === 'catering' ? ir(tx('Ver catering', 'See catering'), 'Pages/catering.html') : b.t === 'armar' ? ir(tx('Armarla en la página', 'Build it on the website'), 'Pages/pizza.html') : '');
+    return r.texto.split('\n').filter(l => l.trim()).map(l => p(esc(l))).join('') + B.join('') + (r.carro && !r.abre && contar() ? SEGUIR() : '');
+  }
+  /* los botones que abren algo no necesitan pensar */
+  const DIRECTO = / (ver mi pedido|view my order|terminar pedido|finish my order) /;
+  async function contesta(texto) {
+    espera = CON_IA ? null : espera;
+    if (CON_IA && fallas < 3 && !DIRECTO.test(norm(texto))) { try { const r = await piensa(texto); fallas = 0; return r; } catch (e) { fallas++; } }
+    return responde(texto);
+  }
   function saluda() {
     log.innerHTML = `<p class="chat__dia">${tx('Hoy', 'Today')}</p>`;
-    globo('el', p(tx('¡Epa, mi llave! <b>¿De qué tienes filo?</b>', '¡Epa, mi llave! <b>¿De qué tienes filo?</b> That’s “what are you hungry for?”')) + p(tx('Escríbeme como le escribirías a un amigo. Te ayudo a escoger y a pedir.', 'Text me like you’d text a friend: I’ll help you choose and order.')) + INICIO());
+    globo('el', p(tx('¡Epa, mi llave! <b>¿De qué tienes filo?</b>', '¡Epa, mi llave! <b>¿De qué tienes filo?</b> That’s “what are you hungry for?”')) + p((CON_IA ? tx('Soy la IA de la casa. ', 'I’m the house AI. ') : '') + tx('Escríbeme como le escribirías a un amigo. Te ayudo a escoger y a pedir.', 'Text me like you’d text a friend: I’ll help you choose and order.')) + INICIO());
   }
   const resumen = () => {
     const dijo = [...log.querySelectorAll('.chat__yo')].slice(-6).map(d => d.firstChild?.nodeValue?.trim()).filter(Boolean), lleva = (() => { try { return JSON.parse(localStorage.getItem('palfilo-cart') || '[]'); } catch (e) { return []; } })();
@@ -244,7 +276,7 @@ window.Asistente = (() => {
     const yo = globo('yo', texto); baja();
     return turno = turno.then(async () => {
       const w = globo('el', '<span class="chat__piensa"><i></i><i></i><i></i></span>'); w.setAttribute('aria-hidden', 'true'); escribiendo(true); baja();
-      let r; try { await Promise.all([cargar(), new Promise(ok => setTimeout(ok, quieto ? 0 : 420))]); r = responde(texto); } catch (e) { r = p(tx('No pude leer el menú: revisa tu conexión y vuelve a escribirme.', 'I couldn’t load the menu: check your connection and try again.')); }
+      let r; try { await Promise.all([cargar(), new Promise(ok => setTimeout(ok, quieto ? 0 : 420))]); r = await contesta(texto); } catch (e) { r = p(tx('No pude leer el menú: revisa tu conexión y vuelve a escribirme.', 'I couldn’t load the menu: check your connection and try again.')); }
       w.remove(); escribiendo(false); yo.classList.add('leido'); globo('el', r); baja(yo); guarda();
     });
   }
@@ -284,7 +316,7 @@ window.Asistente = (() => {
 
   f.addEventListener('submit', e => { e.preventDefault(); const t = inp.value; inp.value = ''; crece(); alFinal = true; dice(t); });
   document.addEventListener('click', e => {
-    if (e.target.closest('[data-nueva]')) { saluda(); espera = null; cola = []; sitio.scrollTop = 0; try { sessionStorage.removeItem(KEY); } catch (x) {} return inp.focus(); }
+    if (e.target.closest('[data-nueva]')) { if (CON_IA) { fetch(Checkout.API + '/chat/borrar', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ conversacion: charla }) }).catch(() => {}); nuevaCharla(); fallas = 0; } saluda(); espera = null; cola = []; sitio.scrollTop = 0; try { sessionStorage.removeItem(KEY); } catch (x) {} return inp.focus(); }
     const c = e.target.closest('[data-di]'); if (c) return void dice(c.dataset.di);
     const m = e.target.closest('[data-meter]'); if (m) { Cart.add({ ...JSON.parse(m.dataset.meter), q: 1 }); m.classList.add('va'); setTimeout(() => m.classList.remove('va'), 1400); log.querySelectorAll('.chat__chips').forEach(x => x.remove()); globo('el', p(tx('Listo, va en tu pedido.', 'Done, it’s in your order.')) + SEGUIR()); baja(); guarda(); }
   });

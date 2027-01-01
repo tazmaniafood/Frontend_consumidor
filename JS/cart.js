@@ -1,6 +1,7 @@
 /* Carrito compartido (todas las páginas). Guarda en localStorage 'palfilo-cart' (lee el viejo
    'taz-cart' si existe), así el pedido se mantiene al cambiar de página.
    Uso: Cart.add({name, lines:[...], unit, q}).  Cart.vaciar()  Cart.abrir(true|false)
+   Cart.lleva() da una copia de lo que hay y Cart.poner([...]) lo cambia todo (lo usa el asistente).
    Lo de adentro del cajón (#cart) se arma aquí. "Ir a pagar" abre JS/checkout.js. */
 window.Cart = (() => {
   const $ = s => document.querySelector(s), fmt = n => '$' + n.toFixed(2), en = document.documentElement.lang === 'en', tx = (es, i) => en ? i : es;
@@ -93,5 +94,5 @@ window.Cart = (() => {
     (items.children[i]?.querySelector(`[data-c="${d}"]`) || items.children[i]?.querySelector('[data-c]') || $('#closeCart')).focus({ preventScroll: true });
   });
   draw();
-  return { abrir, vaciar() { cart.length = 0; save(); draw(); }, add(it) { meter(it); avisar(it.name + tx(' va en tu pedido', ' is in your order'), tx('Ver pedido', 'View order'), () => abrir(true)); } };
+  return { abrir, lleva: () => cart.map(i => ({ ...i })), poner(L) { cart.splice(0, cart.length, ...L); save(); draw(); }, vaciar() { cart.length = 0; save(); draw(); }, add(it) { meter(it); avisar(it.name + tx(' va en tu pedido', ' is in your order'), tx('Ver pedido', 'View order'), () => abrir(true)); } };
 })();

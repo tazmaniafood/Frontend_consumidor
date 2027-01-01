@@ -4,7 +4,9 @@
    - Los datos se guardan en este dispositivo mientras se escriben (si la persona quiere) y la
      próxima vez salen ya puestos, resumidos en una línea con "Cambiar".
    - Si algo falla se dice y el pedido no se pierde. Cada pedido lleva una clave: reintentar no lo repite.
-   - Con tarjeta, el negocio manda el link de pago de Stripe al celular del cliente.
+   - Con tarjeta se paga en la página de Stripe y se vuelve con ?pago=<clave>: aquí se le pregunta al
+     servidor si quedó pago. Si los pagos en línea están apagados, el negocio manda el link al celular.
+   - ?prueba=1 prende lo que se está probando (pago con la clave de prueba y la IA del chat) solo en esa pestaña.
    Checkout.mandar(ruta, datos) también lo usan catering y el asistente. */
 window.Checkout = (() => {
   const KEY = 'palfilo-cliente';
@@ -13,11 +15,13 @@ window.Checkout = (() => {
   let mem = {}; try { mem = JSON.parse(localStorage.getItem(KEY) || localStorage.getItem('taz-cliente') || '{}') || {}; } catch (e) {}
   if (mem.dir && !mem.calle) mem.calle = mem.dir; /* datos guardados con el formulario viejo */
   let cart = [];
+  const prueba = (() => { try { const q = new URLSearchParams(location.search).get('prueba'); if (q === '1') sessionStorage.setItem('palfilo-prueba', '1'); if (q === '0') sessionStorage.removeItem('palfilo-prueba'); return sessionStorage.getItem('palfilo-prueba') === '1'; } catch (e) { return false; } })();
+  let enLinea = false; /* lo dice el servidor: ¿se puede pagar aquí mismo? */
 
   const campo = (n, label, at, extra = '') => `<div class="ck-in${extra}"><label for="ck-${n}">${label}</label><input id="ck-${n}" name="${n}" ${at} aria-describedby="ck-${n}-e"><p class="ck-mal" id="ck-${n}-e" hidden></p></div>`;
   /* una parte de la dirección: van todas en la misma caja y los avisos salen debajo */
   const parte = (n, label, at, extra = '') => `<div class="ck-in${extra}"><label for="ck-${n}">${label}</label><input id="ck-${n}" name="${n}" ${at}${/calle|ciudad/.test(n) ? ` aria-describedby="ck-${n}-e"` : ''}></div>`;
-  const opc = (g, v, t, s, logo = '') => `<label class="ck-op"><input type="radio" name="${g}" value="${v}">${logo}<span><b>${t}</b><small>${s}</small></span></label>`;
+  const opc = (g, v, t, s, logo = '') => `<label class="ck-op"><input type="radio" name="${g}" value="${v}">${logo}<span><b>${t}</b><small${v === 'stripe' ? ' id="ckConTarjeta"' : ''}>${s}</small></span></label>`;
   const opcional = `<i>${tx('opcional', 'optional')}</i>`;
   const dlg = document.createElement('dialog'); dlg.className = 'ck'; dlg.setAttribute('aria-labelledby', 'ckT');
   const ICO = { efectivo: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="26" height="16" rx="3"/><circle cx="16" cy="16" r="3.6"/><path d="M8 13v6M24 13v6"/></svg>', stripe: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="26" height="18" rx="3"/><path d="M3 13h26M8 20h5"/></svg>' };
@@ -25,6 +29,7 @@ window.Checkout = (() => {
 <form class="ck-f" novalidate>
   <div class="ck-h"><h2 id="ckT" class="plana">${tx('Tu pedido va para…', 'Your order goes to…')}</h2><button type="button" class="ck-x" data-ck="close" aria-label="${tx('Volver a mi pedido', 'Back to my order')}"></button></div>
   <div class="ck-b">
+    <p class="ck-aviso" id="ckPrueba" hidden>${tx('Prueba: no se cobra nada. En Stripe usa la tarjeta 4242 4242 4242 4242, cualquier fecha que no haya pasado y cualquier código.', 'Test mode: nothing is charged. On Stripe use card 4242 4242 4242 4242, any future date and any code.')}</p>
     <p class="ck-aviso" id="ckCerrado" hidden></p>
     <fieldset data-paso="datos"><legend class="sr">${tx('A dónde lo llevamos', 'Where to')}</legend>
       <div class="ck-resumen" id="ckResumen" hidden><p></p><button type="button" class="btn-texto" data-ck="cambiar">${tx('Cambiar', 'Change')}</button></div>
@@ -51,7 +56,7 @@ window.Checkout = (() => {
   </div>
   <div class="ck-pie"><p class="ck-mal" id="ckFallo" role="alert" hidden></p><button type="submit" class="btn btn--primario ck-go"><span id="ckVa">${tx('Pedir', 'Place order')}</span><b id="ckTot">$0.00</b></button></div>
 </form>
-<div class="ck-listo" id="ckListo" hidden tabindex="-1"><p class="ck-num letrero" id="ckNum"></p><h2 class="plana" id="ckGracias"></h2><p id="ckSigue"></p><button type="button" class="btn btn--primario btn--grande" data-ck="fin">${tx('Listo', 'Done')}</button></div>`;
+<div class="ck-listo" id="ckListo" hidden tabindex="-1"><p class="ck-num letrero" id="ckNum"></p><h2 class="plana" id="ckGracias"></h2><p id="ckSigue"></p><a class="btn btn--primario btn--grande" id="ckPagar" hidden></a><button type="button" class="btn btn--primario btn--grande" id="ckFin" data-ck="fin">${tx('Listo', 'Done')}</button></div>`;
   document.body.append(dlg);
   const f = dlg.querySelector('form'), $ = s => dlg.querySelector(s), v = k => f[k].value.trim();
 
@@ -91,7 +96,7 @@ window.Checkout = (() => {
     guardar();
   });
   f.addEventListener('focusout', e => { const k = e.target.name; if (k === 'cel') f.cel.value = bonito(v('cel')); if (REGLAS[k] && e.target.id && v(k)) revisar(k); });
-  f.addEventListener('change', e => { const k = e.target.name; if (k === 'pago') revisar(k); guardar(); });
+  f.addEventListener('change', e => { const k = e.target.name; if (k === 'pago') { revisar(k); $('#ckVa').textContent = dice(); } guardar(); });
   /* Enter pasa al campo siguiente en vez de enviar a medias */
   f.addEventListener('keydown', e => {
     if (e.key !== 'Enter' || e.target.tagName !== 'INPUT' || !e.target.id) return; e.preventDefault();
@@ -116,6 +121,8 @@ window.Checkout = (() => {
     const corte = new AbortController(), t = setTimeout(() => corte.abort(), 15000); let r;
     try { r = await fetch(API + ruta, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...datos, idioma: en ? 'en' : 'es' }), signal: corte.signal }); } catch (e) { throw new Error(SINRED); } finally { clearTimeout(t); }
     if (r.status === 429) throw new Error(tx('Van muchos intentos seguidos. Espera unos minutos.', 'Too many tries in a row. Wait a few minutes.'));
+    if (r.status === 409) throw new Error(tx('No pudimos confirmar el precio de algo que llevas. Quítalo y vuelve a agregarlo.', 'We couldn’t confirm the price of something in your order. Remove it and add it again.'));
+    if (r.status === 502 && ruta === '/pedidos') throw new Error(tx('No se pudo abrir el pago. Intenta otra vez o paga en efectivo.', 'We couldn’t open the payment page. Try again or pay cash.'));
     if (!r.ok) throw new Error(r.status === 400 ? tx('Algo del pedido no quedó bien. Revisa tus datos.', 'Something isn’t right. Check your details.') : SINRED);
     return r.json();
   }
@@ -135,19 +142,48 @@ window.Checkout = (() => {
     const esta = JSON.stringify(datos); if (esta !== firma) { firma = esta; clave = nuevaClave(); }
     yendo = true; const go = $('.ck-go'), va = $('#ckVa').textContent; go.disabled = true; $('#ckVa').textContent = tx('Mandando…', 'Sending…');
     try {
-      const r = await mandar('/pedidos', { ...datos, clave }); firma = '';
-      $('#ckNum').textContent = '#' + r.numero; $('#ckGracias').textContent = tx('Pedido recibido, ', 'Got it, ') + v('nombre').split(' ')[0];
+      const r = await mandar('/pedidos', { ...datos, clave, ...(prueba ? { prueba: true } : {}), sitio: location.hostname.startsWith('asst.') ? 'asst' : 'tienda', conversacion: charla() });
+      /* a pagar: el pedido se queda en el carrito hasta que Stripe diga que sí */
+      if (r.pagar && /^https:\/\/checkout\.stripe\.com\//.test(r.pagar)) { $('#ckVa').textContent = tx('Abriendo el pago…', 'Opening payment…'); location.href = r.pagar; return; }
+      firma = '';
+      $('#ckPagar').hidden = true; $('#ckNum').textContent = '#' + r.numero; $('#ckGracias').textContent = tx('Pedido recibido, ', 'Got it, ') + v('nombre').split(' ')[0];
       $('#ckSigue').textContent = (cerrado ? tx('Lo preparamos apenas abramos. ', 'We’ll make it as soon as we open. ') : '') + (f.pago.value === 'stripe' ? tx('Te mandamos el link de pago al ', 'We’ll text the payment link to ') + v('cel') + '.' : tx('Ten listos ', 'Have ') + fmt(r.total) + tx(' en efectivo. Si necesitamos algo, te buscamos al ', ' ready in cash. If we need anything, we’ll reach you at ') + v('cel') + '.');
       f.nota.value = ''; Cart.vaciar(); Cart.abrir(false); vista(true);
     } catch (x) { fallo(x.message); }
     yendo = false; go.disabled = false; $('#ckVa').textContent = va;
   });
 
+  const dice = () => enLinea && f.pago.value === 'stripe' ? tx('Pagar', 'Pay') : tx('Pedir', 'Place order');
+  const charla = () => { try { return localStorage.getItem('palfilo-charla') || undefined; } catch (e) { return undefined; } };
+  const suelta = () => { yendo = false; $('.ck-go').disabled = false; $('#ckVa').textContent = dice(); };
+  addEventListener('pageshow', e => { if (e.persisted) suelta(); }); /* volvió con "atrás" desde Stripe */
+
+  /* ---------- Pago en línea ---------- */
+  let opciones = null;
+  const pregunta = () => opciones ||= (API ? fetch(API + '/opciones').then(r => r.ok ? r.json() : {}) : Promise.resolve({})).catch(() => { opciones = null; return {}; });
+  async function alistaPago() {
+    const o = await pregunta(); enLinea = o.pagos === 'real' || (o.pagos === 'prueba' && prueba);
+    if (enLinea) $('#ckConTarjeta').textContent = tx('O Apple Pay y Google Pay, en Stripe', 'Or Apple Pay and Google Pay, on Stripe');
+    if (!yendo) $('#ckVa').textContent = dice();
+    $('#ckPrueba').hidden = !(enLinea && o.pagos === 'prueba');
+  }
+  /* de vuelta de Stripe */
+  async function volvio(k, sinPagar) {
+    const u = new URL(location.href); ['pago', 'volvio'].forEach(x => u.searchParams.delete(x)); history.replaceState(null, '', u);
+    const muestra = (num, t, s) => { $('#ckNum').textContent = num; $('#ckGracias').textContent = t; $('#ckSigue').textContent = s; };
+    $('#ckPagar').hidden = true; muestra('', tx('Revisando tu pago…', 'Checking your payment…'), ''); vista(true); if (!dlg.open) dlg.showModal(); document.documentElement.classList.add('ck-open');
+    let r = null; for (let i = 0; i < (sinPagar ? 1 : 6); i++) { if (i) await new Promise(ok => setTimeout(ok, 1500)); try { const x = await fetch(API + '/pagos/' + encodeURIComponent(k)); r = x.ok ? await x.json() : null; } catch (e) {} if (r?.pagado) break; }
+    if (r?.pagado) { Cart.vaciar(); return muestra('#' + r.numero, tx('Pago recibido', 'Payment received'), fmt(r.total) + tx('. Ya está en la cocina. Si necesitamos algo, te buscamos al celular.', '. It’s in the kitchen now. If we need anything, we’ll text you.')); }
+    if (r?.url) { const a = $('#ckPagar'); a.href = r.url; a.textContent = tx('Pagar ', 'Pay ') + fmt(r.total); a.hidden = false; $('#ckFin').className = 'btn-texto'; $('#ckFin').textContent = tx('Cambiar mi pedido', 'Change my order'); return muestra('', tx('Falta el pago', 'Payment pending'), tx('Tu pedido entra a la cocina cuando pagues. No se te ha cobrado nada.', 'Your order goes to the kitchen once you pay. You haven’t been charged.')); }
+    muestra(r ? '#' + r.numero : '', tx('No vemos el pago todavía', 'We don’t see the payment yet'), tx('Si Stripe te dijo que pagaste, no pagues otra vez: el pedido entra solo apenas se confirme.', 'If Stripe said you paid, don’t pay again: your order goes in as soon as it’s confirmed.'));
+  }
+
   let puesto = false;
-  return { mandar, nuevaClave, bonito, digitos, open(c) {
+  { const q = new URLSearchParams(location.search), k = q.get('pago'); if (API && k && /^[0-9a-f-]{36}$/i.test(k)) addEventListener('load', () => volvio(k, q.has('volvio'))); }
+  return { API, prueba, mandar, nuevaClave, bonito, digitos, open(c) {
     cart = c; if (!cart.length) return;
     if (!puesto) { puesto = true; DATOS.forEach(k => { if (mem[k]) f[k].value = mem[k]; }); if (mem.cel) f.cel.value = bonito(mem.cel); if (mem.pago) f.pago.value = mem.pago; }
-    abierto = false; vista(false);
+    abierto = false; vista(false); alistaPago(); $('#ckFin').className = 'btn btn--primario btn--grande'; $('#ckFin').textContent = tx('Listo', 'Done');
     fallo('');
     $('#ckTot').textContent = fmt(cart.reduce((t, i) => t + i.q * i.unit, 0));
     const h = document.querySelector('[data-horario]'), cerrado = document.documentElement.dataset.abierto === 'no'; $('#ckCerrado').hidden = !cerrado; if (cerrado && h) $('#ckCerrado').textContent = h.textContent.replace(' ', ': ') + '. ' + tx('Si pides ahora, lo preparamos al abrir.', 'Order now and we’ll make it when we open.');
