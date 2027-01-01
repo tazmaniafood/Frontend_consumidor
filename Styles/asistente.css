@@ -73,3 +73,16 @@ html:has(.chat) { height: 100%; overflow: hidden; overscroll-behavior: none; }
 .chat__deja :is(input, textarea):focus { outline: none; border-color: var(--mango); }
 .chat__deja button { min-height: 44px; border: 0; border-radius: 10px; background: var(--mango); color: var(--noche); font: 400 1.05rem/1 var(--f-letrero); cursor: pointer; } .chat__deja[data-va] button { opacity: 0.6; }
 .chat__mal { color: #FF8A97; font-weight: 800; } .chat__dejado { color: var(--lima); font-weight: 800; }
+
+
+/* Notas de voz (JS/voz.js). Con la caja vacía sale el micrófono; al escribir, el avión de mandar */
+.chat__mic { display: none !important; } .con-voz:not(.con):not(.grabando) .chat__mic { display: grid !important; } .con-voz:not(.con) .chat__caja > [type=submit] { display: none; }
+.chat__mic svg { translate: 0 0; } .chat__mic[aria-busy=true] { opacity: 0.6; }
+.grabando .chat__caja > :not(.chat__graba) { display: none !important; }
+.chat__graba { flex: 1; display: flex; align-items: center; gap: 0.45rem; min-width: 0; } .chat__graba[hidden] { display: none; }
+.chat__caja .chat__bota { background: none; color: var(--crema); } .chat__caja .chat__bota:hover { background: var(--de-el); } .chat__bota svg { translate: 0 0; }
+.chat__onda { flex: 1; display: flex; align-items: center; gap: 0.8rem; min-width: 0; height: 50px; padding: 0 1.1rem; border-radius: 25px; background: var(--de-el); } .chat__onda time { min-width: 2.4em; color: var(--mango); font: 800 1.05rem/1 var(--f-texto); font-variant-numeric: tabular-nums; } .chat__onda canvas { flex: 1; min-width: 0; width: 0; height: 30px; }
+.chat__voz { display: flex; align-items: center; gap: 0.65rem; width: 216px; max-width: 100%; margin-bottom: 0.15rem; padding: 0; border: 0; background: none; color: inherit; font: 800 0.85rem/1 var(--f-texto); font-variant-numeric: tabular-nums; cursor: pointer; text-align: left; }
+.chat__voz i { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--mango); color: var(--noche); } .chat__voz svg { width: 20px; height: 20px; fill: currentColor; } .chat__voz .pausa, .chat__voz.suena .toca { display: none; } .chat__voz.suena .pausa { display: block; }
+.chat__voz span { flex: 1; display: flex; align-items: center; gap: 2px; height: 28px; } .chat__voz u { flex: 1; height: calc(var(--h) * 100%); min-height: 3px; border-radius: 2px; background: rgb(255 241 220 / 0.4); } .chat__voz u.ya { background: var(--crema); }
+.chat__voz:focus-visible { outline: 3px solid var(--crema); outline-offset: 3px; border-radius: 22px; }

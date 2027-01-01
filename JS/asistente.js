@@ -255,7 +255,7 @@ window.Asistente = (() => {
     globo('el', p(tx('¡Epa, mi llave! <b>¿De qué tienes filo?</b>', '¡Epa, mi llave! <b>¿De qué tienes filo?</b> That’s “what are you hungry for?”')) + p((CON_IA ? tx('Soy la IA de la casa. ', 'I’m the house AI. ') : '') + tx('Escríbeme como le escribirías a un amigo. Te ayudo a escoger y a pedir.', 'Text me like you’d text a friend: I’ll help you choose and order.')) + INICIO());
   }
   const resumen = () => {
-    const dijo = [...log.querySelectorAll('.chat__yo')].slice(-6).map(d => d.firstChild?.nodeValue?.trim()).filter(Boolean), lleva = (() => { try { return JSON.parse(localStorage.getItem('palfilo-cart') || '[]'); } catch (e) { return []; } })();
+    const dijo = [...log.querySelectorAll('.chat__yo')].slice(-6).map(d => [...d.childNodes].find(n => n.nodeType === 3)?.nodeValue.trim()).filter(Boolean), lleva = (() => { try { return JSON.parse(localStorage.getItem('palfilo-cart') || '[]'); } catch (e) { return []; } })();
     return [...dijo, lleva.length && 'Lleva en el pedido: ' + lleva.map(i => i.q + 'x ' + i.name).join(', ')].filter(Boolean).join('\n').slice(0, 1400);
   };
   log.addEventListener('submit', async e => {
@@ -269,17 +269,20 @@ window.Asistente = (() => {
   });
   log.addEventListener('input', e => { if (e.target.name === 'cel' && /^[\d\s()+.-]+$/.test(e.target.value) && e.target.selectionStart === e.target.value.length && e.inputType !== 'deleteContentBackward') e.target.value = Checkout.bonito(e.target.value); });
   let turno = Promise.resolve();
-  function dice(texto) {
-    texto = texto.trim(); if (!texto) return turno;
+  /* voz (opcional): { boton, oye() } la pone JS/voz.js. El globo sale de una con el audio y debajo lo que se entendió */
+  function dice(texto, voz) {
+    texto = texto.trim(); if (!texto && !voz) return turno;
     log.querySelectorAll('.chat__chips').forEach(c => c.remove());
-    const yo = globo('yo', texto); baja();
+    const yo = globo('yo', texto); if (voz) yo.prepend(voz.boton); baja();
     return turno = turno.then(async () => {
       const w = globo('el', '<span class="chat__piensa"><i></i><i></i><i></i></span>'); w.setAttribute('aria-hidden', 'true'); escribiendo(true); baja();
-      let r; try { await Promise.all([cargar(), new Promise(ok => setTimeout(ok, quieto ? 0 : 420))]); r = await contesta(texto); } catch (e) { r = p(tx('No pude leer el menú: revisa tu conexión y vuelve a escribirme.', 'I couldn’t load the menu: check your connection and try again.')); }
+      let r; try {
+        if (voz) { try { texto = (await voz.oye()).trim(); } catch (e) { r = p(tx('No pude oír el audio. Intenta otra vez o escríbemelo.', 'I couldn’t play that one. Try again or type it.')); } if (!r && !texto) r = p(tx('No te oí bien. Háblame más cerquita o escríbemelo.', 'I couldn’t make that out. Get a bit closer or type it.')); if (texto) voz.boton.after(texto); }
+        if (!r) { await Promise.all([cargar(), new Promise(ok => setTimeout(ok, quieto ? 0 : 420))]); r = await contesta(texto); } } catch (e) { r = p(tx('No pude leer el menú: revisa tu conexión y vuelve a escribirme.', 'I couldn’t load the menu: check your connection and try again.')); }
       w.remove(); escribiendo(false); yo.classList.add('leido'); globo('el', r); baja(yo); guarda();
     });
   }
-  try { const v = sessionStorage.getItem(KEY); if (v) log.innerHTML = v; } catch (e) {}
+  try { const v = sessionStorage.getItem(KEY); if (v) { log.innerHTML = v; log.querySelectorAll('.chat__voz').forEach(x => x.remove()); /* el audio no se guarda: queda lo que dijo */ } } catch (e) {}
   if (!log.children.length) saluda();
   sitio.scrollTop = sitio.scrollHeight;
   inp.placeholder = matchMedia('(max-width: 560px)').matches ? tx('Ej. una hawaiana medium', 'E.g. a medium hawaiana') : tx('Ej. una hawaiana medium y dos cocas en lata', 'E.g. a medium hawaiana and two Coke cans');
@@ -310,8 +313,8 @@ window.Asistente = (() => {
   const crece = () => { inp.style.height = 'auto'; inp.style.height = Math.min(inp.scrollHeight, 132) + 'px'; f.classList.toggle('con', !!inp.value.trim()); if (alFinal) sitio.scrollTop = sitio.scrollHeight; };
   inp.addEventListener('input', crece);
   inp.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); f.requestSubmit(); } });
-  f.querySelector('button').addEventListener('pointerdown', e => e.preventDefault()); // mandar no cierra el teclado
-  f.querySelector('button').addEventListener('mousedown', e => e.preventDefault());
+  f.querySelector('[type=submit]').addEventListener('pointerdown', e => e.preventDefault()); // mandar no cierra el teclado
+  f.querySelector('[type=submit]').addEventListener('mousedown', e => e.preventDefault());
 
   f.addEventListener('submit', e => { e.preventDefault(); const t = inp.value; inp.value = ''; crece(); alFinal = true; dice(t); });
   document.addEventListener('click', e => {
@@ -319,5 +322,5 @@ window.Asistente = (() => {
     const c = e.target.closest('[data-di]'); if (c) return void dice(c.dataset.di);
     const m = e.target.closest('[data-meter]'); if (m) { Cart.add({ ...JSON.parse(m.dataset.meter), q: 1 }); m.classList.add('va'); setTimeout(() => m.classList.remove('va'), 1400); log.querySelectorAll('.chat__chips').forEach(x => x.remove()); globo('el', p(tx('Listo, va en tu pedido.', 'Done, it’s in your order.')) + SEGUIR()); baja(); guarda(); }
   });
-  return { dice };
+  return { dice, conIA: CON_IA, avisa(t) { globo('el', p(esc(t))); baja(); } };
 })();
