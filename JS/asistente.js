@@ -232,7 +232,7 @@ window.Asistente = (() => {
   async function piensa(texto) {
     const antes = Cart.lleva(), corte = new AbortController(), t = setTimeout(() => corte.abort(), 26000); let r;
     try {
-      const x = await fetch(Checkout.API + '/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: corte.signal, body: JSON.stringify({ conversacion: charla, texto: texto.slice(0, 600), idioma: en ? 'en' : 'es', carro: antes.map(i => ({ q: i.q, n: i.name, d: i.lines.filter(l => !/^(Bebida|Sin extras)$/.test(l)).join(' · '), p: i.unit })) }) });
+      const x = await fetch(Checkout.API + '/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: corte.signal, body: JSON.stringify({ conversacion: charla, texto: texto.slice(0, 600), idioma: en ? 'en' : 'es', previo: previo || undefined, carro: antes.map(i => ({ q: i.q, n: i.name, d: i.lines.filter(l => !/^(Bebida|Sin extras)$/.test(l)).join(' · '), p: i.unit })) }) });
       if (!x.ok) throw x.status; r = await x.json();
     } finally { clearTimeout(t); }
     if (r.carro) {
@@ -243,12 +243,15 @@ window.Asistente = (() => {
     const B = (r.bloques || []).map(b => b.t === 'platos' ? fichas(b.ids.map(porId).filter(Boolean)) : b.t === 'equipo' ? deja(b.pregunta) : b.t === 'catering' ? ir(tx('Ver catering', 'See catering'), 'Pages/catering.html') : b.t === 'armar' ? ir(tx('Armarla en la página', 'Build it on the website'), 'Pages/pizza.html') : '');
     return r.texto.split('\n').filter(l => l.trim()).map(l => p(esc(l))).join('') + B.join('') + (r.carro && !r.abre && contar() ? SEGUIR() : '');
   }
-  /* los botones que abren algo no necesitan pensar */
+  /* Los botones rápidos contestan con las respuestas fijas: salen al instante y no gastan IA. Lo que se dijo así
+     va en 'previo' con el siguiente mensaje, para que la IA sepa de qué se venía hablando. */
+  let previo = '';
   const DIRECTO = / (ver mi pedido|view my order|terminar pedido|finish my order) /;
-  async function contesta(texto) {
-    espera = CON_IA ? null : espera;
-    if (CON_IA && fallas < 3 && !DIRECTO.test(norm(texto))) { try { const r = await piensa(texto); fallas = 0; return r; } catch (e) { fallas++; } }
-    return responde(texto);
+  async function contesta(texto, boton) {
+    if (CON_IA && !boton) espera = null;
+    if (CON_IA && fallas < 3 && !boton && !DIRECTO.test(norm(texto))) { try { const r = await piensa(texto); fallas = 0; previo = ''; return r; } catch (e) { fallas++; } }
+    const r = responde(texto), d = document.createElement('div'); d.innerHTML = r.replace(/<\/(p|h3|article|button)>/g, '$& '); d.querySelectorAll('form, .chat__chips').forEach(x => x.remove());
+    previo = ('"' + texto + '" → ' + d.textContent.replace(/\s+/g, ' ').trim()).slice(0, 250); return r;
   }
   function saluda() {
     log.innerHTML = `<p class="chat__dia">${tx('Hoy', 'Today')}</p>`;
@@ -270,7 +273,7 @@ window.Asistente = (() => {
   log.addEventListener('input', e => { if (e.target.name === 'cel' && /^[\d\s()+.-]+$/.test(e.target.value) && e.target.selectionStart === e.target.value.length && e.inputType !== 'deleteContentBackward') e.target.value = Checkout.bonito(e.target.value); });
   let turno = Promise.resolve();
   /* voz (opcional): { boton, oye() } la pone JS/voz.js. El globo sale de una con el audio y debajo lo que se entendió */
-  function dice(texto, voz) {
+  function dice(texto, voz, boton) {
     texto = texto.trim(); if (!texto && !voz) return turno;
     log.querySelectorAll('.chat__chips').forEach(c => c.remove());
     const yo = globo('yo', texto); if (voz) yo.prepend(voz.boton); baja();
@@ -278,7 +281,7 @@ window.Asistente = (() => {
       const w = globo('el', '<span class="chat__piensa"><i></i><i></i><i></i></span>'); w.setAttribute('aria-hidden', 'true'); escribiendo(true); baja();
       let r; try {
         if (voz) { try { texto = (await voz.oye()).trim(); } catch (e) { r = p(tx('No pude oír el audio. Intenta otra vez o escríbemelo.', 'I couldn’t play that one. Try again or type it.')); } if (!r && !texto) r = p(tx('No te oí bien. Háblame más cerquita o escríbemelo.', 'I couldn’t make that out. Get a bit closer or type it.')); if (texto) voz.boton.after(texto); }
-        if (!r) { await Promise.all([cargar(), new Promise(ok => setTimeout(ok, quieto ? 0 : 420))]); r = await contesta(texto); } } catch (e) { r = p(tx('No pude leer el menú: revisa tu conexión y vuelve a escribirme.', 'I couldn’t load the menu: check your connection and try again.')); }
+        if (!r) { await Promise.all([cargar(), new Promise(ok => setTimeout(ok, quieto ? 0 : 420))]); r = await contesta(texto, boton); } } catch (e) { r = p(tx('No pude leer el menú: revisa tu conexión y vuelve a escribirme.', 'I couldn’t load the menu: check your connection and try again.')); }
       w.remove(); escribiendo(false); yo.classList.add('leido'); globo('el', r); baja(yo); guarda();
     });
   }
@@ -319,7 +322,7 @@ window.Asistente = (() => {
   f.addEventListener('submit', e => { e.preventDefault(); const t = inp.value; inp.value = ''; crece(); alFinal = true; dice(t); });
   document.addEventListener('click', e => {
     if (e.target.closest('[data-nueva]')) { if (CON_IA) { fetch(Checkout.API + '/chat/borrar', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ conversacion: charla }) }).catch(() => {}); nuevaCharla(); fallas = 0; } saluda(); espera = null; cola = []; sitio.scrollTop = 0; try { sessionStorage.removeItem(KEY); } catch (x) {} return inp.focus(); }
-    const c = e.target.closest('[data-di]'); if (c) return void dice(c.dataset.di);
+    const c = e.target.closest('[data-di]'); if (c) return void dice(c.dataset.di, null, true);
     const m = e.target.closest('[data-meter]'); if (m) { Cart.add({ ...JSON.parse(m.dataset.meter), q: 1 }); m.classList.add('va'); setTimeout(() => m.classList.remove('va'), 1400); log.querySelectorAll('.chat__chips').forEach(x => x.remove()); globo('el', p(tx('Listo, va en tu pedido.', 'Done, it’s in your order.')) + SEGUIR()); baja(); guarda(); }
   });
   return { dice, conIA: CON_IA, avisa(t) { globo('el', p(esc(t))); baja(); } };
